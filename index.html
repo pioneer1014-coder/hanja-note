@@ -949,6 +949,81 @@
       z-index: 70; max-width: 90vw; text-align: center;
     }
 
+    /* ===== 학부모 모드 ===== */
+    .parent-entry-btn {
+      border: 1.5px dashed var(--border);
+      background: transparent;
+      color: var(--text-sub);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      letter-spacing: -0.2px;
+      opacity: .85;
+      flex-shrink: 0;
+    }
+    .parent-entry-btn:active { transform: scale(0.97); }
+    .parent-card {
+      width: 100%; max-width: 420px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px 16px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.32);
+      max-height: 88dvh; overflow-y: auto;
+    }
+    .parent-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .parent-title { font-family: "Jua", sans-serif; font-size: 20px; }
+    .parent-close { border: none; background: transparent; color: var(--text-sub); font-size: 17px; cursor: pointer; padding: 4px 8px; line-height: 1; }
+    .parent-desc { font-size: 12.5px; color: var(--text-sub); margin: 4px 0 10px; line-height: 1.5; word-break: keep-all; }
+    .parent-q {
+      font-family: "Jua", sans-serif; font-size: 17.5px; line-height: 1.45;
+      background: var(--card-soft); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 14px 12px; margin-bottom: 10px; text-align: center; word-break: keep-all;
+    }
+    .parent-msg { font-size: 13px; font-weight: 800; margin: 8px 0 0; }
+    .parent-msg.bad { color: var(--red); }
+    .parent-msg.good { color: var(--green); }
+    .parent-actions { display: flex; gap: 8px; justify-content: flex-end; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+    .parent-kid {
+      font-size: 14px; background: var(--accent-soft); color: var(--accent-dark);
+      border-radius: 12px; padding: 9px 12px; margin-top: 10px; font-weight: 700;
+    }
+    .parent-section { border-top: 1.5px dashed var(--border); margin-top: 14px; padding-top: 12px; }
+    .parent-section-title { font-family: "Jua", sans-serif; font-size: 15px; color: var(--accent-dark); margin-bottom: 8px; }
+    .parent-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .parent-row-text { min-width: 0; }
+    .parent-row-text b { display: block; font-size: 14.5px; }
+    .parent-row-text span { display: block; font-size: 12px; color: var(--text-sub); line-height: 1.4; margin-top: 2px; }
+    .parent-hint { font-size: 12.5px; color: var(--text-sub); margin-top: 8px; }
+    .parent-wide { width: 100%; }
+    .parent-confirm {
+      background: var(--red-soft); border: 1.5px solid var(--red); border-radius: 14px;
+      padding: 10px 12px; margin-top: 8px; font-size: 13px; font-weight: 700; line-height: 1.45; word-break: keep-all;
+    }
+    .parent-confirm-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-outline-danger { background: transparent; color: var(--red); border: 2px solid var(--red); }
+    .switch {
+      width: 54px; height: 31px; border-radius: 999px; border: none; position: relative;
+      background: var(--border); cursor: pointer; flex-shrink: 0; transition: background .18s ease; padding: 0;
+    }
+    .switch span {
+      position: absolute; top: 3.5px; left: 3.5px; width: 24px; height: 24px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.25); transition: left .18s ease;
+    }
+    .switch.on { background: var(--green); }
+    .switch.on span { left: 26.5px; }
+    .parent-gate-card.shake { animation: parentShake .35s ease; }
+    @keyframes parentShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(3px); }
+    }
+
     @media (max-width: 540px) {
       .nav-tab { font-size: 12.5px; padding: 9px 2px; }
       .exam-hero h2 { font-size: 21px; }
@@ -1023,6 +1098,7 @@
           </div>
         </div>
         <div class="profile-bar" id="profileBar"></div>
+        <button type="button" class="parent-entry-btn" id="parentModeBtn" onclick="openParentGate()" title="학부모 모드">🔒 학부모</button>
       </header>
 
       <div id="unlockBanner" class="unlock-banner hidden">
@@ -1040,7 +1116,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-num" id="statToday">0 / 10자</div>
-          <div class="stat-label">오늘 공부 (최대 10자)</div>
+          <div class="stat-label" id="statTodayLabel">오늘 공부 (최대 10자)</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" id="statLearned">0 / 50</div>
@@ -1094,9 +1170,9 @@
             <div class="trace-card">
               <div class="trace-header">
                 <span>✍️ 따라 쓰기 <span class="stroke-badge" id="strokeCountBadge">획순</span></span>
-                <div style="display:flex; gap:6px;">
-                  <button class="btn btn-secondary btn-sm" id="playStrokeBtn" onclick="animateStrokes()">▶ 획순</button>
-                  <button class="btn btn-secondary btn-sm" onclick="clearCanvas()">지우기</button>
+                <div style="display:flex; gap:6px; flex-shrink:0;">
+                  <button class="btn btn-secondary btn-sm" id="playStrokeBtn" onclick="animateStrokes()" style="white-space:nowrap;">▶ 획순</button>
+                  <button class="btn btn-secondary btn-sm" onclick="clearCanvas()" style="white-space:nowrap;">지우기</button>
                 </div>
               </div>
               <div class="canvas-wrap">
@@ -1295,6 +1371,71 @@
     </div>
   </div>
 
+  <!-- 학부모 모드 잠금 (어른 확인 문제) -->
+  <div id="parentGateModal" class="modal hidden" onclick="if(event.target===this)closeParentGate()">
+    <div class="parent-card parent-gate-card" id="parentGateCard">
+      <div class="parent-head">
+        <div class="parent-title">🔒 학부모 모드</div>
+        <button type="button" class="parent-close" onclick="closeParentGate()" aria-label="닫기">✕</button>
+      </div>
+      <p class="parent-desc">어른만 들어갈 수 있어요. 아래 문제의 정답을 적어 주세요.</p>
+      <div class="parent-q" id="parentQuestion">문제를 불러오는 중…</div>
+      <input id="parentAnswerInput" class="text-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답을 적어 주세요" onkeydown="if(event.key==='Enter'){checkParentAnswer();}" style="width:100%;text-align:center;" />
+      <div id="parentGateMsg" class="parent-msg hidden"></div>
+      <div class="parent-actions">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="nextParentQuestion(true)">🔄 다른 문제</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="checkParentAnswer()">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 학부모 모드 설정 -->
+  <div id="parentPanelModal" class="modal hidden" onclick="if(event.target===this)closeParentPanel()">
+    <div class="parent-card">
+      <div class="parent-head">
+        <div class="parent-title">🔒 학부모 모드</div>
+        <button type="button" class="parent-close" onclick="closeParentPanel()" aria-label="닫기">✕</button>
+      </div>
+      <div class="parent-kid">지금 선택한 아이: <span id="parentKidName">-</span></div>
+
+      <div class="parent-section">
+        <div class="parent-section-title">하루 10자 제한</div>
+        <div class="parent-row">
+          <div class="parent-row-text">
+            <b>하루 제한 해제</b>
+            <span>켜 두면 이 아이는 하루 10자를 넘어 새 한자를 더 배울 수 있어요.</span>
+          </div>
+          <button type="button" class="switch" id="parentLimitToggle" onclick="toggleParentLimit()" role="switch" aria-checked="false"><span></span></button>
+        </div>
+        <div class="parent-hint" id="parentLimitState">지금은 하루 10자까지 배울 수 있어요.</div>
+      </div>
+
+      <div class="parent-section">
+        <div class="parent-section-title">학습 기록 지우기</div>
+        <button type="button" class="btn btn-secondary btn-sm parent-wide" onclick="armParentReset('kid')">🧹 이 아이 기록 초기화</button>
+        <div class="parent-confirm hidden" id="parentResetKidBox">
+          <div id="parentResetKidText">이 아이의 진도·오답·시험 기록을 모두 지울까요? 되돌릴 수 없어요.</div>
+          <div class="parent-confirm-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="disarmParentReset('kid')">취소</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="doParentResetKid()">지우기</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline-danger btn-sm parent-wide" onclick="armParentReset('all')" style="margin-top:10px;">🗑️ 모든 아이 데이터 초기화</button>
+        <div class="parent-confirm hidden" id="parentResetAllBox">
+          <div>모든 아이의 이름·진도·기록을 지우고 처음 상태로 돌아갑니다. 되돌릴 수 없어요.</div>
+          <div class="parent-confirm-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="disarmParentReset('all')">취소</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="doParentResetAll()">모두 지우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="parent-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeParentPanel()">닫기</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="toast hidden"></div>
 
   <script>
@@ -1489,7 +1630,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     let firstTryWrongSet = new Set();
     let isRetryRound = false;
     let quizAnswered = false;
-    let strokeAnimTimer = null;
+    let strokeAnimState = null;
     let exam = null;
     let lastExamRecord = null;
     let quitArmed = false;
@@ -1653,7 +1794,8 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       const currentLvl = lvls[lvls.length - 1];
       $('brandBadge').textContent = prof.name.slice(0, 1);
       $('brandTitle').textContent = `${prof.name}의 한자노트`;
-      $('brandSub').textContent = `${LEVEL_LABELS[prof.startLevel]} 시작 · 하루 최대 10자 · 지금 ${LEVEL_LABELS[currentLvl]}`;
+      updateBrandSub();
+      if ($('parentLimitToggle')) renderParentToggle();
 
       renderProfileBar();
       initTodaySession();
@@ -1668,6 +1810,178 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       bar.innerHTML = profiles.map(p => `
         <button class="kid-pill ${p.id === currentProfileId ? 'active' : ''}" onclick="activateProfile('${p.id}')">${p.name}</button>
       `).join('') + `<button class="kid-pill" onclick="openSetup(true)">+ 추가</button>`;
+    }
+
+    /* ======================= 학부모 모드 ======================= */
+    // 5~7세 아이는 모르고 어른이면 쉽게 맞히는 상식 문제
+    const PARENT_QUESTIONS = [
+      { q: '한일 월드컵이 열린 해는 몇 년도인가요?', a: ['2002', '2002년'] },
+      { q: '88 서울 올림픽이 열린 해는 몇 년도인가요?', a: ['1988', '1988년'] },
+      { q: '광복절은 몇 월 며칠인가요?', a: ['815', '8월15일', '8/15'] },
+      { q: '현충일은 몇 월 며칠인가요?', a: ['66', '6월6일', '6/6'] },
+      { q: '한국전쟁(6·25 전쟁)이 일어난 해는 몇 년도인가요?', a: ['1950', '1950년'] },
+      { q: '대한민국의 초대 대통령은 누구인가요?', a: ['이승만'] },
+      { q: '제주도에 있는, 남한에서 가장 높은 산은 무엇인가요?', a: ['한라산'] },
+      { q: 'IMF 외환위기가 일어난 해는 몇 년도인가요?', a: ['1997', '1997년'] },
+      { q: '박지성 선수가 뛰었던 잉글랜드 프리미어리그 팀은 어디인가요?', a: ['맨유', '맨체스터유나이티드', '맨체스터 유나이티드', '맨체스터유나이티드FC', 'Manchester United', 'MU'] },
+      { q: '유관순 열사가 주도한 만세운동(3·1 운동)이 일어난 해는 몇 년도인가요?', a: ['1919', '1919년'] },
+      { q: '대한민국의 국화는 무엇인가요?', a: ['무궁화'] },
+      { q: '조선의 마지막 왕이자 대한제국의 초대 황제는 누구인가요?', a: ['고종', '고종황제'] },
+      { q: '남산서울타워가 있는 도시는 어디인가요?', a: ['서울', '서울특별시'] },
+      { q: '대한민국 1만원권 지폐에 그려진 인물은 누구인가요?', a: ['세종대왕', '세종'] },
+      { q: '한글날은 몇 월 며칠인가요?', a: ['109', '10월9일', '10/9'] },
+      { q: '남한에서 가장 긴 강은 무엇인가요?', a: ['낙동강'] }
+    ];
+    let parentUnlocked = false;
+    let parentQuestion = null;
+    let parentWrongTries = 0;
+
+    function normalizeAnswer(s) {
+      return String(s || '')
+        .toLowerCase()
+        .replace(/\s+/g, '')
+        .replace(/[년도월일.,·ㆍ/\\'"()\[\]{}\-]/g, '');
+    }
+    function parentMsg(text, kind) {
+      const el = $('parentGateMsg');
+      if (!text) { el.classList.add('hidden'); el.textContent = ''; return; }
+      el.textContent = text;
+      el.className = 'parent-msg ' + (kind || '');
+      el.classList.remove('hidden');
+    }
+    function openParentGate() {
+      if (parentUnlocked) { openParentPanel(); return; }
+      parentWrongTries = 0;
+      parentMsg('');
+      nextParentQuestion(false);
+      $('parentGateModal').classList.remove('hidden');
+      setTimeout(() => { try { $('parentAnswerInput').focus(); } catch (e) { } }, 90);
+    }
+    function closeParentGate() {
+      $('parentGateModal').classList.add('hidden');
+      parentMsg('');
+    }
+    function nextParentQuestion(clearMsg) {
+      let q = parentQuestion;
+      if (PARENT_QUESTIONS.length > 1) {
+        while (!q || q === parentQuestion) q = PARENT_QUESTIONS[Math.floor(Math.random() * PARENT_QUESTIONS.length)];
+      } else { q = PARENT_QUESTIONS[0]; }
+      parentQuestion = q;
+      $('parentQuestion').textContent = q.q;
+      $('parentAnswerInput').value = '';
+      if (clearMsg) parentMsg('');
+      try { $('parentAnswerInput').focus(); } catch (e) { }
+    }
+    function checkParentAnswer() {
+      const val = normalizeAnswer($('parentAnswerInput').value);
+      if (!val) { parentMsg('정답을 적어 주세요.', 'bad'); return; }
+      const ok = !!parentQuestion && parentQuestion.a.some(a => normalizeAnswer(a) === val);
+      if (ok) {
+        parentUnlocked = true;
+        parentMsg('확인됐어요!', 'good');
+        closeParentGate();
+        toast('🔓 학부모 모드로 들어왔어요');
+        openParentPanel();
+        return;
+      }
+      parentWrongTries++;
+      const card = $('parentGateCard');
+      card.classList.remove('shake');
+      void card.offsetWidth;
+      card.classList.add('shake');
+      if (parentWrongTries >= 3) {
+        parentMsg('다른 문제로 바꿔 볼게요. 다시 풀어 주세요!', 'bad');
+        parentWrongTries = 0;
+        nextParentQuestion(false);
+      } else {
+        parentMsg('정답이 아니에요. 다시 한 번 생각해 보세요.', 'bad');
+        $('parentAnswerInput').value = '';
+        try { $('parentAnswerInput').focus(); } catch (e) { }
+      }
+    }
+
+    function loadParentSettings() {
+      try { return JSON.parse(localStorage.getItem(storageKey('parent')) || '{}'); } catch { return {}; }
+    }
+    function saveParentSettings(obj) { localStorage.setItem(storageKey('parent'), JSON.stringify(obj)); }
+    function isParentLimitOff() {
+      if (!getActiveProfile()) return false;
+      return !!loadParentSettings().limitOff;
+    }
+    function openParentPanel() {
+      const prof = getActiveProfile();
+      if (!prof) { toast('아이를 먼저 만들어 주세요'); return; }
+      $('parentKidName').textContent = prof.name;
+      $('parentResetKidText').textContent = `"${prof.name}"의 진도·오답·시험 기록을 모두 지울까요? 되돌릴 수 없어요.`;
+      disarmParentReset('kid');
+      disarmParentReset('all');
+      renderParentToggle();
+      $('parentPanelModal').classList.remove('hidden');
+    }
+    function closeParentPanel() {
+      disarmParentReset('kid');
+      disarmParentReset('all');
+      $('parentPanelModal').classList.add('hidden');
+    }
+    function renderParentToggle() {
+      const off = isParentLimitOff();
+      const sw = $('parentLimitToggle');
+      sw.classList.toggle('on', off);
+      sw.setAttribute('aria-checked', off ? 'true' : 'false');
+      $('parentLimitState').textContent = off
+        ? '지금은 하루 제한이 해제되어 있어요. 끄면 다시 하루 10자로 돌아갑니다.'
+        : '지금은 하루 10자까지 배울 수 있어요.';
+    }
+    function toggleParentLimit() {
+      const prof = getActiveProfile();
+      if (!prof) return;
+      const s = loadParentSettings();
+      s.limitOff = !s.limitOff;
+      saveParentSettings(s);
+      renderParentToggle();
+      renderStats();
+      updateBrandSub();
+      updatePracticeNote();
+      if (!$('learnView').classList.contains('hidden')) initTodaySession();
+      refreshCompleteCapTexts();
+      toast(s.limitOff ? '🔓 하루 10자 제한을 해제했어요' : '🔒 하루 10자 제한을 다시 켰어요');
+    }
+    function armParentReset(kind) {
+      disarmParentReset(kind === 'kid' ? 'all' : 'kid');
+      $(kind === 'kid' ? 'parentResetKidBox' : 'parentResetAllBox').classList.remove('hidden');
+    }
+    function disarmParentReset(kind) {
+      $(kind === 'kid' ? 'parentResetKidBox' : 'parentResetAllBox').classList.add('hidden');
+    }
+    function doParentResetKid() {
+      const prof = getActiveProfile();
+      if (!prof) return;
+      ['progress', 'history', 'meta', 'weak', 'exams'].forEach(s => localStorage.removeItem(storageKey(s)));
+      disarmParentReset('kid');
+      toast(`"${prof.name}"의 학습 기록을 초기화했어요`);
+      activateProfile(currentProfileId);
+      if (!$('parentPanelModal').classList.contains('hidden')) openParentPanel();
+    }
+    function doParentResetAll() {
+      disarmParentReset('all');
+      try {
+        Object.keys(localStorage).filter(k => k.indexOf('hanja_v2_') === 0).forEach(k => localStorage.removeItem(k));
+      } catch (e) { }
+      parentUnlocked = false;
+      profiles = [];
+      currentProfileId = null;
+      $('parentPanelModal').classList.add('hidden');
+      $('certModal').classList.add('hidden');
+      $('mainAppView').classList.add('hidden');
+      openSetup(true);
+      toast('모든 데이터를 초기화했어요');
+    }
+    function updateBrandSub() {
+      const prof = getActiveProfile();
+      if (!prof) return;
+      const prog = loadProgress();
+      const lvl = currentLevelOf(prof, prog);
+      $('brandSub').textContent = `${LEVEL_LABELS[prof.startLevel]} 시작 · ${isParentLimitOff() ? '하루 제한 해제 중' : '하루 최대 10자'} · 지금 ${LEVEL_LABELS[lvl]}`;
     }
     function switchTab(tab) {
       currentTab = tab;
@@ -1752,14 +2066,15 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       const list = getUnlockedItems(prof, prog);
       const todayChars = meta.todayChars || [];
       const weak = loadWeak();
+      const cap = isParentLimitOff() ? Infinity : 10;
 
-      if (todayChars.length >= 10) {
+      if (todayChars.length >= cap) {
         const todayPool = list.filter(it => todayChars.includes(it.c));
         const pool = todayPool.length > 0 ? todayPool : list.slice(0, 10);
         return shuffle(pool).slice(0, 5).map(it => ({ ...it, isReview: true, isDailyCapRepeat: true }));
       }
 
-      const remaining = Math.max(0, 10 - todayChars.length);
+      const remaining = Math.max(0, cap - todayChars.length);
       const due = list.filter(it => prog[it.c] && prog[it.c].nextDay <= day && !todayChars.includes(it.c))
         .sort((a, b) => (weak[b.c] ? 1 : 0) - (weak[a.c] ? 1 : 0) || prog[a.c].box - prog[b.c].box);
       const fresh = list.filter(it => !prog[it.c] && !todayChars.includes(it.c));
@@ -1776,7 +2091,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       // 2) 오늘 새 한자 (최대 5자)
       let freshAdded = 0;
       for (const it of fresh) {
-        if (freshAdded >= newTarget || picked.length >= 10) break;
+        if (freshAdded >= newTarget || picked.length >= cap) break;
         picked.push({ ...it, isReview: false });
         used.add(it.c);
         freshAdded++;
@@ -1889,7 +2204,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       const fresh = originalSessionCards.filter(x => !x.isReview).length;
       const review = originalSessionCards.filter(x => x.isReview).length;
       $('practiceNoteText').textContent =
-        `오늘 새 한자 ${fresh}자 + 누적 복습 ${review}자 → 시험에서는 지금까지 배운 ${learned}자 중에서도 함께 나와요. (오늘 ${meta.todayChars.length}/10자)`;
+        `오늘 새 한자 ${fresh}자 + 누적 복습 ${review}자 → 시험에서는 지금까지 배운 ${learned}자 중에서도 함께 나와요. (오늘 ${meta.todayChars.length}${isParentLimitOff() ? '자 · 하루 제한 해제' : '/10자'})`;
     }
 
     /* ======================= 획순 ======================= */
@@ -1897,7 +2212,18 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       const m = d.match(/M\s*([0-9.]+)\s+([0-9.]+)/);
       return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 50, y: 50 };
     }
+    const SVG_NS = 'http://www.w3.org/2000/svg';
+    function cancelStrokeAnim() {
+      if (strokeAnimState) {
+        if (strokeAnimState.raf) cancelAnimationFrame(strokeAnimState.raf);
+        if (strokeAnimState.timer) clearTimeout(strokeAnimState.timer);
+        strokeAnimState = null;
+      }
+      const btn = $('playStrokeBtn');
+      if (btn) btn.textContent = '▶ 획순';
+    }
     function renderStrokeGuide(ch, activeIdx = -1) {
+      cancelStrokeAnim();
       const svg = $('strokeGuideSvg');
       const badge = $('strokeCountBadge');
       const tip = $('strokeTip');
@@ -1913,39 +2239,123 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       playBtn.classList.remove('hidden');
       badge.textContent = `총 ${strokes.length}획`;
       tip.textContent = '①, ②, ③ 번호 순서대로 선 따라 그려 보세요!';
-      let html = '';
+      let base = '';
       strokes.forEach((d, idx) => {
         const isCurrent = idx === activeIdx;
         const isPast = activeIdx >= 0 && idx < activeIdx;
         const strokeColor = isCurrent ? '#EF476F' : isPast ? '#2EC4B6' : 'rgba(120,110,100,0.38)';
         const strokeW = isCurrent ? 5.2 : 3.4;
         const dash = isCurrent || isPast ? '' : 'stroke-dasharray="2.5 2.5"';
-        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" ${dash}/>`;
+        base += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" ${dash}/>`;
       });
+      let nums = '';
       strokes.forEach((d, idx) => {
         const pt = getPathStart(d);
         const isCurrent = idx === activeIdx;
         const bg = isCurrent ? '#EF476F' : '#FFB703';
         const tx = isCurrent ? '#FFFFFF' : '#2D2A32';
-        html += `<circle cx="${pt.x}" cy="${pt.y}" r="5.6" fill="${bg}" stroke="#FFF" stroke-width="1.2"/>`;
-        html += `<text x="${pt.x}" y="${pt.y + 2.3}" text-anchor="middle" font-size="6.8" font-weight="800" fill="${tx}">${idx + 1}</text>`;
+        nums += `<g class="sg-num" data-idx="${idx}"><circle cx="${pt.x}" cy="${pt.y}" r="5.6" fill="${bg}" stroke="#FFF" stroke-width="1.2"/><text x="${pt.x}" y="${pt.y + 2.3}" text-anchor="middle" font-size="6.8" font-weight="800" fill="${tx}">${idx + 1}</text></g>`;
       });
-      svg.innerHTML = html;
+      svg.innerHTML = `<g id="sgBase">${base}</g><g id="sgDraw"></g><g id="sgNums">${nums}</g>`;
     }
+
+    /* 실제로 붓으로 쓰는 것처럼: 획 하나를 시작점→끝점 방향으로 그려 나가며 펜촉이 따라갑니다 */
     function animateStrokes() {
-      if (strokeAnimTimer) { clearInterval(strokeAnimTimer); strokeAnimTimer = null; }
       const item = sessionCards[learnIdx];
       if (!item || !STROKE_DATA[item.c]) { toast('이 한자는 획순 애니메이션이 없어요. 순서대로 따라 써 보세요!'); return; }
-      const total = STROKE_DATA[item.c].length;
-      let step = 0;
-      renderStrokeGuide(item.c, step);
-      strokeAnimTimer = setInterval(() => {
-        step++;
-        if (step >= total) {
-          clearInterval(strokeAnimTimer); strokeAnimTimer = null;
-          setTimeout(() => renderStrokeGuide(item.c, -1), 700);
-        } else { renderStrokeGuide(item.c, step); }
-      }, 800);
+      if (strokeAnimState) { const ch0 = item.c; cancelStrokeAnim(); renderStrokeGuide(ch0, -1); return; }
+
+      const ch = item.c;
+      const strokes = STROKE_DATA[ch];
+      renderStrokeGuide(ch, -1);
+      const svg = $('strokeGuideSvg');
+      const drawLayer = svg.querySelector('#sgDraw');
+      const numEls = Array.from(svg.querySelectorAll('#sgNums .sg-num'));
+      const playBtn = $('playStrokeBtn');
+      playBtn.textContent = '⏹ 멈춤';
+      $('strokeTip').textContent = '✍️ 순서대로 써 볼게요. 잘 보세요!';
+
+      const state = { raf: 0, timer: 0 };
+      strokeAnimState = state;
+
+      const pen = document.createElementNS(SVG_NS, 'g');
+      pen.setAttribute('opacity', '0');
+      const halo = document.createElementNS(SVG_NS, 'circle');
+      halo.setAttribute('r', '5.5'); halo.setAttribute('fill', '#FF6B8B'); halo.setAttribute('opacity', '0.22');
+      const dot = document.createElementNS(SVG_NS, 'circle');
+      dot.setAttribute('r', '2.4'); dot.setAttribute('fill', '#E04F70'); dot.setAttribute('stroke', '#fff'); dot.setAttribute('stroke-width', '0.9');
+      pen.appendChild(halo); pen.appendChild(dot);
+      drawLayer.appendChild(pen);
+
+      function setActiveNum(i) {
+        numEls.forEach((g, idx) => {
+          const c = g.querySelector('circle'), t = g.querySelector('text');
+          if (!c || !t) return;
+          c.setAttribute('fill', idx === i ? '#EF476F' : (idx < i ? '#2EC4B6' : '#FFB703'));
+          t.setAttribute('fill', idx === i ? '#FFFFFF' : '#2D2A32');
+        });
+      }
+
+      function drawStroke(i) {
+        if (strokeAnimState !== state) return;
+        if (i >= strokes.length) {
+          pen.setAttribute('opacity', '0');
+          state.timer = setTimeout(() => {
+            if (strokeAnimState !== state) return;
+            strokeAnimState = null;
+            playBtn.textContent = '▶ 획순';
+            renderStrokeGuide(ch, -1);
+            $('strokeTip').textContent = `✍️ ${strokes.length}획을 다 썼어요! 이제 직접 따라 써 보세요.`;
+          }, 900);
+          return;
+        }
+        setActiveNum(i);
+        const path = document.createElementNS(SVG_NS, 'path');
+        const d = strokes[i];
+        path.setAttribute('d', d);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', '#E04F70');
+        path.setAttribute('stroke-width', '5.4');
+        path.setAttribute('stroke-linecap', 'round');
+        path.setAttribute('stroke-linejoin', 'round');
+        drawLayer.insertBefore(path, pen);
+
+        let len = 100;
+        try { len = Math.max(1, path.getTotalLength()); } catch (e) { len = 100; }
+        path.style.strokeDasharray = `${len}`;
+        path.style.strokeDashoffset = `${len}`;
+        const dur = Math.max(320, Math.min(1200, len * 9));
+        const t0 = performance.now();
+        pen.setAttribute('opacity', '1');
+
+        function movePen(progress) {
+          try {
+            const pt = path.getPointAtLength(len * progress);
+            pen.setAttribute('transform', `translate(${pt.x} ${pt.y})`);
+          } catch (e) {
+            const p0 = getPathStart(d);
+            pen.setAttribute('transform', `translate(${p0.x} ${p0.y})`);
+          }
+        }
+        movePen(0);
+
+        function frame(now) {
+          if (strokeAnimState !== state) return;
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          path.style.strokeDashoffset = `${len * (1 - ease)}`;
+          movePen(ease);
+          if (p < 1) {
+            state.raf = requestAnimationFrame(frame);
+          } else {
+            path.style.strokeDashoffset = '0';
+            path.setAttribute('stroke', '#2EC4B6');
+            state.timer = setTimeout(() => drawStroke(i + 1), 170);
+          }
+        }
+        state.raf = requestAnimationFrame(frame);
+      }
+      drawStroke(0);
     }
 
     /* ======================= 학습 카드 ======================= */
@@ -1976,7 +2386,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       $('heroWords').innerHTML = item.words.map(w => `<span class="word-chip">${w}</span>`).join('');
       $('canvasGuide').textContent = item.c;
 
-      if (strokeAnimTimer) { clearInterval(strokeAnimTimer); strokeAnimTimer = null; }
+      if (strokeAnimState) cancelStrokeAnim();
       renderStrokeGuide(item.c, -1);
       clearCanvas();
 
@@ -2110,11 +2520,12 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       const prevLevels = getUnlockedLevels(prof, prog);
       const meta = loadMeta();
       const day = meta.day || 1;
-      const alreadyAtCap = (meta.todayChars || []).length >= 10;
+      const cap = isParentLimitOff() ? Infinity : 10;
+      const alreadyAtCap = (meta.todayChars || []).length >= cap;
 
       if (!alreadyAtCap) {
         originalSessionCards.forEach(item => {
-          if (meta.todayChars.length < 10 && !meta.todayChars.includes(item.c)) meta.todayChars.push(item.c);
+          if (meta.todayChars.length < cap && !meta.todayChars.includes(item.c)) meta.todayChars.push(item.c);
           const prev = prog[item.c] || { box: 1, seen: 0, wrong: 0, nextDay: day };
           const missedFirst = firstTryWrongSet.has(item.c);
           const newBox = missedFirst ? 1 : Math.min(5, prog[item.c] ? prev.box + 1 : 2);
@@ -2167,18 +2578,26 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       $('completeTitle').textContent = firstScore === originalSessionCards.length
         ? '와우! 한 번에 모두 정답! 🎉'
         : (skippedRetry ? '오늘 공부 완료! 🌟' : '다시 도전해서 모두 성공! 🌟');
-      $('completeSub').textContent = `첫 시험 ${firstScore}/${originalSessionCards.length}개 정답 · 오늘 학습 ${todayTotal} / 10자`;
+      $('completeSub').textContent = `첫 시험 ${firstScore}/${originalSessionCards.length}개 정답 · 오늘 학습 ${todayTotal}${isParentLimitOff() ? '자 (하루 제한 해제)' : ' / 10자'}`;
+      refreshCompleteCapTexts();
+      showSection('completeView');
+      renderDex();
+    }
+    function refreshCompleteCapTexts() {
       const capNotice = $('completeCapNotice');
       const extraBtn = $('extraBtn');
-      if (todayTotal >= 10) {
+      if (!capNotice || !extraBtn) return;
+      const todayTotal = (loadMeta().todayChars || []).length;
+      if (isParentLimitOff()) {
+        capNotice.textContent = '🔓 학부모 모드로 하루 제한이 해제되었습니다. 오늘 더 배울 수 있어요!';
+        extraBtn.textContent = '🔥 5글자 더 공부하기';
+      } else if (todayTotal >= 10) {
         capNotice.textContent = '🌙 오늘 하루 최대 10자를 모두 채웠어요! 더 하려면 오늘 배운 10자 안에서 반복해요.';
         extraBtn.textContent = '🔁 오늘 10자 반복 복습하기';
       } else {
         capNotice.textContent = `💡 한자 공부는 하루 최대 10자까지! (오늘 ${10 - todayTotal}자 더 배울 수 있어요)`;
         extraBtn.textContent = '🔥 5글자 더 공부하기';
       }
-      showSection('completeView');
-      renderDex();
     }
     function startExtraSet() {
       isRetryRound = false;
@@ -2214,11 +2633,20 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       const bank = HANJA_BANKS[lvl];
       const learned = bank.filter(it => !!prog[it.c]).length;
       const todayCount = (meta.todayChars || []).length;
+      const capOff = isParentLimitOff();
       $('statDay').textContent = `${meta.day || 1}일차`;
-      $('statToday').textContent = `${todayCount} / 10자`;
+      $('statToday').textContent = capOff ? `${todayCount}자` : `${todayCount} / 10자`;
+      if ($('statTodayLabel')) $('statTodayLabel').textContent = capOff ? '오늘 공부 (제한 해제)' : '오늘 공부 (최대 10자)';
       $('statLearned').textContent = `${learned} / ${bank.length}`;
       $('statStageLabel').textContent = `${LEVEL_LABELS[lvl]} 진도`;
-      $('dailyCapBanner').classList.toggle('hidden', todayCount < 10);
+      const banner = $('dailyCapBanner');
+      if (capOff) {
+        $('dailyCapText').textContent = '🔓 학부모 모드로 하루 제한이 해제되었습니다.';
+        banner.classList.remove('hidden');
+      } else {
+        $('dailyCapText').textContent = '🌙 오늘 하루 최대 10자를 모두 공부했어요! 이제 오늘 배운 글자 안에서 복습해요.';
+        banner.classList.toggle('hidden', todayCount < 10);
+      }
     }
 
     function setDexFilter(f, btn) {
