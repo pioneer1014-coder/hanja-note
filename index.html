@@ -1838,6 +1838,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
 
     function normalizeAnswer(s) {
       return String(s || '')
+        .replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
         .toLowerCase()
         .replace(/\s+/g, '')
         .replace(/[년도월일.,·ㆍ/\\'"()\[\]{}\-]/g, '');
