@@ -832,11 +832,138 @@
       .setup-title { font-size: 22px; }
       .dex-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
     }
+  
+    /* ===== 2026 대규모 업그레이드: 모의평가 · 오답 클리닉 · 분습 배지 ===== */
+    .nav-tabs { grid-template-columns: repeat(4, 1fr); }
+
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* 오늘 학습 상단 분습 안내 */
+    .practice-note {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--card-soft); border: 1.5px dashed var(--accent);
+      border-radius: 16px; padding: 10px 12px; margin-bottom: 12px;
+      font-size: 13px; color: var(--text-sub); line-height: 1.5;
+    }
+    .practice-note b { color: var(--accent-dark); font-family: "Jua", sans-serif; font-size: 15px; }
+
+    /* 퀴즈 상단 진행 바 */
+    .q-progress { height: 10px; border-radius: 999px; background: var(--card-soft); border: 1px solid var(--border); overflow: hidden; margin-bottom: 14px; }
+    .q-progress > div { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); border-radius: 999px; transition: width .3s ease; }
+
+    /* 모의평가 입구 */
+    .exam-hero { text-align: center; margin-bottom: 16px; }
+    .exam-hero h2 { font-family: "Jua", sans-serif; font-size: 24px; margin: 0 0 6px; }
+    .exam-hero p { margin: 0; font-size: 14px; color: var(--text-sub); }
+    .exam-levels { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 640px) { .exam-levels { grid-template-columns: 1fr 1fr; } }
+    .exam-card {
+      background: var(--card-soft); border: 2px solid var(--border); border-radius: 20px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .exam-card.locked { opacity: .6; }
+    .exam-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .exam-card-title { font-family: "Jua", sans-serif; font-size: 20px; color: var(--accent-dark); }
+    .exam-card-count { font-size: 12px; font-weight: 800; color: #fff; background: var(--accent); padding: 4px 10px; border-radius: 999px; }
+    .exam-card-meta { font-size: 13px; color: var(--text-sub); }
+    .mini-progress { height: 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+    .mini-progress > div { height: 100%; background: var(--green); }
+    .exam-card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .exam-card-actions .btn { flex: 1; min-width: 110px; }
+
+    .exam-topline { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .exam-title { font-family: "Jua", sans-serif; font-size: 18px; color: var(--accent-dark); }
+    .exam-clock { font-family: "Jua", sans-serif; font-size: 16px; color: var(--text-sub); }
+    .exam-type { display: inline-block; font-size: 11px; font-weight: 800; color: var(--accent-dark); background: var(--accent-soft); border-radius: 999px; padding: 3px 9px; margin-bottom: 6px; }
+    .opt-btn.opt-long {
+      font-family: "Pretendard", sans-serif; font-size: 14px; font-weight: 600;
+      line-height: 1.45; text-align: left; align-items: flex-start; justify-content: center;
+      padding: 12px 10px; min-height: 0; word-break: keep-all;
+    }
+    @media (max-width: 540px) { .opt-btn.opt-long { font-size: 12.5px; padding: 10px 8px; } }
+    .opt-btn.picked { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 3px var(--accent-soft); }
+
+    .result-score { font-family: "Jua", sans-serif; font-size: 56px; line-height: 1; color: var(--accent-dark); }
+    .result-grade { font-family: "Jua", sans-serif; font-size: 26px; }
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 460px; }
+    .result-cell { background: var(--card-soft); border: 1.5px solid var(--border); border-radius: 14px; padding: 10px 6px; text-align: center; }
+    .result-cell b { display: block; font-family: "Jua", sans-serif; font-size: 20px; color: var(--accent-dark); }
+    .result-cell span { font-size: 11px; color: var(--text-sub); }
+
+    /* 합격증 */
+    .modal { position: fixed; inset: 0; z-index: 60; background: rgba(30, 22, 12, .55); display: flex; align-items: center; justify-content: center; padding: 16px; backdrop-filter: blur(3px); overflow-y: auto; }
+    .cert-card {
+      position: relative; width: 100%; max-width: 380px; background: #FFFDF5;
+      border: 6px double #C9971B; border-radius: 18px; padding: 26px 20px 78px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35); color: #3A2E1A; text-align: center;
+      background-image: radial-gradient(rgba(201,151,27,.10) 1px, transparent 1px);
+      background-size: 14px 14px;
+    }
+    .cert-ribbon {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: #B23B3B; color: #FFF6E0; font-family: "Jua", sans-serif; font-size: 14px;
+      padding: 6px 18px; border-radius: 0 0 12px 12px; box-shadow: 0 4px 10px rgba(0,0,0,.2); white-space: nowrap;
+    }
+    .cert-title { font-family: "Jua", sans-serif; font-size: 25px; letter-spacing: 2px; margin: 10px 0 2px; color: #8A5A00; }
+    .cert-sub { font-size: 11px; letter-spacing: 4px; color: #A98445; margin-bottom: 14px; }
+    .cert-name { font-family: "Jua", sans-serif; font-size: 30px; margin: 6px 0 2px; }
+    .cert-line { font-size: 13px; color: #6B5636; margin-bottom: 12px; }
+    .cert-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 14px; }
+    .cert-table th, .cert-table td { border: 1px solid #E3D3AC; padding: 8px 6px; }
+    .cert-table th { background: #FBF1D8; font-weight: 700; width: 34%; color: #8A5A00; }
+    .cert-table td { font-family: "Jua", sans-serif; font-size: 16px; }
+    .cert-stamp {
+      position: absolute; right: 18px; bottom: 16px; width: 84px; height: 84px; border-radius: 50%;
+      border: 3px solid #C0392B; color: #C0392B; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: "Jua", sans-serif; font-size: 13px; line-height: 1.2; transform: rotate(-14deg); opacity: .88;
+    }
+    .cert-stamp b { font-size: 22px; }
+    .cert-date { font-size: 12px; color: #6B5636; text-align: left; padding-left: 4px; }
+    .cert-footer { display: flex; gap: 8px; margin-top: 14px; }
+    .cert-footer .btn { flex: 1; }
+    .cert-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 380px; margin-top: 12px; }
+
+    /* 취약 한자 도감 */
+    .weak-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: #FFF0F0; border: 2px solid #E05A5A; border-radius: 18px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    @media (prefers-color-scheme: dark) { .weak-banner { background: #3A2020; } }
+    .weak-banner .t { font-family: "Jua", sans-serif; font-size: 16px; color: #C0392B; }
+    .weak-banner .d { font-size: 12px; color: var(--text-sub); }
+    .dex-item.weak { border-color: #E05A5A; background: #FFF5F5; }
+    @media (prefers-color-scheme: dark) { .dex-item.weak { background: #3A2222; } }
+    .red-tag {
+      font-size: 10px; font-weight: 800; color: #fff; background: #E05A5A;
+      border-radius: 999px; padding: 2px 7px;
+    }
+    .dex-item.weak .dex-char { color: #C0392B; }
+
+    .exam-history-row { border-left: 5px solid var(--gold); }
+    .pass-pill { background: var(--green-soft); color: var(--green); border: 1px solid var(--green); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+    .fail-pill { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+      background: rgba(45,42,50,.94); color: #fff; font-size: 13px; padding: 10px 16px; border-radius: 999px;
+      z-index: 70; max-width: 90vw; text-align: center;
+    }
+
+    @media (max-width: 540px) {
+      .nav-tab { font-size: 12.5px; padding: 9px 2px; }
+      .exam-hero h2 { font-size: 21px; }
+      .result-score { font-size: 46px; }
+      .cert-card { padding: 22px 14px 74px; }
+      .cert-title { font-size: 21px; }
+      .cert-name { font-size: 25px; }
+      .cert-stamp { width: 68px; height: 68px; font-size: 11px; right: 12px; bottom: 12px; }
+    }
+
   </style>
 </head>
 <body data-theme="pink">
   <div class="app-shell">
-    <!-- Setup / Add Profile View -->
+    <!-- ===== 처음 시작 / 아이 추가 ===== -->
     <section id="setupView" class="setup-card hidden">
       <h1 class="setup-title">📖 매일 한자노트 시작하기</h1>
       <div class="setup-sub">공부할 어린이의 이름과 시작 급수를 골라 주세요!</div>
@@ -851,19 +978,19 @@
         <div class="level-grid" id="levelGrid">
           <button type="button" class="level-opt selected" data-level="basic" onclick="selectSetupLevel('basic', this)">
             <div class="level-name">🌱 기초 (5세 추천)</div>
-            <div class="level-desc">그림 같은 쉬운 한자 40자부터 시작</div>
+            <div class="level-desc">그림처럼 쉬운 상형·숫자 40자</div>
           </button>
           <button type="button" class="level-opt" data-level="g8" onclick="selectSetupLevel('g8', this)">
             <div class="level-name">🌸 8급 (7세 추천)</div>
-            <div class="level-desc">한국어문회 8급 필수 50자부터 시작</div>
+            <div class="level-desc">한국어문회 8급 배정한자 50자 전체</div>
           </button>
           <button type="button" class="level-opt" data-level="g7" onclick="selectSetupLevel('g7', this)">
-            <div class="level-name">⭐ 7급 (초등 저학년)</div>
-            <div class="level-desc">계절·방향·학교 7급 50자부터 시작</div>
+            <div class="level-name">⭐ 7급</div>
+            <div class="level-desc">8급 포함 누적 150자 전체</div>
           </button>
           <button type="button" class="level-opt" data-level="g6" onclick="selectSetupLevel('g6', this)">
             <div class="level-name">🚀 6급 (심화)</div>
-            <div class="level-desc">자연·생활 확장 한자 30자부터 시작</div>
+            <div class="level-desc">7급 포함 누적 300자 전체</div>
           </button>
         </div>
       </div>
@@ -884,14 +1011,14 @@
       </div>
     </section>
 
-    <!-- Main App View -->
-    <div id="mainAppView" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+    <!-- ===== 메인 ===== -->
+    <div id="mainAppView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
       <header class="topbar">
         <div class="brand">
           <div class="brand-badge" id="brandBadge">한</div>
           <div>
             <h1 class="brand-title" id="brandTitle">한자노트</h1>
-            <div class="brand-sub" id="brandSub">하루 5글자 · 분산 복습</div>
+            <div class="brand-sub" id="brandSub">하루 5글자 · 누적 분습 · 실전 모의평가</div>
           </div>
         </div>
         <div class="profile-bar" id="profileBar"></div>
@@ -899,7 +1026,10 @@
 
       <div id="unlockBanner" class="unlock-banner hidden">
         <span id="unlockText">🎉 축하해요! 다음 급수가 새로 열렸어요!</span>
-        <button class="btn btn-sm btn-secondary" onclick="document.getElementById('unlockBanner').classList.add('hidden')">확인</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn btn-sm btn-secondary" onclick="switchTab('exam')">🏆 모의평가</button>
+          <button class="btn btn-sm btn-secondary" onclick="document.getElementById('unlockBanner').classList.add('hidden')">확인</button>
+        </div>
       </div>
 
       <div class="stats-strip">
@@ -909,26 +1039,33 @@
         </div>
         <div class="stat-box">
           <div class="stat-num" id="statToday">0 / 10자</div>
-          <div class="stat-label">오늘 공부 (하루 최대 10자)</div>
+          <div class="stat-label">오늘 공부 (최대 10자)</div>
         </div>
         <div class="stat-box">
-          <div class="stat-num" id="statLearned">0 / 40</div>
+          <div class="stat-num" id="statLearned">0 / 50</div>
           <div class="stat-label" id="statStageLabel">현재 급수 진도</div>
         </div>
       </div>
 
       <div id="dailyCapBanner" class="unlock-banner hidden" style="background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark);">
-        <span id="dailyCapText">🌙 오늘 하루 최대 10자를 모두 공부했어요! 이제 오늘 배운 10자 안에서만 복습할 수 있어요.</span>
+        <span id="dailyCapText">🌙 오늘 하루 최대 10자를 모두 공부했어요! 이제 오늘 배운 글자 안에서 복습해요.</span>
       </div>
 
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="today" onclick="switchTab('today')">✏️ 오늘 공부</button>
         <button class="nav-tab" data-tab="dex" onclick="switchTab('dex')">📚 한자 도감</button>
-        <button class="nav-tab" data-tab="history" onclick="switchTab('history')">🏆 시험 기록</button>
+        <button class="nav-tab" data-tab="exam" onclick="switchTab('exam')">🏆 모의평가</button>
+        <button class="nav-tab" data-tab="history" onclick="switchTab('history')">📝 기록</button>
       </nav>
 
+      <!-- ===== 오늘 공부 ===== -->
       <main id="tabToday" class="panel">
         <section id="learnView">
+          <div class="practice-note" id="practiceNote">
+            <b>🧩 누적 분습법</b>
+            <span id="practiceNoteText">오늘 새 한자를 배우고, 시험에서는 앞서 배운 한자까지 함께 나와요.</span>
+          </div>
+
           <div class="progress-row">
             <div class="dots" id="progressDots"></div>
             <div style="font-family: 'Jua', sans-serif; font-size: 16px; color: var(--text-sub);" id="stepCounter">1 / 5</div>
@@ -942,7 +1079,10 @@
                 <div class="svg-box" id="heroSvg"></div>
               </div>
               <div class="hun-eum" id="heroHunEum">날 일</div>
-              <button class="btn btn-secondary btn-sm" onclick="speakCurrent()">🔊 소리 들어보기</button>
+              <div class="chip-row" style="justify-content:center;">
+                <button class="btn btn-secondary btn-sm" onclick="speakCurrent()">🔊 훈음 듣기</button>
+                <button class="btn btn-secondary btn-sm" onclick="speakCurrentStory()">🗣️ 설명 듣기</button>
+              </div>
               <div class="story-box">
                 <div class="story-title">💡 재밌게 외우기!</div>
                 <div id="heroStory"></div>
@@ -975,14 +1115,17 @@
         </section>
 
         <section id="quizView" class="hidden">
+          <div class="q-progress"><div id="quizProgressFill" style="width:0%"></div></div>
           <div class="progress-row">
-            <div style="font-family: 'Jua', sans-serif; font-size: 18px; color: var(--accent-dark);" id="quizModeTitle">🎯 오늘의 한자 시험</div>
-            <div style="font-family: 'Jua', sans-serif; font-size: 16px; color: var(--text-sub);" id="quizCounter">1 / 5</div>
+            <div style="font-family: 'Jua', sans-serif; font-size: 18px; color: var(--accent-dark);" id="quizModeTitle">🎯 오늘의 분습 시험</div>
+            <div style="font-family: 'Jua', sans-serif; font-size: 16px; color: var(--text-sub);" id="quizCounter">1 / 10</div>
           </div>
 
           <div class="quiz-box">
+            <span class="exam-type" id="quizTypePill">훈음</span>
             <div class="quiz-prompt" id="quizPrompt">이 한자의 뜻과 소리는 무엇일까요?</div>
             <div class="quiz-target hanja-q" id="quizTarget">日</div>
+            <button class="btn btn-secondary btn-sm" id="quizSpeakBtn" onclick="speakQuiz()">🔊 문제 읽어 주기</button>
             <div class="quiz-options" id="quizOptions"></div>
             <div class="feedback-banner hidden" id="quizFeedback"></div>
             <button class="btn btn-primary hidden" id="quizNextBtn" onclick="nextQuiz()" style="min-width: 220px;">다음 문제 ➡️</button>
@@ -993,9 +1136,12 @@
           <div class="center-card">
             <div style="font-size: 52px;">🧐</div>
             <h2 style="font-family: 'Jua', sans-serif; margin: 0; font-size: 26px;">조금 헷갈린 한자가 있어요!</h2>
-            <p style="margin: 0; color: var(--text-sub); font-size: 16px;" id="retryDesc">아래 한자들을 다시 한 번 재미있게 보고 시험을 다시 봐요!</p>
+            <p style="margin: 0; color: var(--text-sub); font-size: 16px;" id="retryDesc">빨간 딱지가 붙은 한자를 다시 보고, 맞힐 때까지 한 번 더 풀어 봐요!</p>
             <div class="wrong-chips" id="wrongChips"></div>
-            <button class="btn btn-primary" onclick="startRetryStudy()" style="margin-top: 8px;">📖 틀린 한자 다시 공부하기</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:8px;">
+              <button class="btn btn-primary" onclick="startRetryStudy()">📖 틀린 한자 다시 공부하기</button>
+              <button class="btn btn-secondary" onclick="completeDaily(true)">오늘은 여기까지</button>
+            </div>
           </div>
         </section>
 
@@ -1010,31 +1156,97 @@
             <p style="margin: 0; color: var(--accent-dark); font-size: 14px; font-weight: 700;" id="completeCapNotice">💡 한자 공부는 하루 최대 10자까지만 할 수 있어요!</p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px;">
               <button class="btn btn-gold" id="extraBtn" onclick="startExtraSet()">🔥 5글자 더 공부하기</button>
-              <button class="btn btn-secondary" onclick="switchTab('dex')">📚 한자 도감 보기</button>
+              <button class="btn btn-secondary" onclick="switchTab('exam')">🏆 모의평가 보기</button>
             </div>
           </div>
         </section>
       </main>
 
+      <!-- ===== 한자 도감 + 오답 클리닉 ===== -->
       <section id="tabDex" class="panel hidden">
         <div style="margin-bottom: 12px;">
-          <h2 style="font-family: 'Jua', sans-serif; margin: 0 0 4px 0; font-size: 22px;">📚 분산 복습 한자 도감</h2>
-          <div style="font-size: 14px; color: var(--text-sub);">현재 급수 한자를 다 배우면 다음 급수가 자동으로 열려요! 틀리면 1단계(다음 날 복습), 맞힐수록 2→4→7→14일 간격으로 올라가요.</div>
+          <h2 style="font-family: 'Jua', sans-serif; margin: 0 0 4px 0; font-size: 22px;">📚 한자 도감 · 오답 클리닉</h2>
+          <div style="font-size: 14px; color: var(--text-sub);">틀린 한자는 <b>🚨 빨간 딱지</b>가 붙어요. 시험 치기 전에 여기서만 모아 집중 연습해요.</div>
         </div>
+
+        <div id="weakBanner" class="weak-banner hidden">
+          <div>
+            <div class="t">🚨 빨간 딱지 <span id="weakCount">0</span>자</div>
+            <div class="d">분습 시험이나 모의평가에서 틀린 한자만 모았어요.</div>
+          </div>
+          <button class="btn btn-sm" style="background:#E05A5A;color:#fff;" onclick="startWeakClinic()">🚨 집중 연습</button>
+        </div>
+
         <div class="filter-row" id="dexFilters">
           <button class="filter-pill active" onclick="setDexFilter('all', this)">열린 한자</button>
           <button class="filter-pill" onclick="setDexFilter('learned', this)">배운 한자</button>
-          <button class="filter-pill" onclick="setDexFilter('box1', this)">🌱 1단계(자주 복습)</button>
-          <button class="filter-pill" onclick="setDexFilter('master', this)">👑 5단계(완전 기억)</button>
+          <button class="filter-pill" onclick="setDexFilter('weak', this)">🚨 빨간 딱지</button>
+          <button class="filter-pill" onclick="setDexFilter('box1', this)">🌱 1단계</button>
+          <button class="filter-pill" onclick="setDexFilter('master', this)">👑 5단계</button>
         </div>
         <div class="dex-grid" id="dexGrid"></div>
       </section>
 
+      <!-- ===== 모의평가 입구 ===== -->
+      <section id="tabExam" class="panel hidden">
+        <div class="exam-hero">
+          <h2>🏆 실전 모의평가</h2>
+          <p>한국어문회 실제 규격 · 70% 이상 맞히면 <b>합격증</b>이 나와요</p>
+        </div>
+        <div class="exam-levels" id="examLevels"></div>
+        <div style="margin-top:14px; font-size:12.5px; color:var(--text-sub); line-height:1.6;">
+          · 8급 50문항 · 7급 70문항 · 6급 90문항 (실전)<br>
+          · 집중력이 짧은 아이를 위해 <b>하프 모의고사 25문항</b>도 있어요.<br>
+          · 문제는 실제처럼 한 문제씩 넘어가고, 끝나면 점수와 함께 틀린 한자를 알려 줘요.
+        </div>
+      </section>
+
+      <!-- ===== 모의평가 진행 ===== -->
+      <section id="examView" class="panel hidden">
+        <div class="exam-topline">
+          <div class="exam-title" id="examTitle">8급 실전 모의평가</div>
+          <div class="exam-clock" id="examCounter">1 / 50</div>
+        </div>
+        <div class="q-progress"><div id="examProgressFill" style="width:0%"></div></div>
+        <div class="quiz-box">
+          <span class="exam-type" id="examTypePill">독음</span>
+          <div class="quiz-prompt" id="examPrompt"></div>
+          <div class="quiz-target hanja-q" id="examTarget">日</div>
+          <button class="btn btn-secondary btn-sm" onclick="speakExam()">🔊 문제 읽어 주기</button>
+          <div class="quiz-options" id="examOptions"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; width:100%;">
+            <button class="btn btn-primary hidden" id="examNextBtn" onclick="nextExamQuestion()" style="min-width:200px;">다음 문제 ➡️</button>
+            <button class="btn btn-secondary btn-sm" onclick="quitExam()">그만두기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 모의평가 결과 ===== -->
+      <section id="examResultView" class="panel hidden">
+        <div class="center-card">
+          <div style="font-size: 54px;" id="resultEmoji">🏆</div>
+          <div class="result-score" id="resultScore">46 / 50</div>
+          <div class="result-grade" id="resultGrade">합격! 참 잘했어요 🎉</div>
+          <div class="result-grid">
+            <div class="result-cell"><b id="resultPct">92점</b><span>100점 만점</span></div>
+            <div class="result-cell"><b id="resultPass">35</b><span>합격 기준 문항</span></div>
+            <div class="result-cell"><b id="resultWrong">4</b><span>틀린 문항</span></div>
+          </div>
+          <div id="resultWrongChips" class="wrong-chips"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:6px;">
+            <button class="btn btn-gold hidden" id="certOpenBtn" onclick="openCertificate()">🎖️ 합격증 보기</button>
+            <button class="btn btn-secondary" onclick="retryExamWrong()">🚨 틀린 한자 다시 보기</button>
+            <button class="btn btn-secondary" onclick="backToExamHome()">🏆 다른 급수 보기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 기록 ===== -->
       <section id="tabHistory" class="panel hidden">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;">
           <div>
-            <h2 style="font-family: 'Jua', sans-serif; margin: 0 0 4px 0; font-size: 22px;">🏆 누적 시험 & 학습 기록</h2>
-            <div style="font-size: 14px; color: var(--text-sub);">매일 5글자 시험 결과와 재도전 기록이 자동으로 쌓여요.</div>
+            <h2 style="font-family: 'Jua', sans-serif; margin: 0 0 4px 0; font-size: 22px;">📝 시험 기록 · 합격증 보관함</h2>
+            <div style="font-size: 14px; color: var(--text-sub);">매일 분습 시험과 모의평가 결과가 쌓여요.</div>
           </div>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-secondary btn-sm" onclick="openEditProfile()">이름·급수 변경</button>
@@ -1048,13 +1260,44 @@
             <button class="btn btn-primary btn-sm" style="background: var(--red);" onclick="doReset()">지우기</button>
           </div>
         </div>
+
+        <h3 style="font-family:'Jua',sans-serif; font-size:17px; margin:0 0 8px; color:var(--accent-dark);">🏅 모의평가 · 합격증</h3>
+        <div class="history-list" id="examHistoryList" style="margin-bottom:18px;"></div>
+
+        <h3 style="font-family:'Jua',sans-serif; font-size:17px; margin:0 0 8px; color:var(--accent-dark);">📖 매일 학습 기록</h3>
         <div class="history-list" id="historyList"></div>
       </section>
     </div>
   </div>
 
+  <!-- 합격증 모달 -->
+  <div id="certModal" class="modal hidden">
+    <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+      <div class="cert-card" id="certCard">
+        <div class="cert-ribbon" id="certRibbon">제1회 매일한자 공식 모의고사</div>
+        <div class="cert-title">합 격 증</div>
+        <div class="cert-sub">CERTIFICATE OF ACHIEVEMENT</div>
+        <div class="cert-name" id="certName">김민서</div>
+        <div class="cert-line">위 어린이는 아래와 같이 합격하였으므로 이 증서를 드립니다.</div>
+        <table class="cert-table">
+          <tr><th>응시 급수</th><td id="certLevel">8급</td></tr>
+          <tr><th>취득 점수</th><td id="certScore">92점 (46/50)</td></tr>
+          <tr><th>판 정</th><td id="certVerdict">합격</td></tr>
+          <tr><th>합격증 번호</th><td id="certNo">MH-8-0001</td></tr>
+        </table>
+        <div class="cert-date" id="certDate">2026년 12월 13일</div>
+        <div class="cert-stamp"><b>참 잘했어요</b>도장 쾅!</div>
+      </div>
+      <div class="cert-actions">
+        <button class="btn btn-primary" onclick="closeCertificate()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
   <script>
-    function svgIcon(kind) {
+function svgIcon(kind) {
       const wrap = (inner) => `<svg viewBox="0 0 100 100" width="84" height="84" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;
       const map = {
         sun: wrap(`<circle cx="50" cy="50" r="22" fill="#FFB703"/><g stroke="#FB8500" stroke-width="6" stroke-linecap="round"><line x1="50" y1="10" x2="50" y2="20"/><line x1="50" y1="80" x2="50" y2="90"/><line x1="10" y1="50" x2="20" y2="50"/><line x1="80" y1="50" x2="90" y2="50"/><line x1="22" y1="22" x2="29" y2="29"/><line x1="71" y1="71" x2="78" y2="78"/><line x1="78" y1="22" x2="71" y2="29"/><line x1="29" y1="71" x2="22" y2="78"/></g>`),
@@ -1095,202 +1338,14 @@
         const [, bg, em] = kind.split(':');
         return map.em(bg, em);
       }
+      if (typeof kind === 'string' && kind.startsWith('badge:')) {
+        const ch = kind.slice(6);
+        return wrap(`<rect x="8" y="8" width="84" height="84" rx="22" fill="#FFF6E5" stroke="#FFB703" stroke-width="3"/><text x="50" y="70" text-anchor="middle" font-size="52" font-weight="800" fill="#2D2A32" font-family="'Jua','Pretendard',sans-serif">${ch}</text>`);
+      }
       return map[kind] || map.star;
     }
 
-    // ===== Level Banks (basic -> g8 -> g7 -> g6) =====
-    const LEVEL_ORDER = ['basic', 'g8', 'g7', 'g6'];
-    const LEVEL_LABELS = {
-      basic: '기초(5세)',
-      g8: '8급(7세)',
-      g7: '7급',
-      g6: '6급'
-    };
-
-    const HANJA_BANKS = {
-      basic: [
-        { c: '一', he: '한 일', svg: 'num:1', story: '손가락 하나를 옆으로 쭉~ 뻗은 모양이에요! 숫자 1!', words: ['일등(一等)', '하루(一日)'] },
-        { c: '二', he: '두 이', svg: 'num:2', story: '막대기 두 개가 나란히 누워 있어요! 숫자 2!', words: ['이층(二層)', '둘'] },
-        { c: '三', he: '석 삼', svg: 'num:3', story: '막대기 세 개가 하나, 둘, 셋! 쌓여 있어요!', words: ['삼각형(三角形)', '셋'] },
-        { c: '四', he: '넉 사', svg: 'num:4', story: '네모난 창문 안에 4개의 공간이 쏙 들어 있어요!', words: ['사계절(四季)', '넷'] },
-        { c: '五', he: '다섯 오', svg: 'num:5', story: '손가락 다섯 개처럼 5를 나타내는 신기한 글자예요!', words: ['오각형(五角形)', '다섯'] },
-        { c: '六', he: '여섯 육', svg: 'num:6', story: '지붕 아래에 두 다리가 튼튼하게 서 있는 숫자 6!', words: ['육각형(六角形)', '여섯'] },
-        { c: '七', he: '일곱 칠', svg: 'num:7', story: '숫자 7을 거꾸로 꺾어 놓은 것처럼 생겼어요!', words: ['칠월(七月)', '일곱'] },
-        { c: '八', he: '여덟 팔', svg: 'num:8', story: '양쪽으로 사이좋게 쫙 갈라진 모양이에요! 여덟 팔!', words: ['팔월(八月)', '여덟'] },
-        { c: '九', he: '아홉 구', svg: 'num:9', story: '팔을 구부리고 힘주는 모습 닮았죠? 아홉 구!', words: ['구월(九月)', '아홉'] },
-        { c: '十', he: '열 십', svg: 'num:10', story: '가로와 세로가 만나 십자가(+)가 되었어요! 열 십!', words: ['십원(十圓)', '열'] },
-        { c: '日', he: '날 일', svg: 'sun', story: '동그란 해님이 네모 창문 안에 반짝반짝 떠 있어요!', words: ['일요일(日曜日)', '생일(生日)'] },
-        { c: '月', he: '달 월', svg: 'moon', story: '밤하늘에 뜬 초승달이 쏙 닮았어요! 달 월!', words: ['월요일(月曜日)', '보름달'] },
-        { c: '火', he: '불 화', svg: 'fire', story: '활활 타오르는 불꽃 양옆으로 불똥이 탁탁 튀어요!', words: ['화요일(火曜日)', '불꽃'] },
-        { c: '水', he: '물 수', svg: 'water', story: '시원한 시냇물이 졸졸졸 흘러가는 물줄기 모양이에요!', words: ['수요일(水曜日)', '수영(水泳)'] },
-        { c: '木', he: '나무 목', svg: 'tree', story: '큰 나무 기둥 위로 가지가 뻗고 아래로 뿌리가 내렸어요!', words: ['목요일(木曜日)', '나무'] },
-        { c: '金', he: '쇠 금', svg: 'gold', story: '땅속에 반짝이는 황금 보물이 숨어 있는 모습이에요!', words: ['금요일(金曜日)', '금메달'] },
-        { c: '土', he: '흙 토', svg: 'earth', story: '흙 위에 작은 새싹이 뾰족! 올라온 모습이에요!', words: ['토요일(土曜日)', '흙놀이'] },
-        { c: '山', he: '메 산', svg: 'mountain', story: '높은 산봉우리 3개가 나란히 솟아 있어요! 야호~!', words: ['산책(散策)', '등산(登山)'] },
-        { c: '川', he: '내 천', svg: 'river', story: '물줄기 세 개가 구불구불 강으로 흘러가요!', words: ['하천(河川)', '시냇물'] },
-        { c: '人', he: '사람 인', svg: 'person', story: '두 다리로 씩씩하게 걸어가는 사람 옆모습이에요!', words: ['인간(人間)', '어른'] },
-        { c: '口', he: '입 구', svg: 'mouth', story: '아~ 하고 크게 벌린 네모난 입 모양이에요!', words: ['입구(入口)', '출구(出口)'] },
-        { c: '目', he: '눈 목', svg: 'eye', story: '반짝반짝 뜨고 있는 우리 눈을 세워 놓은 모양이에요!', words: ['목표(目標)', '눈동자'] },
-        { c: '耳', he: '귀 이', svg: 'ear', story: '소리 잘 듣는 예쁜 귀 모양이 그대로 그려졌어요!', words: ['이비인후과', '귀'] },
-        { c: '手', he: '손 수', svg: 'hand', story: '손가락을 쫙 편 손바닥을 닮았어요! 짝짝짝!', words: ['박수(拍手)', '수건(手巾)'] },
-        { c: '足', he: '발 족', svg: 'foot', story: '무릎 아래로 튼튼한 다리와 발이 딛고 서 있어요!', words: ['축구(蹴球)', '만족(滿足)'] },
-        { c: '大', he: '큰 대', svg: 'big', story: '사람이 팔다리를 크게 벌리고 "이만큼 크다!" 해요!', words: ['대왕(大王)', '대문(大門)'] },
-        { c: '小', he: '작을 소', svg: 'small', story: '작은 물방울 세 개가 오밀조밀 모여 있어요!', words: ['소풍(逍風)', '작은별'] },
-        { c: '上', he: '위 상', svg: 'up', story: '바닥 선 위로 깃발이 위로 쑥 올라가 있어요!', words: ['옥상(屋上)', '위층'] },
-        { c: '下', he: '아래 하', svg: 'down', story: '천장 선 아래로 쭉 내려가 있어요! 아래 하!', words: ['지하(地下)', '아래층'] },
-        { c: '中', he: '가운데 중', svg: 'center', story: '네모 과녁 한가운데에 화살이 딱 꽂혔어요!', words: ['중심(中心)', '가운데'] },
-        { c: '犬', he: '개 견', svg: 'em:#FFF4D6:🐶', story: '꼬리를 흔들며 반겨주는 귀여운 강아지!', words: ['애완견', '강아지'] },
-        { c: '牛', he: '소 우', svg: 'em:#FFE8EE:🐮', story: '머리에 뿔이 두 개 뾰족 난 음메~ 소예요!', words: ['우유(牛乳)', '한우'] },
-        { c: '馬', he: '말 마', svg: 'em:#E3F9F6:🐴', story: '갈기를 휘날리며 다그닥다그닥 달리는 말!', words: ['백마(白馬)', '목마'] },
-        { c: '羊', he: '양 양', svg: 'em:#FFF4D6:🐑', story: '복슬복슬 하얀 털과 예쁜 뿔이 달린 양!', words: ['양떼', '아기양'] },
-        { c: '魚', he: '물고기 어', svg: 'em:#E3F9F6:🐟', story: '물속에서 꼬리를 살랑살랑 헤엄치는 물고기!', words: ['인어(人魚)', '금붕어'] },
-        { c: '鳥', he: '새 조', svg: 'em:#FFF4D6:🐦', story: '눈을 동그랗게 뜨고 나뭇가지에 앉은 새!', words: ['백조(白鳥)', '참새'] },
-        { c: '花', he: '꽃 화', svg: 'flower', story: '풀 아래에 알록달록 예쁜 꽃이 활짝 피었어요!', words: ['화분(花盆)', '꽃밭'] },
-        { c: '雨', he: '비 우', svg: 'rain', story: '창문 밖으로 빗방울이 똑똑똑 떨어지는 모습!', words: ['우산(雨傘)', '빗방울'] },
-        { c: '心', he: '마음 심', svg: 'heart', story: '두근두근 뛰는 따뜻한 심장(마음)을 그렸어요!', words: ['마음', '안심(安心)'] },
-        { c: '門', he: '문 문', svg: 'door', story: '양쪽으로 활짝 열리는 대문 두 짝을 그렸어요!', words: ['대문(大門)', '문패(門牌)'] }
-      ],
-      g8: [
-        { c: '一', he: '한 일', svg: 'num:1', story: '손가락 하나를 옆으로 쭉 편 숫자 1이에요.', words: ['일등(一等)', '통일(統一)'] },
-        { c: '二', he: '두 이', svg: 'num:2', story: '막대기 두 개가 나란히 놓인 숫자 2예요.', words: ['이층(二層)', '제이(第二)'] },
-        { c: '三', he: '석 삼', svg: 'num:3', story: '하늘, 땅, 사람을 뜻하는 세 줄! 숫자 3이에요.', words: ['삼각형(三角形)', '삼촌'] },
-        { c: '四', he: '넉 사', svg: 'num:4', story: '네모난 창문에 방이 4개 있는 모양이에요.', words: ['사계절(四季)', '사방(四方)'] },
-        { c: '五', he: '다섯 오', svg: 'num:5', story: '다섯 손가락을 엮어 놓은 숫자 5예요.', words: ['오감(五感)', '오월(五月)'] },
-        { c: '六', he: '여섯 육', svg: 'num:6', story: '지붕 아래 두 기둥이 선 숫자 6이에요.', words: ['육각형(六角形)', '육지'] },
-        { c: '七', he: '일곱 칠', svg: 'num:7', story: '7이 꺾인 모습을 본뜬 글자예요.', words: ['칠판(七板)', '칠월(七月)'] },
-        { c: '八', he: '여덟 팔', svg: 'num:8', story: '양쪽으로 반반 나누어진 숫자 8이에요.', words: ['팔방미인', '팔월(八月)'] },
-        { c: '九', he: '아홉 구', svg: 'num:9', story: '팔꿈치를 구부려 힘을 모은 숫자 9예요.', words: ['구구단(九九)', '구월'] },
-        { c: '十', he: '열 십', svg: 'num:10', story: '가로세로가 만나는 숫자 10이에요.', words: ['십자(十字)', '십월(十月)'] },
-        { c: '日', he: '날 일', svg: 'sun', story: '둥근 태양과 하루의 낮을 뜻해요.', words: ['일기(日記)', '생일(生日)'] },
-        { c: '月', he: '달 월', svg: 'moon', story: '밤하늘의 초승달과 한 달을 뜻해요.', words: ['월요일(月)', '세월(歲月)'] },
-        { c: '火', he: '불 화', svg: 'fire', story: '타오르는 불꽃과 양옆 불똥의 모습이에요.', words: ['화산(火山)', '화재(火災)'] },
-        { c: '水', he: '물 수', svg: 'water', story: '시냇물이 굽이치며 흐르는 모습이에요.', words: ['수영(水泳)', '생수(生水)'] },
-        { c: '木', he: '나무 목', svg: 'tree', story: '줄기, 가지, 뿌리가 뻗은 나무 모양이에요.', words: ['목공(木工)', '수목원'] },
-        { c: '金', he: '쇠 금 / 성 김', svg: 'gold', story: '땅속에 묻힌 반짝이는 쇠와 금을 뜻해요.', words: ['금메달', '김씨(金)'] },
-        { c: '土', he: '흙 토', svg: 'earth', story: '땅 위로 새싹이 돋아나는 흙이에요.', words: ['토양(土壤)', '국토(國土)'] },
-        { c: '山', he: '메 산', svg: 'mountain', story: '우뚝 솟은 세 산봉우리를 그렸어요.', words: ['등산(登山)', '산맥(山脈)'] },
-        { c: '川', he: '내 천', svg: 'river', story: '물이 굽이굽이 흐르는 시냇물이에요.', words: ['하천(河川)', '산천(山川)'] },
-        { c: '人', he: '사람 인', svg: 'person', story: '서로 기대어 걷는 사람 모양이에요.', words: ['인기(人氣)', '한국인'] },
-        { c: '父', he: '아비 부', svg: 'em:#E3F9F6:👨', story: '손에 도구를 들고 가족을 지키는 아빠예요.', words: ['부모(父母)', '조부(祖父)'] },
-        { c: '母', he: '어미 모', svg: 'em:#FFE8EE:👩', story: '아이를 따뜻하게 품에 안은 엄마예요.', words: ['모성(母性)', '이모(姨母)'] },
-        { c: '兄', he: '형 형', svg: 'em:#FFF4D6:👦', story: '큰 입(口)으로 동생에게 말해주는 듬직한 형!', words: ['형제(兄弟)', '사촌형'] },
-        { c: '弟', he: '아우 제', svg: 'em:#E8F8DF:👶', story: '형 뒤를 졸졸 따라오는 귀여운 동생이에요.', words: ['남동생', '제자(弟子)'] },
-        { c: '女', he: '계집 녀', svg: 'family', story: '단정하게 무릎을 꿇고 앉은 여자의 모습이에요.', words: ['여자(女子)', '소녀(少女)'] },
-        { c: '男', he: '사내 남', svg: 'person', story: '밭(田)에서 힘(力)을 써서 일하는 남자예요.', words: ['남자(男子)', '남매(男妹)'] },
-        { c: '王', he: '임금 왕', svg: 'gold', story: '하늘·땅·사람을 하나로 잇는 임금님이에요.', words: ['왕국(王國)', '여왕(女王)'] },
-        { c: '民', he: '백성 민', svg: 'family', story: '나라를 이루고 살아가는 많은 국민을 뜻해요.', words: ['국민(國民)', '시민(市民)'] },
-        { c: '國', he: '나라 국', svg: 'em:#E3F9F6:🇰🇷', story: '네모난 국경 안에서 백성을 지키는 나라예요.', words: ['국가(國家)', '한국(韓國)'] },
-        { c: '韓', he: '나라 한', svg: 'em:#FFE8EE:🇰🇷', story: '우리나라 대한민국을 뜻하는 한자예요.', words: ['한국(韓國)', '한글'] },
-        { c: '軍', he: '군사 군', svg: 'em:#E8F8DF:🛡️', story: '수레(車)를 타고 진영을 지키는 군사예요.', words: ['군인(軍人)', '국군(國軍)'] },
-        { c: '校', he: '학교 교', svg: 'school', story: '나무 울타리 안에서 친구들과 배우는 학교!', words: ['학교(學校)', '교실(教室)'] },
-        { c: '敎', he: '가르칠 교', svg: 'school', story: '선생님이 아이에게 친절하게 가르쳐 주세요.', words: ['교실(教室)', '교육(敎育)'] },
-        { c: '室', he: '집 실', svg: 'em:#FFF4D6:🏠', story: '지붕(宀) 아래에 아늑한 방이 있어요.', words: ['교실(教室)', '거실(居室)'] },
-        { c: '先', he: '먼저 선', svg: 'up', story: '다른 사람보다 한 발 앞서 나가는 모습이에요.', words: ['선생님(先生)', '우선(優先)'] },
-        { c: '生', he: '날 생', svg: 'earth', story: '땅에서 새싹이 힘차게 태어나는 모습이에요.', words: ['생일(生日)', '학생(學生)'] },
-        { c: '學', he: '배울 학', svg: 'book', story: '두 손으로 책을 받들고 열심히 공부해요!', words: ['학교(學校)', '수학(數學)'] },
-        { c: '年', he: '해 년', svg: 'em:#FFF4D6:📅', story: '곡식을 수확하며 한 해가 지나가는 뜻이에요.', words: ['일년(一年)', '내년(來年)'] },
-        { c: '萬', he: '일만 만', svg: 'num:10000', story: '셀 수 없이 아주 많다는 뜻의 숫자 만이에요.', words: ['만원(萬圓)', '만세(萬歲)'] },
-        { c: '寸', he: '마디 촌', svg: 'hand', story: '손목에서 마디 한 칸의 길이를 뜻해요.', words: ['삼촌(三寸)', '사촌(四寸)'] },
-        { c: '長', he: '길 장', svg: 'em:#E3F9F6:📏', story: '긴 머리카락처럼 길거나 어른을 뜻해요.', words: ['교장(校長)', '성장(成長)'] },
-        { c: '東', he: '동녘 동', svg: 'cmp:東', story: '나무(木) 사이로 아침 해(日)가 떠오르는 동쪽!', words: ['동쪽(東)', '동해(東海)'] },
-        { c: '西', he: '서녘 서', svg: 'cmp:西', story: '해가 지고 새가 둥지로 날아가는 서쪽이에요.', words: ['서쪽(西)', '서해(西海)'] },
-        { c: '南', he: '남녘 남', svg: 'cmp:南', story: '따뜻한 바람이 불어와 식물이 자라는 남쪽!', words: ['남쪽(南)', '남극(南極)'] },
-        { c: '北', he: '북녘 북', svg: 'cmp:北', story: '추워서 두 사람이 등을 맞대고 선 북쪽!', words: ['북쪽(北)', '북극(北極)'] },
-        { c: '大', he: '큰 대', svg: 'big', story: '두 팔을 크게 벌린 어른처럼 크다는 뜻이에요.', words: ['대문(大門)', '대한민국'] },
-        { c: '小', he: '작을 소', svg: 'small', story: '작은 알갱이 세 개가 모인 작다는 뜻이에요.', words: ['초등학교', '소형(小型)'] },
-        { c: '中', he: '가운데 중', svg: 'center', story: '네모의 한가운데를 뚫고 지나가는 모양!', words: ['중학교', '중앙(中央)'] },
-        { c: '白', he: '흰 백', svg: 'moon', story: '눈부신 햇살처럼 하얗다는 뜻이에요.', words: ['백지(白紙)', '백설'] },
-        { c: '靑', he: '푸를 청', svg: 'tree', story: '푸른 하늘과 초록 풀의 빛깔이에요.', words: ['청춘(靑春)', '청기'] }
-      ],
-      g7: [
-        { c: '春', he: '봄 춘', svg: 'em:#FFE8EE:🌸', story: '따스한 해(日) 아래 꽃이 피는 봄이에요!', words: ['춘천(春川)', '청춘(靑春)'] },
-        { c: '夏', he: '여름 하', svg: 'em:#E3F9F6:🌻', story: '더워서 큰 모자를 쓰고 걷는 여름이에요!', words: ['하계(夏季)', '초여름'] },
-        { c: '秋', he: '가을 추', svg: 'em:#FFF4D6:🍂', story: '벼(禾)가 황금빛으로 익는 풍성한 가을!', words: ['추석(秋夕)', '가을'] },
-        { c: '冬', he: '겨울 동', svg: 'em:#E8F1FF:⛄', story: '차가운 얼음(冫)이 어는 추운 겨울이에요!', words: ['겨울방학', '동면'] },
-        { c: '上', he: '위 상', svg: 'up', story: '기준선 위에 올라가 있는 위쪽을 뜻해요.', words: ['상승(上昇)', '옥상(屋上)'] },
-        { c: '下', he: '아래 하', svg: 'down', story: '기준선 아래로 내려가 있는 아래쪽이에요.', words: ['지하철', '하강(下降)'] },
-        { c: '左', he: '왼 좌', svg: 'em:#E3F9F6:⬅️', story: '손으로 일을 돕는 왼쪽을 뜻하는 글자예요.', words: ['좌우(左右)', '좌회전'] },
-        { c: '右', he: '오른 우', svg: 'em:#FFE8EE:➡️', story: '오른손으로 입(口)에 음식을 먹여주는 오른쪽!', words: ['우측(右側)', '우회전'] },
-        { c: '前', he: '앞 전', svg: 'up', story: '배가 물 위를 앞으로 쭉 나아가는 앞쪽!', words: ['전진(前進)', '오전(午前)'] },
-        { c: '後', he: '뒤 후', svg: 'down', story: '발걸음이 천천히 뒤따라오는 뒤쪽이에요.', words: ['오후(午後)', '후배(後輩)'] },
-        { c: '門', he: '문 문', svg: 'door', story: '양쪽으로 열리는 커다란 대문이에요.', words: ['정문(正門)', '교문(校門)'] },
-        { c: '外', he: '바깥 외', svg: 'em:#FFF4D6:🌳', story: '집 바깥으로 나가는 모습을 뜻해요.', words: ['외출(外出)', '외국(外國)'] },
-        { c: '內', he: '안 내', svg: 'door', story: '문 안쪽으로 사람이 쏙 들어간 안쪽이에요.', words: ['실내(室內)', '안내(案內)'] },
-        { c: '心', he: '마음 심', svg: 'heart', story: '따뜻하게 뛰는 우리 마음을 그렸어요.', words: ['중심(中心)', '진심(眞心)'] },
-        { c: '正', he: '바를 정', svg: 'star', story: '하나(一)의 선을 넘지 않고 바르게 멈춘 모습!', words: ['정답(正答)', '정직(正直)'] },
-        { c: '友', he: '벗 우', svg: 'family', story: '두 손을 맞잡은 다정한 친구 사이예요.', words: ['우정(友情)', '친구'] },
-        { c: '愛', he: '사랑 애', svg: 'heart', story: '가운데 마음(心)을 꼭 품고 아끼는 사랑!', words: ['애정(愛情)', '사랑'] },
-        { c: '花', he: '꽃 화', svg: 'flower', story: '풀 아래 활짝 피어난 예쁜 꽃이에요.', words: ['화분(花盆)', '무궁화'] },
-        { c: '草', he: '풀 초', svg: 'em:#E8F8DF:🌿', story: '들판에 돋아난 초록 풀잎을 뜻해요.', words: ['초원(草原)', '풀밭'] },
-        { c: '林', he: '수풀 림', svg: 'tree', story: '나무 두 그루가 나란히 서 있는 숲이에요.', words: ['산림(山林)', '임업'] },
-        { c: '雨', he: '비 우', svg: 'rain', story: '하늘에서 빗방울이 주룩주룩 내려요.', words: ['우산(雨傘)', '폭우(暴雨)'] },
-        { c: '雪', he: '눈 설', svg: 'em:#E8F1FF:❄️', story: '비(雨)가 추워져서 하얀 눈이 됐어요!', words: ['백설(白雪)', '폭설'] },
-        { c: '風', he: '바람 풍', svg: 'em:#E3F9F6:🌬️', story: '하늘을 시원하게 가르는 바람을 뜻해요.', words: ['태풍(颱風)', '선풍기'] },
-        { c: '雲', he: '구름 운', svg: 'em:#E8F1FF:☁️', story: '비(雨)를 품고 하늘에 뜬 뭉게구름이에요.', words: ['백운(白雲)', '구름'] },
-        { c: '天', he: '하늘 천', svg: 'sun', story: '사람(大) 머리 위 드넓은 하늘이에요.', words: ['천재(天才)', '하늘'] },
-        { c: '空', he: '빌 공', svg: 'em:#E8F1FF:🌌', story: '굴을 파서 속이 텅 빈 하늘이나 빈 공간!', words: ['공기(空氣)', '공책'] },
-        { c: '星', he: '별 성', svg: 'star', story: '밤하늘에서 반짝이는 빛을 내는 별이에요.', words: ['행성(行星)', '위성'] },
-        { c: '海', he: '바다 해', svg: 'water', story: '물(氵)이 어미(母)처럼 넓게 품은 바다!', words: ['동해(東海)', '해수욕장'] },
-        { c: '江', he: '강 강', svg: 'river', story: '물(氵)이 크게 모여 흐르는 강물이에요.', words: ['한강(漢江)', '강산(江山)'] },
-        { c: '洞', he: '마을 동', svg: 'em:#FFF4D6:🏘️', story: '물(氵)을 함께(同) 쓰며 모여 사는 동네!', words: ['동네', '상동'] },
-        { c: '家', he: '집 가', svg: 'em:#FFE8EE:🏡', story: '지붕(宀) 아래 온 가족이 모이는 집이에요.', words: ['가족(家族)', '국가'] },
-        { c: '姓', he: '성 성', svg: 'family', story: '집안의 혈통을 나타내는 성씨를 뜻해요.', words: ['성명(姓名)', '백성'] },
-        { c: '名', he: '이름 명', svg: 'em:#FFF4D6:🏷️', story: '저녁(夕)에 입(口)으로 부르는 이름!', words: ['이름', '명찰(名札)'] },
-        { c: '字', he: '글자 자', svg: 'book', story: '집(宀) 안에서 아이(子)가 익히는 글자예요.', words: ['한자(漢字)', '글자'] },
-        { c: '書', he: '글 서', svg: 'book', story: '붓을 잡고 종이 위에 글씨를 쓰는 모습!', words: ['독서(讀書)', '도서관'] },
-        { c: '紙', he: '종이 지', svg: 'em:#F2EFE9:📄', story: '실처럼 가늘게 엮어 만든 하얀 종이예요.', words: ['색종이', '도화지'] },
-        { c: '筆', he: '붓 필', svg: 'em:#FFF4D6:🖌️', story: '대나무(竹) 대롱에 털을 묶은 붓이에요.', words: ['연필(鉛筆)', '필통'] },
-        { c: '算', he: '셈 산', svg: 'em:#E3F9F6:🧮', story: '대나무 산가지로 숫자를 셈하는 모습!', words: ['계산(計算)', '산수'] },
-        { c: '數', he: '셈 수', svg: 'num:123', story: '하나씩 헤아리는 숫자와 수를 뜻해요.', words: ['수학(數學)', '숫자'] },
-        { c: '記', he: '기록할 기', svg: 'book', story: '잊지 않도록 말(言)을 적어 두는 기록!', words: ['일기(日記)', '기억'] },
-        { c: '力', he: '힘 력', svg: 'em:#FFE8EE:💪', story: '팔에 불끈 힘을 주는 모습을 본떴어요.', words: ['노력(努力)', '체력'] },
-        { c: '立', he: '설 립', svg: 'person', story: '땅 위에 두 발로 똑바로 서 있는 모습!', words: ['기립(起立)', '독립'] },
-        { c: '入', he: '들 입', svg: 'door', story: '안으로 쑥 들어가는 화살표 모양이에요.', words: ['입학(入學)', '입구'] },
-        { c: '出', he: '날 출', svg: 'up', story: '산 위로 새싹이 쑥 밖으로 나오는 모습!', words: ['출발(出發)', '출구'] },
-        { c: '行', he: '다닐 행', svg: 'person', story: '사거리 길을 따라 걸어가는 모습이에요.', words: ['여행(旅行)', '은행'] },
-        { c: '步', he: '걸음 보', svg: 'foot', story: '왼발 오른발 번갈아 내딛는 걸음걸이!', words: ['산보(散步)', '보도'] },
-        { c: '歌', he: '노래 가', svg: 'em:#FFE8EE:🎵', story: '입을 벌려 신나게 부르는 노래예요.', words: ['애국가(愛國歌)', '가수'] },
-        { c: '話', he: '말씀 화', svg: 'mouth', story: '서로 마주 보고 다정하게 나누는 이야기!', words: ['대화(對話)', '전화'] },
-        { c: '語', he: '말씀 어', svg: 'mouth', story: '우리나라 말이나 외국어를 뜻해요.', words: ['국어(國語)', '영어'] },
-        { c: '時', he: '때 시', svg: 'em:#FFF4D6:⏰', story: '해(日)의 움직임으로 재는 시간이에요.', words: ['시간(時間)', '시계'] }
-      ],
-      g6: [
-        { c: '高', he: '높을 고', svg: 'mountain', story: '높다란 누각이 우뚝 서 있는 모습이에요.', words: ['고층(高層)', '최고'] },
-        { c: '古', he: '옛 고', svg: 'book', story: '열(十) 세대의 입(口)을 거쳐 내려온 옛날!', words: ['고대(古代)', '고전'] },
-        { c: '新', he: '새 신', svg: 'star', story: '새로 베어 낸 나무처럼 싱싱하고 새로워요!', words: ['신년(新年)', '최신'] },
-        { c: '明', he: '밝을 명', svg: 'sun', story: '해(日)와 달(月)이 나란히 떠서 환해요!', words: ['명랑(明朗)', '설명'] },
-        { c: '暗', he: '어두울 암', svg: 'moon', story: '해(日)가 소리(音) 속으로 숨어 어두워졌어요.', words: ['암실(暗室)', '암호'] },
-        { c: '多', he: '많을 다', svg: 'star', story: '저녁(夕)이 두 번 겹칠 만큼 많다는 뜻!', words: ['다수(多數)', '다행'] },
-        { c: '少', he: '적을 소', svg: 'small', story: '작은(小) 것에서 조금 더 덜어내어 적어요.', words: ['소년(少年)', '최소'] },
-        { c: '同', he: '한가지 동', svg: 'family', story: '여럿이 한 입(口)으로 뜻을 모아 같아요.', words: ['동시(同時)', '공동'] },
-        { c: '全', he: '온전할 전', svg: 'gold', story: '임금(王)의 보물처럼 빠짐없이 완전해요.', words: ['전체(全體)', '안전'] },
-        { c: '半', he: '반 반', svg: 'center', story: '소(牛)를 둘로 딱 나눈 절반을 뜻해요.', words: ['반분(半分)', '절반'] },
-        { c: '市', he: '저자 시', svg: 'em:#FFF4D6:🏪', story: '사람들이 물건을 사고파는 시장과 도시!', words: ['시장(市場)', '시청'] },
-        { c: '里', he: '마을 리', svg: 'earth', story: '밭(田)과 흙(土)이 어우러진 고향 마을!', words: ['고리', '천리'] },
-        { c: '道', he: '길 도', svg: 'up', story: '머리(首)를 들고 앞으로 걸어가는 큰 길!', words: ['도로(道路)', '수도'] },
-        { c: '車', he: '수레 차', svg: 'em:#FFE8EE:🚗', story: '바퀴가 위아래로 달린 자동차예요.', words: ['자동차(自動車)', '기차'] },
-        { c: '電', he: '번개 전', svg: 'em:#FFF4D6:⚡', story: '비(雨) 오는 날 번쩍이는 전기와 번개!', words: ['전기(電氣)', '전화'] },
-        { c: '話', he: '말씀 화', svg: 'mouth', story: '혀로 주고받는 다정한 이야기예요.', words: ['동화(童話)', '전화'] },
-        { c: '色', he: '빛 색', svg: 'flower', story: '얼굴에 드러나는 다양한 빛깔이에요.', words: ['색깔', '무지개색'] },
-        { c: '音', he: '소리 음', svg: 'em:#FFE8EE:🎵', story: '입에서 울려 퍼지는 아름다운 소리예요.', words: ['음악(音樂)', '발음'] },
-        { c: '樂', he: '풍류 악 / 즐길 락', svg: 'em:#E3F9F6:🎶', story: '악기를 연주하며 즐겁게 노는 모습이에요.', words: ['음악(音樂)', '오락'] },
-        { c: '活', he: '살 활', svg: 'water', story: '물(氵)을 마시고 힘차게 살아 움직여요.', words: ['생활(生活)', '활동'] },
-        { c: '動', he: '움직일 동', svg: 'person', story: '무거운(重) 것을 힘(力)으로 움직여요.', words: ['운동(運動)', '동물'] },
-        { c: '物', he: '물건 물', svg: 'em:#FFF4D6:📦', story: '세상에 존재하는 온갖 물건과 생물!', words: ['동물(動物)', '선물'] },
-        { c: '食', he: '밥 식', svg: 'em:#FFE8EE:🍚', story: '뚜껑 덮인 밥그릇에 담긴 맛있는 음식!', words: ['음식(飮食)', '식사'] },
-        { c: '飲', he: '마실 음', svg: 'water', story: '입을 벌려 시원한 물을 꿀꺽 마셔요.', words: ['음료수(飲料水)', '음식'] },
-        { c: '休', he: '쉴 휴', svg: 'tree', story: '사람(亻)이 나무(木) 아래 기대어 쉬어요.', words: ['휴일(休日)', '휴식'] },
-        { c: '安', he: '편안 안', svg: 'heart', story: '집(宀) 안에 가족(女)이 있어 편안해요.', words: ['안전(安全)', '안심'] },
-        { c: '幸', he: '다행 행', svg: 'star', story: '큰 복을 받아 기쁘고 행복한 모습이에요.', words: ['행복(幸福)', '다행'] },
-        { c: '福', he: '복 복', svg: 'gold', story: '집안에 가득 차고 넘치는 좋은 복이에요.', words: ['행복(幸福)', '복주머니'] },
-        { c: '世', he: '인간 세', svg: 'person', story: '30년이 이어지며 살아가는 넓은 세상!', words: ['세계(世界)', '세상'] },
-        { c: '界', he: '지경 계', svg: 'earth', story: '밭(田) 사이 경계가 나누어진 세계예요.', words: ['세계(世界)', '경계'] }
-      ]
-    };
-
-    const BOX_INTERVALS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 };
-
-    const STROKE_DATA = {
+const STROKE_DATA = {
       '一': ['M18 50 L82 50'],
       '二': ['M26 36 L74 36', 'M18 66 L82 66'],
       '三': ['M24 28 L76 28', 'M30 50 L70 50', 'M18 74 L82 74'],
@@ -1343,9 +1398,79 @@
       '左': ['M22 32 L78 32', 'M48 18 Q40 54 18 78', 'M38 52 L72 52', 'M54 52 L54 78', 'M28 78 L80 78'],
       '右': ['M48 18 Q40 52 18 76', 'M20 34 L80 34', 'M38 52 L38 80', 'M38 52 L74 52 L74 80', 'M40 78 L72 78'],
       '林': ['M16 38 L44 38', 'M30 18 L30 82', 'M28 40 L16 68', 'M32 40 L44 62', 'M54 38 L84 38', 'M68 18 L68 82', 'M66 40 L54 68', 'M70 40 L84 70']
+    }
+
+const BASIC_DECK = [ { c: '一', he: '한 일', svg: 'num:1', story: '손가락 하나를 옆으로 쭉~ 뻗은 모양이에요! 숫자 1!', words: ['일등(一等)', '하루(一日)'] }, { c: '二', he: '두 이', svg: 'num:2', story: '막대기 두 개가 나란히 누워 있어요! 숫자 2!', words: ['이층(二層)', '둘'] }, { c: '三', he: '석 삼', svg: 'num:3', story: '막대기 세 개가 하나, 둘, 셋! 쌓여 있어요!', words: ['삼각형(三角形)', '셋'] }, { c: '四', he: '넉 사', svg: 'num:4', story: '네모난 창문 안에 4개의 공간이 쏙 들어 있어요!', words: ['사계절(四季)', '넷'] }, { c: '五', he: '다섯 오', svg: 'num:5', story: '손가락 다섯 개처럼 5를 나타내는 신기한 글자예요!', words: ['오각형(五角形)', '다섯'] }, { c: '六', he: '여섯 육', svg: 'num:6', story: '지붕 아래에 두 다리가 튼튼하게 서 있는 숫자 6!', words: ['육각형(六角形)', '여섯'] }, { c: '七', he: '일곱 칠', svg: 'num:7', story: '숫자 7을 거꾸로 꺾어 놓은 것처럼 생겼어요!', words: ['칠월(七月)', '일곱'] }, { c: '八', he: '여덟 팔', svg: 'num:8', story: '양쪽으로 사이좋게 쫙 갈라진 모양이에요! 여덟 팔!', words: ['팔월(八月)', '여덟'] }, { c: '九', he: '아홉 구', svg: 'num:9', story: '팔을 구부리고 힘주는 모습 닮았죠? 아홉 구!', words: ['구월(九月)', '아홉'] }, { c: '十', he: '열 십', svg: 'num:10', story: '가로와 세로가 만나 십자가(+)가 되었어요! 열 십!', words: ['십원(十圓)', '열'] }, { c: '日', he: '날 일', svg: 'sun', story: '동그란 해님이 네모 창문 안에 반짝반짝 떠 있어요!', words: ['일요일(日曜日)', '생일(生日)'] }, { c: '月', he: '달 월', svg: 'moon', story: '밤하늘에 뜬 초승달이 쏙 닮았어요! 달 월!', words: ['월요일(月曜日)', '보름달'] }, { c: '火', he: '불 화', svg: 'fire', story: '활활 타오르는 불꽃 양옆으로 불똥이 탁탁 튀어요!', words: ['화요일(火曜日)', '불꽃'] }, { c: '水', he: '물 수', svg: 'water', story: '시원한 시냇물이 졸졸졸 흘러가는 물줄기 모양이에요!', words: ['수요일(水曜日)', '수영(水泳)'] }, { c: '木', he: '나무 목', svg: 'tree', story: '큰 나무 기둥 위로 가지가 뻗고 아래로 뿌리가 내렸어요!', words: ['목요일(木曜日)', '나무'] }, { c: '金', he: '쇠 금', svg: 'gold', story: '땅속에 반짝이는 황금 보물이 숨어 있는 모습이에요!', words: ['금요일(金曜日)', '금메달'] }, { c: '土', he: '흙 토', svg: 'earth', story: '흙 위에 작은 새싹이 뾰족! 올라온 모습이에요!', words: ['토요일(土曜日)', '흙놀이'] }, { c: '山', he: '메 산', svg: 'mountain', story: '높은 산봉우리 3개가 나란히 솟아 있어요! 야호~!', words: ['산책(散策)', '등산(登山)'] }, { c: '川', he: '내 천', svg: 'river', story: '물줄기 세 개가 구불구불 강으로 흘러가요!', words: ['하천(河川)', '시냇물'] }, { c: '人', he: '사람 인', svg: 'person', story: '두 다리로 씩씩하게 걸어가는 사람 옆모습이에요!', words: ['인간(人間)', '어른'] }, { c: '口', he: '입 구', svg: 'mouth', story: '아~ 하고 크게 벌린 네모난 입 모양이에요!', words: ['입구(入口)', '출구(出口)'] }, { c: '目', he: '눈 목', svg: 'eye', story: '반짝반짝 뜨고 있는 우리 눈을 세워 놓은 모양이에요!', words: ['목표(目標)', '눈동자'] }, { c: '耳', he: '귀 이', svg: 'ear', story: '소리 잘 듣는 예쁜 귀 모양이 그대로 그려졌어요!', words: ['이비인후과', '귀'] }, { c: '手', he: '손 수', svg: 'hand', story: '손가락을 쫙 편 손바닥을 닮았어요! 짝짝짝!', words: ['박수(拍手)', '수건(手巾)'] }, { c: '足', he: '발 족', svg: 'foot', story: '무릎 아래로 튼튼한 다리와 발이 딛고 서 있어요!', words: ['축구(蹴球)', '만족(滿足)'] }, { c: '大', he: '큰 대', svg: 'big', story: '사람이 팔다리를 크게 벌리고 "이만큼 크다!" 해요!', words: ['대왕(大王)', '대문(大門)'] }, { c: '小', he: '작을 소', svg: 'small', story: '작은 물방울 세 개가 오밀조밀 모여 있어요!', words: ['소풍(逍風)', '작은별'] }, { c: '上', he: '위 상', svg: 'up', story: '바닥 선 위로 깃발이 위로 쑥 올라가 있어요!', words: ['옥상(屋上)', '위층'] }, { c: '下', he: '아래 하', svg: 'down', story: '천장 선 아래로 쭉 내려가 있어요! 아래 하!', words: ['지하(地下)', '아래층'] }, { c: '中', he: '가운데 중', svg: 'center', story: '네모 과녁 한가운데에 화살이 딱 꽂혔어요!', words: ['중심(中心)', '가운데'] }, { c: '犬', he: '개 견', svg: 'em:#FFF4D6:🐶', story: '꼬리를 흔들며 반겨주는 귀여운 강아지!', words: ['애완견', '강아지'] }, { c: '牛', he: '소 우', svg: 'em:#FFE8EE:🐮', story: '머리에 뿔이 두 개 뾰족 난 음메~ 소예요!', words: ['우유(牛乳)', '한우'] }, { c: '馬', he: '말 마', svg: 'em:#E3F9F6:🐴', story: '갈기를 휘날리며 다그닥다그닥 달리는 말!', words: ['백마(白馬)', '목마'] }, { c: '羊', he: '양 양', svg: 'em:#FFF4D6:🐑', story: '복슬복슬 하얀 털과 예쁜 뿔이 달린 양!', words: ['양떼', '아기양'] }, { c: '魚', he: '물고기 어', svg: 'em:#E3F9F6:🐟', story: '물속에서 꼬리를 살랑살랑 헤엄치는 물고기!', words: ['인어(人魚)', '금붕어'] }, { c: '鳥', he: '새 조', svg: 'em:#FFF4D6:🐦', story: '눈을 동그랗게 뜨고 나뭇가지에 앉은 새!', words: ['백조(白鳥)', '참새'] }, { c: '花', he: '꽃 화', svg: 'flower', story: '풀 아래에 알록달록 예쁜 꽃이 활짝 피었어요!', words: ['화분(花盆)', '꽃밭'] }, { c: '雨', he: '비 우', svg: 'rain', story: '창문 밖으로 빗방울이 똑똑똑 떨어지는 모습!', words: ['우산(雨傘)', '빗방울'] }, { c: '心', he: '마음 심', svg: 'heart', story: '두근두근 뛰는 따뜻한 심장(마음)을 그렸어요!', words: ['마음', '안심(安心)'] }, { c: '門', he: '문 문', svg: 'door', story: '양쪽으로 활짝 열리는 대문 두 짝을 그렸어요!', words: ['대문(大門)', '문패(門牌)'] }
+];
+const G8_DECK = [{"c": "校","he": "학교 교","svg": "school","story": "나무(木) 울타리 안에서 친구들과 함께 배우는 곳이에요.","words": ["학교(學校)","교실(教室)"]},{"c": "敎","he": "가르칠 교","svg": "school","story": "어른이 아이에게 글과 예절을 차근차근 가르쳐 주는 모습!","words": ["교육(敎育)","교사(敎師)"]},{"c": "九","he": "아홉 구","svg": "num:9","story": "팔을 구부려 힘을 모은 손 모양에서 나온 숫자 9!","words": ["九月(구월)","구구단(九九段)"]},{"c": "國","he": "나라 국","svg": "em:#E3F9F6:🇰🇷","story": "울타리(囗) 안에 백성과 보물을 지키는 나라!","words": ["국가(國家)","한국(韓國)"]},{"c": "軍","he": "군사 군","svg": "em:#E8F8DF:🛡️","story": "수레(車)를 빙 둘러 세워 진영을 지키는 군사들!","words": ["군인(軍人)","군대(軍隊)"]},{"c": "金","he": "쇠 금","svg": "gold","story": "땅속에 반짝반짝 숨어 있는 금과 쇠!","words": ["黃金(황금)","金曜日(금요일)"]},{"c": "南","he": "남녘 남","svg": "cmp:南","story": "따뜻한 바람이 불어와 풀이 자라는 남쪽 방향!","words": ["南方(남방)","南極(남극)"]},{"c": "女","he": "계집 녀","svg": "family","story": "단정하게 앉아 있는 여자의 모습을 그렸어요.","words": ["여자(女子)","남녀(男女)"]},{"c": "年","he": "해 년","svg": "em:#FFF4D6:📅","story": "곡식을 한 번 거두면 한 해가 지나가요.","words": ["내년(來年)","연도(年度)"]},{"c": "大","he": "큰 대","svg": "big","story": "사람이 두 팔을 쫙 벌린 모습, “이만큼 커요!”","words": ["대문(大門)","대한민국(大韓民國)"]},{"c": "東","he": "동녘 동","svg": "cmp:東","story": "나무(木) 사이로 아침 해(日)가 떠오르는 동쪽!","words": ["東方(동방)","東海(동해)"]},{"c": "六","he": "여섯 륙","svg": "num:6","story": "지붕 아래 두 기둥이 서 있는 숫자 6!","words": ["유월(六月)","육법(六法)"]},{"c": "萬","he": "일만 만","svg": "num:10000","story": "셀 수 없이 아주 많다는 뜻의 숫자 만!","words": ["만세(萬歲)","만원(萬圓)"]},{"c": "母","he": "어미 모","svg": "em:#FFE8EE:👩","story": "아이를 따뜻하게 품에 안은 엄마예요.","words": ["부모(父母)","모친(母親)"]},{"c": "木","he": "나무 목","svg": "tree","story": "줄기와 가지, 뿌리가 뻗은 나무 모양!","words": ["수목(樹木)","목요일(木曜日)"]},{"c": "門","he": "문 문","svg": "door","story": "양쪽으로 활짝 열리는 문 두 짝이에요.","words": ["대문(大門)","교문(校門)"]},{"c": "民","he": "백성 민","svg": "family","story": "나라를 함께 이루고 살아가는 사람들!","words": ["국민(國民)","시민(市民)"]},{"c": "白","he": "흰 백","svg": "moon","story": "눈처럼 하얗고 밝다는 뜻이에요.","words": ["백색(白色)","백설(白雪)"]},{"c": "父","he": "아비 부","svg": "em:#E3F9F6:👨","story": "손에 도구를 들고 가족을 지키는 아빠!","words": ["부모(父母)","부친(父親)"]},{"c": "北","he": "북녘 북","svg": "cmp:北","story": "둘이 등을 맞대고 선 모양, 추운 북쪽 방향!","words": ["北方(북방)","北極(북극)"]},{"c": "四","he": "넉 사","svg": "num:4","story": "네모 창문 안에 방이 네 개 있는 숫자 4!","words": ["사월(四月)","사방(四方)"]},{"c": "山","he": "메 산","svg": "mountain","story": "높은 산봉우리 세 개가 나란히 솟았어요.","words": ["등산(登山)","산맥(山脈)"]},{"c": "三","he": "석 삼","svg": "num:3","story": "막대기 세 개를 하나, 둘, 셋 쌓은 숫자 3!","words": ["삼월(三月)","삼각형(三角形)"]},{"c": "生","he": "날 생","svg": "earth","story": "땅에서 새싹이 힘차게 태어나는 모습!","words": ["학생(學生)","생일(生日)"]},{"c": "西","he": "서녘 서","svg": "cmp:西","story": "해가 지고 새가 둥지로 돌아가는 서쪽!","words": ["西方(서방)","西海(서해)"]},{"c": "先","he": "먼저 선","svg": "up","story": "다른 사람보다 한 발 앞서 나가는 모습!","words": ["先生(선생)","優先(우선)"]},{"c": "小","he": "작을 소","svg": "small","story": "작은 알갱이 세 개가 모인 작다는 뜻!","words": ["소설(小說)","소형(小型)"]},{"c": "水","he": "물 수","svg": "water","story": "시냇물이 굽이굽이 흐르는 모습이에요.","words": ["수영(水泳)","수도(水道)"]},{"c": "室","he": "집 실","svg": "em:#FFF4D6:🏠","story": "지붕(宀) 아래 아늑한 방, 집을 뜻해요.","words": ["교실(教室)","거실(居室)"]},{"c": "十","he": "열 십","svg": "num:10","story": "가로와 세로가 만나 십자가 된 숫자 10!","words": ["십자(十字)","시월(十月)"]},{"c": "五","he": "다섯 오","svg": "num:5","story": "다섯 손가락을 엮은 모양에서 나온 숫자 5!","words": ["오월(五月)","오감(五感)"]},{"c": "王","he": "임금 왕","svg": "gold","story": "하늘과 땅과 사람을 잇는 임금님!","words": ["왕자(王子)","국왕(國王)"]},{"c": "外","he": "바깥 외","svg": "em:#FFF4D6:🌳","story": "저녁(夕)에 문 밖으로 나가는 바깥쪽!","words": ["외국(外國)","해외(海外)"]},{"c": "月","he": "달 월","svg": "moon","story": "밤하늘에 뜬 초승달, 그리고 한 달!","words": ["월요일(月曜日)","정월(正月)"]},{"c": "二","he": "두 이","svg": "num:2","story": "막대기 두 개가 나란히 누운 숫자 2!","words": ["이월(二月)","이층(二層)"]},{"c": "人","he": "사람 인","svg": "person","story": "두 다리로 씩씩하게 서 있는 사람의 모습!","words": ["인간(人間)","인구(人口)"]},{"c": "一","he": "한 일","svg": "num:1","story": "손가락 하나를 옆으로 뻗은 숫자 1!","words": ["일월(一月)","일등(一等)"]},{"c": "日","he": "날 일","svg": "sun","story": "동그란 해가 네모 창문 안에 떠 있어요.","words": ["일기(日記)","생일(生日)"]},{"c": "長","he": "긴 장","svg": "em:#E3F9F6:📏","story": "긴 머리카락처럼 길다, 그리고 어른이라는 뜻!","words": ["교장(校長)","성장(成長)"]},{"c": "弟","he": "아우 제","svg": "em:#E8F8DF:👶","story": "형 뒤를 졸졸 따라오는 귀여운 동생!","words": ["형제(兄弟)","제자(弟子)"]},{"c": "中","he": "가운데 중","svg": "center","story": "네모 한가운데를 세로로 뚫고 지나가요!","words": ["중심(中心)","중학교(中學校)"]},{"c": "靑","he": "푸를 청","svg": "tree","story": "푸른 하늘과 파란 풀의 빛깔이에요.","words": ["청년(靑年)","청색(靑色)"]},{"c": "寸","he": "마디 촌","svg": "hand","story": "손목에서 한 마디 길이를 재는 자예요.","words": ["삼촌(三寸)","사촌(四寸)"]},{"c": "七","he": "일곱 칠","svg": "num:7","story": "숫자 7을 거꾸로 꺾어 놓은 모양!","words": ["칠월(七月)","칠석(七夕)"]},{"c": "土","he": "흙 토","svg": "earth","story": "흙 위로 새싹이 뾰족 올라온 모습!","words": ["토요일(土曜日)","국토(國土)"]},{"c": "八","he": "여덟 팔","svg": "num:8","story": "양쪽으로 사이좋게 쫙 갈라진 숫자 8!","words": ["팔월(八月)","팔도(八道)"]},{"c": "學","he": "배울 학","svg": "book","story": "지붕 아래 아이(子)가 두 손으로 책을 받들고 공부해요.","words": ["학교(學校)","학생(學生)"]},{"c": "韓","he": "한국 한","svg": "em:#FFE8EE:🇰🇷","story": "우리나라 대한민국을 뜻하는 한자예요.","words": ["한국(韓國)","대한(大韓)"]},{"c": "兄","he": "형 형","svg": "em:#FFF4D6:👦","story": "입(口)으로 동생에게 말해 주는 든든한 형!","words": ["형제(兄弟)","형님(兄님)"]},{"c": "火","he": "불 화","svg": "fire","story": "불꽃이 활활 타오르고 불똥이 톡톡 튀어요.","words": ["화산(火山)","화요일(火曜日)"]}];
+const G7II_DECK = [{"c": "家","he": "집 가","svg": "em:#FFE8EE:🏡","story": "지붕(宀) 아래 온 가족이 모여 사는 집이에요.","words": ["가족(家族)","국가(國家)"]},{"c": "間","he": "사이 간","svg": "center","story": "문(門) 틈으로 해(日)가 비치는 사이 공간!","words": ["시간(時間)","중간(中間)"]},{"c": "江","he": "강 강","svg": "river","story": "물(氵)이 넓게 모여 힘차게 흐르는 강!","words": ["한강(漢江)","강물(江물)"]},{"c": "車","he": "수레 차","svg": "em:#FFE8EE:🚗","story": "바퀴 두 개가 위아래로 달린 수레!","words": ["자동차(自動車)","기차(汽車)"]},{"c": "工","he": "장인 공","svg": "book","story": "자와 곡자를 들고 물건을 뚝딱 만드는 장인!","words": ["공장(工場)","공부(工夫)"]},{"c": "空","he": "빌 공","svg": "em:#E8F1FF:🌌","story": "굴을 파서 속이 텅 빈 것, 하늘과 빈 공간!","words": ["공기(空氣)","공중(空中)"]},{"c": "氣","he": "기운 기","svg": "em:#E3F9F6:🌬️","story": "밥(米)을 지으면 김이 모락모락, 눈에 안 보이는 기운!","words": ["공기(空氣)","기운(氣運)"]},{"c": "記","he": "기록할 기","svg": "book","story": "잊지 않도록 말(言)을 적어 두는 기록!","words": ["일기(日記)","기억(記憶)"]},{"c": "男","he": "사내 남","svg": "person","story": "밭(田)에서 힘(力)을 써서 일하는 사내!","words": ["남자(男子)","남매(男妹)"]},{"c": "內","he": "안 내","svg": "door","story": "문 안쪽으로 사람이 쏙 들어간 안쪽이에요.","words": ["실내(室內)","안내(案內)"]},{"c": "農","he": "농사 농","svg": "earth","story": "곡식(辰)을 심고 가꾸는 농사일!","words": ["농사(農事)","농부(農夫)"]},{"c": "答","he": "대답 답","svg": "mouth","story": "대나무(竹)로 만든 붓으로 또박또박 답을 써요.","words": ["대답(對答)","정답(正答)"]},{"c": "道","he": "길 도","svg": "up","story": "머리(首)를 들고 앞으로 걸어가는 큰길!","words": ["도로(道路)","수도(水道)"]},{"c": "動","he": "움직일 동","svg": "person","story": "무거운(重) 것을 힘(力)으로 움직여요.","words": ["동물(動物)","운동(運動)"]},{"c": "力","he": "힘 력","svg": "em:#FFE8EE:💪","story": "팔에 불끈 힘을 주는 모습을 그렸어요.","words": ["노력(努力)","체력(體力)"]},{"c": "立","he": "설 립","svg": "person","story": "땅 위에 두 발로 똑바로 서 있는 모습!","words": ["독립(獨立)","기립(起立)"]},{"c": "每","he": "매양 매","svg": "em:#FFF4D6:📅","story": "어머니(母)가 늘 곁에 있듯이 ‘매번, 늘’이라는 뜻!","words": ["매일(每日)","매주(每週)"]},{"c": "名","he": "이름 명","svg": "em:#FFF4D6:🏷️","story": "저녁(夕)에 입(口)으로 불러 주는 이름!","words": ["명찰(名札)","성명(姓名)"]},{"c": "物","he": "물건 물","svg": "em:#FFF4D6:📦","story": "소(牛) 같은 재산, 세상의 온갖 물건!","words": ["물건(物件)","동물(動物)"]},{"c": "方","he": "모 방","svg": "center","story": "네모난 깃발이 바람에 펄럭이는 방향과 모서리!","words": ["방법(方法)","사방(四方)"]},{"c": "不","he": "아닐 불","svg": "star","story": "새가 하늘 위로 날아가며 “아니야!” 하는 모양!","words": ["부족(不足)","불안(不安)"]},{"c": "事","he": "일 사","svg": "book","story": "손에 붓을 들고 벌어지는 온갖 일을 적어요.","words": ["사업(事業)","사고(事故)"]},{"c": "上","he": "윗 상","svg": "up","story": "바닥 선 위로 깃발이 쑥 올라가 있는 위쪽!","words": ["옥상(屋上)","상승(上昇)"]},{"c": "姓","he": "성 성","svg": "family","story": "여자(女)가 살아온 집안의 혈통, 성씨!","words": ["성명(姓名)","성씨(姓氏)"]},{"c": "世","he": "인간 세","svg": "person","story": "三十年 동안 이어지는 사람들의 세상!","words": ["세계(世界)","세상(世上)"]},{"c": "手","he": "손 수","svg": "hand","story": "다섯 손가락을 쫙 편 손바닥을 그렸어요.","words": ["수건(手巾)","박수(拍手)"]},{"c": "時","he": "때 시","svg": "em:#FFF4D6:⏰","story": "해(日)의 움직임으로 재는 때와 시간!","words": ["시간(時間)","시계(時計)"]},{"c": "市","he": "저자 시","svg": "em:#FFF4D6:🏪","story": "수건(巾)을 걸어 두고 물건을 사고파는 시장!","words": ["시장(市場)","도시(都市)"]},{"c": "食","he": "밥 식","svg": "em:#FFE8EE:🍚","story": "뚜껑 덮인 밥그릇에 담긴 맛있는 밥!","words": ["음식(飮食)","식사(食事)"]},{"c": "安","he": "편안 안","svg": "heart","story": "지붕(宀) 아래 여인(女)이 있어 마음이 편안해요.","words": ["안전(安全)","안심(安心)"]},{"c": "午","he": "낮 오","svg": "sun","story": "절구통에 절굿공이를 세운 모양, 해가 한가운데 온 낮!","words": ["오전(午前)","오후(午後)"]},{"c": "右","he": "오를 우","svg": "em:#FFE8EE:➡️","story": "오른손으로 입(口)에 음식을 넣어 주는 오른쪽!","words": ["우회전(右回轉)","우측(右側)"]},{"c": "子","he": "아들 자","svg": "em:#E8F8DF:👶","story": "팔을 벌린 아기 모양, 아들과 아이를 뜻해요.","words": ["자손(子孫)","남자(男子)"]},{"c": "自","he": "스스로 자","svg": "person","story": "내 코(自)를 가리키며 “나, 스스로!”","words": ["자신(自身)","자동(自動)"]},{"c": "場","he": "마당 장","svg": "em:#FFF4D6:🏟️","story": "흙(土)을 펴서 햇볕(昜)이 잘 드는 넓은 마당!","words": ["운동장(運動場)","시장(市場)"]},{"c": "電","he": "번개 전","svg": "em:#FFF4D6:⚡","story": "비(雨) 오는 날 번쩍! 번개와 전기!","words": ["전기(電氣)","전화(電話)"]},{"c": "前","he": "앞 전","svg": "up","story": "배가 물 위를 앞으로 쭉 나아가는 앞쪽!","words": ["오전(午前)","전진(前進)"]},{"c": "全","he": "온전 전","svg": "gold","story": "지붕(人) 아래 임금(王)처럼 빠짐없이 온전해요.","words": ["전체(全體)","안전(安全)"]},{"c": "正","he": "바를 정","svg": "star","story": "한(一) 줄 위에 바르게 멈춰 선 모습, 바르다!","words": ["정답(正答)","정문(正門)"]},{"c": "足","he": "발 족","svg": "foot","story": "무릎 아래로 발과 발가락이 딛고 서 있어요.","words": ["만족(滿足)","수족(手足)"]},{"c": "左","he": "왼 좌","svg": "em:#E3F9F6:⬅️","story": "왼손으로 일을 도우며 왼쪽을 가리켜요.","words": ["좌회전(左回轉)","좌우(左右)"]},{"c": "直","he": "곧을 직","svg": "up","story": "눈(目)으로 똑바로 보고 곧게 서 있는 모습!","words": ["정직(正直)","직립(直立)"]},{"c": "平","he": "평평할 평","svg": "center","story": "숨(呼)이 고르게 나가듯 평평하고 고른 상태!","words": ["평화(平和)","수평(水平)"]},{"c": "下","he": "아래 하","svg": "down","story": "천장 선 아래로 쭉 내려가 있는 아래쪽!","words": ["지하(地下)","하강(下降)"]},{"c": "漢","he": "한수 한","svg": "em:#E3F9F6:🇰🇷","story": "큰 물(氵)과 한나라, 우리 한자와 한강의 ‘한’!","words": ["한강(漢江)","한자(漢字)"]},{"c": "海","he": "바다 해","svg": "water","story": "물(氵)이 어미(母)처럼 넓게 품은 바다!","words": ["해수욕(海水浴)","해외(海外)"]},{"c": "話","he": "말씀 화","svg": "mouth","story": "혀(舌)로 주고받는 다정한 이야기!","words": ["대화(對話)","전화(電話)"]},{"c": "活","he": "살 활","svg": "water","story": "물(氵)을 마시고 혀(舌)로 맛보며 힘차게 살아요.","words": ["생활(生活)","활동(活動)"]},{"c": "孝","he": "효도 효","svg": "heart","story": "늙은 어른(老)을 아이(子)가 받들어 모시는 효도!","words": ["효도(孝道)","효자(孝子)"]},{"c": "後","he": "뒤 후","svg": "down","story": "발걸음(夂)이 천천히 뒤따라오는 뒤쪽!","words": ["오후(午後)","후배(後輩)"]}];
+const G7NEW_DECK = [{"c": "歌","he": "노래 가","svg": "em:#FFE8EE:🎵","story": "입을 벌리고 “아～” 하고 신나게 부르는 노래!","words": ["歌手(가수)","歌謠(가요)"]},{"c": "口","he": "입 구","svg": "mouth","story": "“아～” 하고 크게 벌린 네모난 입 모양!","words": ["入口(입구)","人口(인구)"]},{"c": "旗","he": "기 기","svg": "em:#FFE8EE:🚩","story": "깃대에 펄럭펄럭 매달린 깃발!","words": ["國旗(국기)","太極旗(태극기)"]},{"c": "同","he": "한가지 동","svg": "family","story": "여럿이 한 입(口)으로 뜻을 모으면 ‘같다, 함께’!","words": ["同時(동시)","共同(공동)"]},{"c": "洞","he": "골 동","svg": "em:#FFF4D6:🏘️","story": "물(氵)이 같은(同) 곳으로 모여 사는 마을과 골짜기!","words": ["洞窟(동굴)","洞네(동네)"]},{"c": "冬","he": "겨울 동","svg": "em:#E8F1FF:⛄","story": "얼음(冫)이 얼고 해가 짧은 추운 겨울!","words": ["冬至(동지)","冬眠(동면)"]},{"c": "登","he": "오를 등","svg": "mountain","story": "두 발(癶)로 산을 힘차게 올라가요!","words": ["登山(등산)","登校(등교)"]},{"c": "來","he": "올 래","svg": "em:#E3F9F6:👣","story": "밀(來)을 베러 사람들이 찾아오는 ‘오다’!","words": ["未來(미래)","來年(내년)"]},{"c": "老","he": "늙을 로","svg": "em:#E8F8DF:👴","story": "허리가 굽고 지팡이를 짚은 늙은 어른!","words": ["老人(노인)","敬老(경로)"]},{"c": "里","he": "마을 리","svg": "earth","story": "밭(田)과 흙(土)이 어우러진 고향 마을, 거리의 단위!","words": ["千里(천리)","萬里(만리)"]},{"c": "林","he": "수풀 림","svg": "tree","story": "나무(木) 두 그루가 나란히 서 있는 숲!","words": ["山林(산림)","森林(삼림)"]},{"c": "面","he": "낯 면","svg": "em:#FFE8EE:😊","story": "얼굴의 낯, 그리고 평평한 넓이를 뜻해요.","words": ["表面(표면)","四面(사면)"]},{"c": "命","he": "목숨 명","svg": "heart","story": "입(口)으로 명령을 내려 목숨을 살리는 ‘목숨’!","words": ["生命(생명)","運命(운명)"]},{"c": "文","he": "글월 문","svg": "book","story": "무늬처럼 곱게 그어진 글과 글월!","words": ["文字(문자)","文化(문화)"]},{"c": "問","he": "물을 문","svg": "mouth","story": "문(門) 안에 입(口)이 있어 “이게 뭐예요?” 묻는 것!","words": ["質問(질문)","問題(문제)"]},{"c": "百","he": "일백 백","svg": "num:100","story": "맨 위 한 획에 흰(白) 것이 백 개, 숫자 100!","words": ["百姓(백성)","百貨店(백화점)"]},{"c": "夫","he": "지아비 부","svg": "person","story": "머리에 비녀를 꽂은 어른 남자, 지아비!","words": ["夫婦(부부)","農夫(농부)"]},{"c": "算","he": "셈 산","svg": "em:#E3F9F6:🧮","story": "대나무(竹) 산가지로 숫자를 딸깍딸깍 셈해요.","words": ["計算(계산)","算數(산수)"]},{"c": "色","he": "빛 색","svg": "flower","story": "사람 얼굴에 드러나는 여러 가지 빛깔!","words": ["靑色(청색)","色깔(색깔)"]},{"c": "夕","he": "저녁 석","svg": "moon","story": "해가 질 무렵 초승달이 살짝 보이는 저녁!","words": ["夕陽(석양)","七夕(칠석)"]},{"c": "少","he": "적을 소","svg": "small","story": "작은(小) 것에서 한 삐침을 덜어 내 ‘적다’!","words": ["少女(소녀)","少量(소량)"]},{"c": "所","he": "바 소","svg": "center","story": "도끼(斤)로 문(戶)을 고치는 일이 벌어지는 곳!","words": ["場所(장소)","住所(주소)"]},{"c": "數","he": "셈 수","svg": "num:123","story": "손으로 하나씩 헤아리는 셈과 숫자!","words": ["數學(수학)","數字(숫자)"]},{"c": "植","he": "심을 식","svg": "tree","story": "나무(木)를 땅에 곧게(直) 심는 모습!","words": ["植物(식물)","植木(식목)"]},{"c": "心","he": "마음 심","svg": "heart","story": "두근두근 뛰는 따뜻한 심장, 마음!","words": ["中心(중심)","安心(안심)"]},{"c": "語","he": "말씀 어","svg": "mouth","story": "말(言)과 나(吾)가 만나 서로 주고받는 말!","words": ["英語(영어)","國語(국어)"]},{"c": "然","he": "그럴 연","svg": "em:#FFF4D6:🔥","story": "개고기(肰)를 불(灬)에 굽듯 당연히 ‘그렇다’!","words": ["自然(자연)","偶然(우연)"]},{"c": "有","he": "있을 유","svg": "star","story": "달(月)이 떠 있는 밤에도 뭔가 ‘있다’는 뜻!","words": ["所有(소유)","有名(유명)"]},{"c": "育","he": "기를 육","svg": "em:#E8F8DF:🌱","story": "아이(子)가 자라며 어른이 되도록 기르는 일!","words": ["敎育(교육)","體育(체육)"]},{"c": "邑","he": "고을 읍","svg": "em:#FFF4D6:🏘️","story": "성(口)과 사람이 모여 사는 작은 고을!","words": ["邑內(읍내)","邑(고을)"]},{"c": "入","he": "들 입","svg": "door","story": "안으로 쑥 들어가는 화살표 모양!","words": ["入口(입구)","入學(입학)"]},{"c": "字","he": "글자 자","svg": "book","story": "집(宀) 안에서 아이(子)가 하나씩 익히는 글자!","words": ["漢字(한자)","文字(문자)"]},{"c": "祖","he": "할아비 조","svg": "family","story": "제사(示)를 모시는 우리 집안의 윗대 어른!","words": ["祖父(조부)","祖國(조국)"]},{"c": "住","he": "살 주","svg": "em:#FFE8EE:🏠","story": "사람(亻)이 머물며 사는 집과 동네!","words": ["住所(주소)","居住(거주)"]},{"c": "主","he": "임금 주","svg": "em:#FFF4D6:👑","story": "촛불(丶)을 밝힌 집의 으뜸, 주인과 임금!","words": ["主人(주인)","主力(주력)"]},{"c": "重","he": "무거울 중","svg": "em:#E3F9F6:⚖️","story": "사람(人)이 무거운 짐을 진 모습, 무겁다!","words": ["重要(중요)","體重(체중)"]},{"c": "紙","he": "종이 지","svg": "em:#F2EFE9:📄","story": "실(糸)처럼 가는 것을 엮어 만든 종이!","words": ["白紙(백지)","新聞紙(신문지)"]},{"c": "地","he": "따 지","svg": "earth","story": "흙(土)과 뱀(也)이 어우러진 넓은 땅!","words": ["土地(토지)","地球(지구)"]},{"c": "千","he": "일천 천","svg": "num:1000","story": "사람(人) 위에 한 획을 그은 숫자 1000!","words": ["千圓(천원)","千里(천리)"]},{"c": "天","he": "하늘 천","svg": "sun","story": "사람(大) 머리 위로 드넓게 펼쳐진 하늘!","words": ["天才(천재)","天氣(천기)"]},{"c": "川","he": "내 천","svg": "river","story": "물줄기 세 개가 구불구불 흐르는 내!","words": ["山川(산천)","河川(하천)"]},{"c": "草","he": "풀 초","svg": "em:#E8F8DF:🌿","story": "땅 위로 풀잎이 일찍 새벽에 돋아나는 풀!","words": ["草原(초원)","花草(화초)"]},{"c": "村","he": "마을 촌","svg": "em:#E8F8DF:🏡","story": "나무(木)와 마디(寸)로 이루어진 작은 마을!","words": ["山村(산촌)","村長(촌장)"]},{"c": "秋","he": "가을 추","svg": "em:#FFF4D6:🍂","story": "벼(禾)가 황금빛으로 익는 풍성한 가을!","words": ["秋夕(추석)","秋收(추수)"]},{"c": "春","he": "봄 춘","svg": "em:#FFE8EE:🌸","story": "따스한 해(日) 아래 풀이 돋고 싹이 트는 봄!","words": ["春川(춘천)","靑春(청춘)"]},{"c": "出","he": "날 출","svg": "up","story": "산(山) 위로 새싹이 쑥 밖으로 나오는 모습!","words": ["出入(출입)","出發(출발)"]},{"c": "便","he": "편할 편","svg": "em:#FFF4D6:✉️","story": "사람(亻)이 또박또박(更) 편하게 하는 것, 편지!","words": ["便紙(편지)","便利(편리)"]},{"c": "夏","he": "여름 하","svg": "em:#E3F9F6:🌻","story": "머리(頁)에 큰 모자를 쓰고 걷는 더운 여름!","words": ["夏季(하계)","初夏(초하)"]},{"c": "花","he": "꽃 화","svg": "flower","story": "풀(艹) 아래에서 사람(化)들처럼 피어난 꽃!","words": ["花盆(화분)","無窮花(무궁화)"]},{"c": "休","he": "쉴 휴","svg": "tree","story": "사람(亻)이 나무(木) 아래 기대어 쉬는 모습!","words": ["休日(휴일)","休息(휴식)"]}];
+const G6II_DECK = [{"c": "各","he": "각각 각","svg": "star","story": "집(夂)에 들어온 입(口)마다 하나씩, 저마다 ‘각각’!","words": ["各國(각국)","各各(각각)"]},{"c": "角","he": "뿔 각","svg": "center","story": "짐승의 뾰족한 뿔, 그리고 모가 난 모서리!","words": ["三角(삼각)","角度(각도)"]},{"c": "界","he": "지경 계","svg": "earth","story": "밭(田) 사이를 긋는 선, 나뉜 지경과 세계!","words": ["世界(세계)","境界(경계)"]},{"c": "計","he": "셀 계","svg": "em:#E3F9F6:🧮","story": "말(言)로 하나씩 헤아리는 셈, 시계의 계!","words": ["計算(계산)","時計(시계)"]},{"c": "高","he": "높을 고","svg": "mountain","story": "높다란 누각이 우뚝 솟은 모습!","words": ["高等(고등)","最高(최고)"]},{"c": "公","he": "공평할 공","svg": "em:#E8F8DF:🏞️","story": "여럿(八)이 함께 나누는 사사로움이 없는 ‘공평’!","words": ["公園(공원)","公共(공공)"]},{"c": "共","he": "한가지 공","svg": "family","story": "두 손으로 함께 받들어 올리는 ‘함께’!","words": ["共同(공동)","共感(공감)"]},{"c": "功","he": "공 공","svg": "star","story": "힘(力)을 들여 일을 이루어 낸 공적!","words": ["成功(성공)","功勞(공로)"]},{"c": "果","he": "실과 과","svg": "em:#FFE8EE:🍎","story": "나무(木)에 열린 둥글둥글 맺힌 열매!","words": ["結果(결과)","果實(과실)"]},{"c": "科","he": "과목 과","svg": "book","story": "곡식(禾)을 되로 나누어 세는 과목과 분야!","words": ["科學(과학)","科目(과목)"]},{"c": "光","he": "빛 광","svg": "sun","story": "불(火) 위로 빛이 반짝반짝 뻗어 나가요.","words": ["光線(광선)","觀光(관광)"]},{"c": "球","he": "공 구","svg": "em:#E3F9F6:⚽","story": "둥글게 구르는 공, 그리고 둥근 지구!","words": ["野球(야구)","地球(지구)"]},{"c": "今","he": "이제 금","svg": "em:#FFF4D6:📅","story": "지붕 아래 방울이 딸랑, 바로 지금 이때!","words": ["今年(금년)","今日(금일)"]},{"c": "急","he": "급할 급","svg": "em:#FFE8EE:💨","story": "마음(心)이 조여들 만큼 몹시 급한 모습!","words": ["急行(급행)","緊急(긴급)"]},{"c": "短","he": "짧을 단","svg": "em:#E3F9F6:📏","story": "화살(矢) 하나만큼 콩(豆)이 짧다는 ‘짧다’!","words": ["短點(단점)","長短(장단)"]},{"c": "堂","he": "집 당","svg": "school","story": "흙(土) 위에 높이 지은 넓은 집, 당!","words": ["食堂(식당)","講堂(강당)"]},{"c": "代","he": "대신할 대","svg": "family","story": "사람(亻)이 다른 사람을 대신해 나서요.","words": ["代表(대표)","時代(시대)"]},{"c": "對","he": "대할 대","svg": "center","story": "손에 도구를 들고 마주 대하여 답해요.","words": ["對答(대답)","反對(반대)"]},{"c": "圖","he": "그림 도","svg": "em:#FFF4D6:🗺️","story": "울타리 안에 그림과 지도가 펼쳐져 있어요.","words": ["地圖(지도)","圖書館(도서관)"]},{"c": "讀","he": "읽을 독","svg": "book","story": "말(言)을 소리 내어 하나씩 읽는 모습!","words": ["讀書(독서)","音讀(음독)"]},{"c": "童","he": "아이 동","svg": "em:#E8F8DF:🧒","story": "마을(里)에서 뛰어노는 아이, 동심!","words": ["兒童(아동)","童心(동심)"]},{"c": "等","he": "무리 등","svg": "center","story": "대나무(竹) 같은 것끼리 가지런히 모인 무리와 등급!","words": ["平等(평등)","等級(등급)"]},{"c": "樂","he": "즐길 락","svg": "em:#E3F9F6:🎶","story": "나무와 북으로 신나게 연주하며 즐겨요.","words": ["音樂(음악)","樂園(낙원)"]},{"c": "利","he": "이할 리","svg": "gold","story": "벼(禾)를 베어 칼(刂)로 다듬어 이롭게 해요.","words": ["利用(이용)","利益(이익)"]},{"c": "理","he": "다스릴 리","svg": "center","story": "옥(玉)의 결을 따라 다스리고 정리하는 이치!","words": ["理由(이유)","整理(정리)"]},{"c": "明","he": "밝을 명","svg": "sun","story": "해(日)와 달(月)이 나란히 떠서 환하게 밝아요.","words": ["說明(설명)","明朗(명랑)"]},{"c": "聞","he": "들을 문","svg": "ear","story": "문(門) 밖에서 귀를 기울여 소식을 들어요.","words": ["新聞(신문)","見聞(견문)"]},{"c": "半","he": "반 반","svg": "center","story": "소(牛)를 둘로 딱 나눈 절반!","words": ["半島(반도)","半分(반분)"]},{"c": "反","he": "돌이킬 반","svg": "down","story": "언덕(厂)을 손으로 다시 돌이키는 모습!","words": ["反對(반대)","反省(반성)"]},{"c": "班","he": "나눌 반","svg": "family","story": "옥(玉)을 칼로 나누듯 반으로 나눈 우리 반!","words": ["班長(반장)","班(반)"]},{"c": "發","he": "필 발","svg": "up","story": "활(弓)을 힘껏 쏘아 멀리 내보내는 발!","words": ["出發(출발)","開發(개발)"]},{"c": "放","he": "놓을 방","svg": "em:#E3F9F6:🕊️","story": "모(攵)를 들어 가둔 것을 풀어 놓아요.","words": ["放學(방학)","開放(개방)"]},{"c": "部","he": "떼 부","svg": "family","story": "제사(咅)를 함께 올리는 마을(邑)의 한 떼!","words": ["部分(부분)","全部(전부)"]},{"c": "分","he": "나눌 분","svg": "center","story": "칼(刀)로 여덟(八)을 가르듯 나누는 것!","words": ["部分(부분)","三分(삼분)"]},{"c": "社","he": "모일 사","svg": "family","story": "제사(示)를 지내려 흙(土)에 모이는 사람들!","words": ["社會(사회)","會社(회사)"]},{"c": "書","he": "글 서","svg": "book","story": "붓(聿)을 잡고 종이에 글을 쓰는 모습!","words": ["圖書(도서)","書店(서점)"]},{"c": "線","he": "줄 선","svg": "em:#E3F9F6:🧵","story": "실(糸)을 길게 늘어놓은 가는 줄!","words": ["路線(노선)","光線(광선)"]},{"c": "雪","he": "눈 설","svg": "em:#E8F1FF:❄️","story": "비(雨)가 추워져 하얗게 핀 눈송이!","words": ["白雪(백설)","大雪(대설)"]},{"c": "成","he": "이룰 성","svg": "star","story": "도끼(戊)로 땅을 찍어 마침내 일을 이루어요.","words": ["成功(성공)","完成(완성)"]},{"c": "省","he": "살필 성","svg": "eye","story": "눈(目)을 가늘게 뜨고 살펴보는 ‘살피다’!","words": ["反省(반성)","省略(생략)"]},{"c": "消","he": "사라질 소","svg": "water","story": "물(氵)이 불을 끄면 연기처럼 사라져요.","words": ["消火(소화)","消失(소실)"]},{"c": "術","he": "재주 술","svg": "em:#FFF4D6:🎨","story": "길(朮)을 걸으며 익힌 솜씨와 재주!","words": ["技術(기술)","美術(미술)"]},{"c": "始","he": "비로소 시","svg": "star","story": "여자(女)가 아이를 낳듯 무엇이 비로소 시작!","words": ["始作(시작)","開始(개시)"]},{"c": "身","he": "몸 신","svg": "person","story": "몸과 팔을 그린 사람의 몸!","words": ["自身(자신)","身體(신체)"]},{"c": "神","he": "귀신 신","svg": "star","story": "제단(示) 앞에 나타나는 보이지 않는 신!","words": ["精神(정신)","神話(신화)"]},{"c": "信","he": "믿을 신","svg": "heart","story": "사람(亻)이 말(言)을 지키면 믿을 수 있어요.","words": ["信用(신용)","確信(확신)"]},{"c": "新","he": "새 신","svg": "star","story": "도끼로 새로 베어 낸 나무처럼 새롭다!","words": ["新年(신년)","最新(최신)"]},{"c": "弱","he": "약할 약","svg": "em:#FFE8EE:🍃","story": "활(弓) 두 개에 깃이 약하게 걸린 모양, 약하다!","words": ["弱點(약점)","强弱(강약)"]},{"c": "藥","he": "약 약","svg": "em:#E8F8DF:💊","story": "풀(艹)을 달여 즐겁게(樂) 낫게 하는 약!","words": ["藥局(약국)","藥品(약품)"]},{"c": "業","he": "업 업","svg": "book","story": "나무를 받침대에 세워 힘껏 일하는 업!","words": ["事業(사업)","作業(작업)"]},{"c": "勇","he": "날랠 용","svg": "em:#FFE8EE:🦁","story": "힘(力)을 모아 앞으로 나아가는 씩씩함!","words": ["勇氣(용기)","勇敢(용감)"]},{"c": "用","he": "쓸 용","svg": "hand","story": "울타리에 뚫린 구멍으로 무엇을 ‘쓴다’!","words": ["使用(사용)","用品(용품)"]},{"c": "運","he": "옮길 운","svg": "person","story": "군사(軍)가 수레를 옮기며 움직이는 운!","words": ["運動(운동)","運命(운명)"]},{"c": "音","he": "소리 음","svg": "em:#FFE8EE:🎵","story": "입에서 나는 말과 악기 소리가 모인 소리!","words": ["音樂(음악)","發音(발음)"]},{"c": "飮","he": "마실 음","svg": "water","story": "입을 벌려 국물을 꿀꺽 마셔요.","words": ["飮食(음식)","飮料(음료)"]},{"c": "意","he": "뜻 의","svg": "heart","story": "소리(音)와 마음(心)이 모여 마음속 뜻이 돼요.","words": ["意見(의견)","意味(의미)"]},{"c": "作","he": "지을 작","svg": "hand","story": "사람(亻)이 톱질하듯 무언가를 지어요.","words": ["作業(작업)","作文(작문)"]},{"c": "昨","he": "어제 작","svg": "moon","story": "해(日)가 지나간 바로 어제!","words": ["昨日(작일)","昨年(작년)"]},{"c": "才","he": "재주 재","svg": "star","story": "새싹이 땅을 뚫고 나오는 솜씨, 재주!","words": ["才能(재능)","天才(천재)"]},{"c": "戰","he": "싸움 전","svg": "em:#FFE8EE:⚔️","story": "창(戈)을 들고 맞서 싸우는 전쟁!","words": ["戰爭(전쟁)","挑戰(도전)"]},{"c": "庭","he": "뜰 정","svg": "em:#E8F8DF:🌳","story": "집(广) 앞 넓은 뜰에서 가족이 쉬어요.","words": ["家庭(가정)","庭園(정원)"]},{"c": "第","he": "차례 제","svg": "num:1","story": "대나무(竹) 순서대로 매긴 등수와 차례!","words": ["第一(제일)","第三(제삼)"]},{"c": "題","he": "제목 제","svg": "book","story": "머리(頁)에 붙여 놓은 이(是) 문제의 제목!","words": ["問題(문제)","題目(제목)"]},{"c": "注","he": "부을 주","svg": "water","story": "물(氵)이 주인(主)을 향해 쏟아져요.","words": ["注目(주목)","注文(주문)"]},{"c": "集","he": "모을 집","svg": "book","story": "나무(木) 위에 새들이 모여 앉은 ‘모이다’!","words": ["集合(집합)","收集(수집)"]},{"c": "窓","he": "창 창","svg": "em:#E3F9F6:🪟","story": "굴뚝(囱)과 구멍(穴)으로 빛이 들어오는 창!","words": ["窓門(창문)","窓가(창가)"]},{"c": "淸","he": "맑을 청","svg": "water","story": "물(氵)과 푸른(靑) 빛이 만나 맑아요.","words": ["淸掃(청소)","淸水(청수)"]},{"c": "體","he": "몸 체","svg": "person","story": "뼈(骨)가 풍성히(豊) 갖춰진 우리 몸!","words": ["身體(신체)","體育(체육)"]},{"c": "表","he": "겉 표","svg": "book","story": "옷(衣) 위로 겉을 덮어 드러내는 표!","words": ["發表(발표)","表面(표면)"]},{"c": "風","he": "바람 풍","svg": "em:#E3F9F6:🌬️","story": "벌레(虫)처럼 살랑살랑 부는 바람!","words": ["風船(풍선)","颱風(태풍)"]},{"c": "幸","he": "다행 행","svg": "star","story": "큰(大) 복을 받아 기쁜 다행과 행복!","words": ["幸福(행복)","幸運(행운)"]},{"c": "現","he": "나타날 현","svg": "sun","story": "임금(王)이 걸어 나와 눈앞에 나타나요.","words": ["現在(현재)","表現(표현)"]},{"c": "形","he": "모양 형","svg": "center","story": "세 줄(彡)로 그려 낸 겉모양과 형체!","words": ["形成(형성)","圖形(도형)"]},{"c": "和","he": "화할 화","svg": "heart","story": "곡식(禾)과 입(口)이 어울려 사이좋게 화해!","words": ["平和(평화)","和氣(화기)"]},{"c": "會","he": "모일 회","svg": "family","story": "사람(人)과 구름(雲)처럼 여럿이 모이는 회!","words": ["會社(회사)","運動會(운동회)"]}];
+const G6NEW_DECK = [{"c": "感","he": "느낄 감","svg": "heart","story": "마음(心)이 다 함께(咸) 움직여 느껴지는 감정!","words": ["感氣(감기)","感謝(감사)"]},{"c": "強","he": "강할 강","svg": "em:#FFE8EE:💪","story": "활(弓)을 힘껏 당겨 벌레(虫)도 튕겨 낼 만큼 강해요.","words": ["強國(강국)","最強(최강)"]},{"c": "開","he": "열 개","svg": "door","story": "문(門) 빗장을 두 손으로 밀어 활짝 열어요.","words": ["公開(공개)","開發(개발)"]},{"c": "京","he": "서울 경","svg": "em:#FFF4D6:🏯","story": "높은 누각이 우뚝 솟은 임금님의 서울!","words": ["京畿(경기)","京城(경성)"]},{"c": "古","he": "예 고","svg": "book","story": "열(十) 세대의 입(口)을 거쳐 내려온 옛날!","words": ["古代(고대)","古今(고금)"]},{"c": "苦","he": "쓸 고","svg": "em:#FFE8EE:😖","story": "풀(艹)처럼 쓴 나물 맛, 힘들고 쓴 고생!","words": ["苦痛(고통)","辛苦(신고)"]},{"c": "交","he": "사귈 교","svg": "family","story": "다리를 꼰 두 다리처럼 서로 사귀고 오가는 것!","words": ["交通(교통)","交換(교환)"]},{"c": "區","he": "구분할 구","svg": "center","story": "상자(匸) 안에 세 개의 입(品)을 나눠 담은 구역!","words": ["區域(구역)","區分(구분)"]},{"c": "郡","he": "고을 군","svg": "earth","story": "임금(君)의 땅(邑)을 나눈 고을!","words": ["郡守(군수)","郡民(군민)"]},{"c": "根","he": "뿌리 근","svg": "tree","story": "나무(木)의 아래로 뻗은 질긴 뿌리!","words": ["根本(근본)","根源(근원)"]},{"c": "近","he": "가까울 근","svg": "up","story": "길(辵)을 따라 금방 도착하는 가까운 거리!","words": ["近處(근처)","最近(최근)"]},{"c": "級","he": "등급 급","svg": "num:1","story": "실(糸)로 이어 붙인 계단 같은 등급!","words": ["等級(등급)","高級(고급)"]},{"c": "多","he": "많을 다","svg": "star","story": "저녁(夕)이 두 번 겹칠 만큼 많다는 뜻!","words": ["多數(다수)","多樣(다양)"]},{"c": "待","he": "기다릴 대","svg": "em:#FFF4D6:⏳","story": "길(彳)에 서서 절(寺)까지 기다리고 기다려요.","words": ["待機(대기)","期待(기대)"]},{"c": "度","he": "법도 도","svg": "em:#E3F9F6:📏","story": "집(广) 아래 손(又)으로 한 뼘씩 재는 법도!","words": ["溫度(온도)","年度(연도)"]},{"c": "頭","he": "머리 두","svg": "person","story": "머리(頁)와 콩(豆)처럼 둥근 머리!","words": ["頭痛(두통)","頭腦(두뇌)"]},{"c": "例","he": "법식 례","svg": "book","story": "사람(亻)이 지켜 온 차례(列)대로 하는 법식!","words": ["例題(예제)","例外(예외)"]},{"c": "禮","he": "예도 례","svg": "heart","story": "제단(示) 앞에서 곡식(豊)을 올리며 예를 갖춰요.","words": ["禮節(예절)","謝禮(사례)"]},{"c": "路","he": "길 로","svg": "up","story": "발(足)이 각(各)자로 걷는 저마다의 길!","words": ["道路(도로)","路線(노선)"]},{"c": "綠","he": "푸를 록","svg": "tree","story": "실(糸)처럼 새록새록 돋는 푸른 빛!","words": ["綠色(녹색)","綠地(녹지)"]},{"c": "李","he": "오얏 리","svg": "tree","story": "나무(木)에 열린 달콤한 오얏 열매!","words": ["李氏(이씨)","桃李(도리)"]},{"c": "目","he": "눈 목","svg": "eye","story": "반짝이는 눈을 옆으로 눕혀 그린 모양!","words": ["目錄(목록)","注目(주목)"]},{"c": "美","he": "아름다울 미","svg": "flower","story": "큰 양(羊)처럼 풍성하고 아름답다!","words": ["美術(미술)","美貌(미모)"]},{"c": "米","he": "쌀 미","svg": "em:#FFE8EE:🍚","story": "가운데 십자가 그어진 쌀알 모양!","words": ["米穀(미곡)","米(쌀)"]},{"c": "朴","he": "성 박","svg": "tree","story": "나무(木) 껍질처럼 소박하고 순박한 성씨!","words": ["朴氏(박씨)","朴素(박소)"]},{"c": "番","he": "차례 번","svg": "num:1","story": "밭(田)에서 곡식을 차례로 거두는 차례!","words": ["番號(번호)","順番(순번)"]},{"c": "別","he": "다를 별","svg": "down","story": "칼(刀)로 나누듯 서로 다른 것, 그리고 이별!","words": ["特別(특별)","別離(별리)"]},{"c": "病","he": "병 병","svg": "em:#FFE8EE:🤒","story": "아파서 침대(疒)에 누운 사람의 병!","words": ["病院(병원)","疾病(질병)"]},{"c": "服","he": "옷 복","svg": "em:#E3F9F6:👕","story": "배(月)를 감싸고 순종하며 입는 옷!","words": ["衣服(의복)","制服(제복)"]},{"c": "本","he": "근본 본","svg": "tree","story": "나무(木) 아래 뿌리에 한 줄 그은 근본!","words": ["基本(기본)","日本(일본)"]},{"c": "使","he": "하여금 사","svg": "person","story": "사람(亻)이 관리(吏)에게 일을 시키는 ‘하여금’!","words": ["使用(사용)","大使(대사)"]},{"c": "死","he": "죽을 사","svg": "moon","story": "해(歹)가 지고 사람(匕)이 누운 죽음!","words": ["死亡(사망)","生死(생사)"]},{"c": "席","he": "자리 석","svg": "em:#FFF4D6:🪑","story": "집(广) 안에 수건(巾)을 펴 놓은 앉을 자리!","words": ["出席(출석)","座席(좌석)"]},{"c": "石","he": "돌 석","svg": "mountain","story": "언덕(厂) 아래 굴러다니는 단단한 돌!","words": ["化石(화석)","石(돌)"]},{"c": "速","he": "빠를 속","svg": "em:#FFF4D6:💨","story": "길(辵)을 묶어(束) 재빠르게 달려요.","words": ["速度(속도)","高速(고속)"]},{"c": "孫","he": "손자 손","svg": "em:#E8F8DF:👦","story": "아들(子)의 아들, 이어지는 손자!","words": ["孫子(손자)","子孫(자손)"]},{"c": "樹","he": "나무 수","svg": "tree","story": "나무(木)를 심고 가꾸어 큰 나무가 되었어요.","words": ["樹木(수목)","大樹(대수)"]},{"c": "習","he": "익힐 습","svg": "book","story": "어린 새(羽)가 날개를 퍼덕이며 날기를 익혀요.","words": ["練習(연습)","學習(학습)"]},{"c": "勝","he": "이길 승","svg": "em:#FFF4D6:🏆","story": "힘(力)과 배(月)로 끝까지 버텨 이기는 승리!","words": ["勝利(승리)","必勝(필승)"]},{"c": "式","he": "법 식","svg": "book","story": "나무못(弋)을 박아 정한 법과 의식!","words": ["方式(방식)","入學式(입학식)"]},{"c": "失","he": "잃을 실","svg": "down","story": "손에서 물건이 쏙 빠져 나가 잃어버려요.","words": ["失望(실망)","失手(실수)"]},{"c": "愛","he": "사랑 애","svg": "heart","story": "마음(心)을 꼭 품고 아끼는 사랑!","words": ["愛情(애정)","愛好(애호)"]},{"c": "夜","he": "밤 야","svg": "moon","story": "해가 지고 달이 뜨는 어두운 밤!","words": ["夜間(야간)","夜食(야식)"]},{"c": "野","he": "들 야","svg": "em:#E8F8DF:🌾","story": "마을(里) 옆으로 넓게 펼쳐진 들판!","words": ["野球(야구)","野外(야외)"]},{"c": "陽","he": "볕 양","svg": "sun","story": "언덕(阝) 위로 해(日)가 환하게 비치는 볕!","words": ["太陽(태양)","陽曆(양력)"]},{"c": "洋","he": "큰바다 양","svg": "water","story": "물(氵)이 양(羊)처럼 잔잔히 넘실대는 큰바다!","words": ["海洋(해양)","西洋(서양)"]},{"c": "言","he": "말씀 언","svg": "mouth","story": "입에서 나오는 소리를 줄로 그은 말씀!","words": ["言語(언어)","方言(방언)"]},{"c": "英","he": "꽃부리 영","svg": "flower","story": "풀(艹) 가운데 피어난 꽃처럼 빼어난 영웅!","words": ["英語(영어)","英雄(영웅)"]},{"c": "永","he": "길 영","svg": "river","story": "물(水)이 길게 흘러 끝없이 이어져요.","words": ["永遠(영원)","永住(영주)"]},{"c": "溫","he": "따뜻할 온","svg": "em:#FFE8EE:♨️","story": "물(氵) 위로 해(日)가 비쳐 따뜻해요.","words": ["溫度(온도)","溫泉(온천)"]},{"c": "園","he": "동산 원","svg": "flower","story": "울타리(囗) 안에 나무와 꽃이 있는 동산!","words": ["公園(공원)","庭園(정원)"]},{"c": "遠","he": "멀 원","svg": "up","story": "길(辵)을 따라 옷자락이 멀리 가는 거리!","words": ["遠方(원방)","望遠(망원)"]},{"c": "由","he": "말미암을 유","svg": "earth","story": "밭(田)에서 새싹이 나온 까닭, 말미암을 유!","words": ["理由(이유)","自由(자유)"]},{"c": "油","he": "기름 유","svg": "water","story": "물(氵)처럼 흐르는 미끌미끌한 기름!","words": ["石油(석유)","油田(유전)"]},{"c": "銀","he": "은 은","svg": "gold","story": "쇠(金)처럼 반짝이는 하얀 은!","words": ["銀行(은행)","銀(은)"]},{"c": "醫","he": "의원 의","svg": "em:#E3F9F6:🏥","story": "술(酉)로 약을 담그고 화살(矢)을 뽑는 의원!","words": ["醫院(의원)","醫師(의사)"]},{"c": "衣","he": "옷 의","svg": "em:#FFE8EE:👕","story": "사람이 몸에 걸친 옷의 모양!","words": ["衣服(의복)","上衣(상의)"]},{"c": "者","he": "놈 자","svg": "person","story": "늙은이(老)가 해(日)를 말하는 ‘~하는 사람’!","words": ["學者(학자)","者(놈)"]},{"c": "章","he": "글 장","svg": "book","story": "음악(音)과 열(十)이 어우러진 멋진 글월!","words": ["文章(문장)","章(글)"]},{"c": "在","he": "있을 재","svg": "earth","story": "흙(土) 위에 터를 잡고 있는 ‘있다’!","words": ["存在(존재)","現在(현재)"]},{"c": "定","he": "정할 정","svg": "center","story": "지붕(宀) 아래 바르게(正) 정해요.","words": ["規定(규정)","定石(정석)"]},{"c": "朝","he": "아침 조","svg": "sun","story": "해(日)가 뜨고 달(月)이 지는 아침!","words": ["朝鮮(조선)","朝食(조식)"]},{"c": "族","he": "겨레 족","svg": "family","story": "깃발(方) 아래 화살(矢)을 모아 한겨레!","words": ["民族(민족)","家族(가족)"]},{"c": "晝","he": "낮 주","svg": "sun","story": "붓(聿)으로 해(日)를 그어 밝은 낮!","words": ["晝夜(주야)","晝(낮)"]},{"c": "親","he": "친할 친","svg": "family","story": "나무(木) 위로 올라가 서로 보며 친해요.","words": ["親舊(친구)","親切(친절)"]},{"c": "太","he": "클 태","svg": "big","story": "큰(大) 것보다 한 점 더 크다, 태!","words": ["太極(태극)","太陽(태양)"]},{"c": "通","he": "통할 통","svg": "up","story": "길(辵)이 송곳(甬)처럼 뻥 뚫려 통해요.","words": ["交通(교통)","通學(통학)"]},{"c": "特","he": "특별할 특","svg": "star","story": "소(牛)를 절(寺)에 바치는 특별한 일!","words": ["特別(특별)","特級(특급)"]},{"c": "合","he": "합할 합","svg": "center","story": "뚜껑(人)과 입(口)이 딱 맞물려 합쳐져요.","words": ["合唱(합창)","合計(합계)"]},{"c": "行","he": "다닐 행","svg": "person","story": "사거리 길을 따라 걸어가는 모습!","words": ["旅行(여행)","行事(행사)"]},{"c": "向","he": "향할 향","svg": "up","story": "지붕(冂) 아래 입(口)이 한쪽을 가리켜요.","words": ["方向(방향)","向上(향상)"]},{"c": "號","he": "이름 호","svg": "em:#FFF4D6:🔢","story": "호랑이(虍)처럼 우렁차게 부르는 이름과 번호!","words": ["記號(기호)","番號(번호)"]},{"c": "畫","he": "그림 화","svg": "flower","story": "붓(聿)으로 밭(田) 같은 종이에 그린 그림!","words": ["漫畫(만화)","圖畫(도화)"]},{"c": "黃","he": "누를 황","svg": "sun","story": "흙빛처럼 누르스름한 황금색!","words": ["黃色(황색)","黃金(황금)"]},{"c": "訓","he": "가르칠 훈","svg": "book","story": "말(言)로 천천히 가르쳐 주는 훈!","words": ["敎訓(교훈)","訓育(훈육)"]}];
+const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7NEW_DECK, g6ii: G6II_DECK, g6new: G6NEW_DECK };
+
+    /* ======================= 공통 상태 ======================= */
+    const LEVEL_ORDER = ['basic', 'g8', 'g7', 'g6'];
+    const LEVEL_LABELS = { basic: '기초', g8: '8급', g7: '7급', g6: '6급' };
+    const BOX_INTERVALS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 };
+    const LEVEL_INFO = {
+      basic: { exam: null },
+      g8: { exam: { total: 50, pass: 35, plan: [['독음', 24], ['훈음', 24], ['필순', 2]] } },
+      g7: { exam: { total: 70, pass: 49, plan: [['독음', 32], ['훈음', 30], ['반의어', 2], ['완성형', 2], ['뜻풀이', 2], ['필순', 2]] } },
+      g6: { exam: { total: 90, pass: 63, plan: [['독음', 38], ['훈음', 36], ['동음', 6], ['반의어', 4], ['사자성어', 6]] } }
     };
 
-    // Profiles & Setup State
+    const HANJA_BANKS = {
+      basic: BASIC_DECK,
+      g8: G8_DECK,
+      g7: [...G8_DECK, ...G7II_DECK, ...G7NEW_DECK],
+      g6: [...G8_DECK, ...G7II_DECK, ...G7NEW_DECK, ...G6II_DECK, ...G6NEW_DECK]
+    };
+
+    const CHAR_INDEX = {};
+    Object.keys(HANJA_DECKS).forEach(k => HANJA_DECKS[k].forEach(it => { if (!CHAR_INDEX[it.c]) CHAR_INDEX[it.c] = it; }));
+    const ALL_ITEMS = Object.values(CHAR_INDEX);
+
+    // 낱말 하나를 읽을 때 달라지는 음(녀→여, 륙→육 …)
+    const ALT_READ = { '녀': '여', '륙': '육', '래': '내', '로': '노', '립': '입', '리': '이', '록': '녹', '례': '예', '락': '악', '력': '역', '령': '영', '률': '율', '림': '임', '류': '유', '년': '연', '십': '시' };
+
+    const STROKE_QUESTIONS = [
+      { q: '한자를 쓸 때 획순의 기본 원칙으로 알맞은 것은?', options: ['위에서 아래로, 왼쪽에서 오른쪽으로', '아래에서 위로, 오른쪽에서 왼쪽으로', '가운데부터 바깥으로', '아무 곳이나 편한 대로'], ans: 0 },
+      { q: '‘日’을 쓸 때 가장 먼저 긋는 획은?', options: ['왼쪽 세로획', '가운데 가로획', '맨 아래 가로획', '오른쪽 세로획'], ans: 0 },
+      { q: '‘十’을 쓸 때 먼저 긋는 획은?', options: ['가로획', '세로획', '삐침', '점'], ans: 0 },
+      { q: '‘人’의 첫 번째 획은?', options: ['왼쪽으로 삐치는 획', '가로획', '점', '오른쪽으로 삐치는 획'], ans: 0 },
+      { q: '‘三’에서 가장 먼저 긋는 획은?', options: ['맨 위 가로획', '가운데 가로획', '맨 아래 가로획', '왼쪽 세로획'], ans: 0 },
+      { q: '‘小’의 첫 번째 획은?', options: ['가운데 세로획', '왼쪽 점', '오른쪽 점', '가로획'], ans: 0 },
+      { q: '‘木’의 획수는 몇 획일까요?', options: ['4획', '3획', '5획', '6획'], ans: 0 },
+      { q: '‘山’의 획수는 몇 획일까요?', options: ['3획', '4획', '2획', '5획'], ans: 0 },
+      { q: '‘水’의 획수는 몇 획일까요?', options: ['4획', '5획', '3획', '6획'], ans: 0 },
+      { q: '‘火’의 획수는 몇 획일까요?', options: ['4획', '5획', '3획', '6획'], ans: 0 },
+      { q: '다음 중 획수가 2획인 한자는?', options: ['七', '三', '土', '大'], ans: 0 },
+      { q: '‘大’의 획수는 몇 획일까요?', options: ['3획', '2획', '4획', '5획'], ans: 0 }
+    ];
+
+    const ANTONYMS = [
+      ['大', '小'], ['上', '下'], ['前', '後'], ['內', '外'], ['東', '西'], ['南', '北'],
+      ['男', '女'], ['兄', '弟'], ['父', '母'], ['老', '少'], ['出', '入'], ['多', '少'],
+      ['新', '古'], ['強', '弱'], ['明', '暗'], ['來', '去'], ['晝', '夜'], ['遠', '近'],
+      ['高', '低'], ['長', '短'], ['始', '終'], ['生', '死'], ['有', '無'], ['白', '黑'],
+      ['太', '小'], ['勝', '敗'], ['開', '閉'], ['疾', '徐']
+    ];
+
+    const IDIOMS = [
+      { w: '一石二鳥', r: '일석이조', m: '돌 하나를 던져 새 두 마리를 잡는다는 뜻으로, 한 번에 두 가지 이득을 봄' },
+      { w: '大器晩成', r: '대기만성', m: '큰 그릇은 늦게 이루어진다는 뜻으로, 큰 인물은 늦게 성공함' },
+      { w: '男女老少', r: '남녀노소', m: '남자와 여자, 늙은이와 젊은이를 모두 아우르는 말' },
+      { w: '東問西答', r: '동문서답', m: '동쪽을 물었는데 서쪽을 대답한다는 뜻으로, 엉뚱한 대답' },
+      { w: '苦盡甘來', r: '고진감래', m: '쓴 것이 다하면 단 것이 온다는 뜻으로, 고생 끝에 즐거움이 옴' },
+      { w: '電光石火', r: '전광석화', m: '번개 빛과 부싯돌 불꽃처럼 매우 빠른 움직임' },
+      { w: '千軍萬馬', r: '천군만마', m: '천 명의 군사와 만 마리의 말, 아주 많은 군대' },
+      { w: '山戰水戰', r: '산전수전', m: '산에서도 물에서도 싸웠다는 뜻으로, 온갖 고생을 다 겪음' },
+      { w: '我田引水', r: '아전인수', m: '내 논에 물을 끌어온다는 뜻으로, 자기에게만 이롭게 함' },
+      { w: '一擧兩得', r: '일거양득', m: '한 가지 일로 두 가지 이득을 함께 얻음' }
+    ];
+
+    /* ======================= 저장 ======================= */
     let profiles = [];
     let currentProfileId = null;
     let setupSelectedLevel = 'basic';
@@ -1364,56 +1489,200 @@
     let isRetryRound = false;
     let quizAnswered = false;
     let strokeAnimTimer = null;
+    let exam = null;
+    let lastExamRecord = null;
+    let quitArmed = false;
+    let toastTimer = null;
+
+    const WORD_BANK = buildWordBank();
+    let BY_LEVEL_WORDS = {};
+
+    function buildWordBank() {
+      const out = [];
+      const seen = new Set();
+      const keys = ['basic', 'g8', 'g7ii', 'g7new', 'g6ii', 'g6new'];
+      keys.forEach(k => HANJA_DECKS[k].forEach(it => it.words.forEach(w => {
+        const m = /^([^()]+)\(([^()]+)\)$/.exec(w);
+        if (!m) return;
+        const ko = m[1], han = m[2];
+        if (ko.length < 2 || han.length < 2 || ko.length !== han.length) return;
+        if (seen.has(han)) return;
+        let ok = true;
+        for (let i = 0; i < han.length; i++) {
+          const h = han[i], r = ko[i];
+          const entry = CHAR_INDEX[h];
+          if (!entry) { ok = false; break; }
+          const e = entry.he.split(' ').pop();
+          if (r !== e && ALT_READ[e] !== r) { ok = false; break; }
+        }
+        if (!ok) return;
+        seen.add(han);
+        out.push({ ko, han, chars: han.split(''), src: k });
+      })));
+      return out;
+    }
+
+    function wordsForLevel(level) {
+      if (!BY_LEVEL_WORDS[level]) {
+        const set = new Set(HANJA_BANKS[level].map(x => x.c));
+        BY_LEVEL_WORDS[level] = WORD_BANK.filter(w => w.chars.every(c => set.has(c)));
+      }
+      return BY_LEVEL_WORDS[level];
+    }
 
     function loadProfiles() {
-      try {
-        return JSON.parse(localStorage.getItem('hanja_v2_profiles') || '[]');
-      } catch { return []; }
+      try { return JSON.parse(localStorage.getItem('hanja_v2_profiles') || '[]'); } catch { return []; }
     }
-
-    function saveProfiles(arr) {
-      localStorage.setItem('hanja_v2_profiles', JSON.stringify(arr));
-    }
-
-    function getActiveProfile() {
-      return profiles.find(p => p.id === currentProfileId) || profiles[0];
-    }
-
-    function storageKey(suffix) {
-      return `hanja_v2_${currentProfileId}_${suffix}`;
-    }
+    function saveProfiles(arr) { localStorage.setItem('hanja_v2_profiles', JSON.stringify(arr)); }
+    function getActiveProfile() { return profiles.find(p => p.id === currentProfileId) || profiles[0]; }
+    function storageKey(suffix) { return `hanja_v2_${currentProfileId}_${suffix}`; }
 
     function loadProgress() {
       try { return JSON.parse(localStorage.getItem(storageKey('progress')) || '{}'); } catch { return {}; }
     }
-    function saveProgress(obj) {
-      localStorage.setItem(storageKey('progress'), JSON.stringify(obj));
-    }
+    function saveProgress(obj) { localStorage.setItem(storageKey('progress'), JSON.stringify(obj)); }
     function loadHistory() {
       try { return JSON.parse(localStorage.getItem(storageKey('history')) || '[]'); } catch { return []; }
     }
-    function saveHistory(arr) {
-      localStorage.setItem(storageKey('history'), JSON.stringify(arr));
+    function saveHistory(arr) { localStorage.setItem(storageKey('history'), JSON.stringify(arr)); }
+    function loadWeak() {
+      try { return JSON.parse(localStorage.getItem(storageKey('weak')) || '{}'); } catch { return {}; }
     }
+    function saveWeak(obj) { localStorage.setItem(storageKey('weak'), JSON.stringify(obj)); }
+    function loadExams() {
+      try { return JSON.parse(localStorage.getItem(storageKey('exams')) || '[]'); } catch { return []; }
+    }
+    function saveExams(arr) { localStorage.setItem(storageKey('exams'), JSON.stringify(arr)); }
     function loadMeta() {
       try {
         const m = JSON.parse(localStorage.getItem(storageKey('meta')) || '{"day":1,"lastDate":"","todayDate":"","todayChars":[]}');
         const todayStr = new Date().toISOString().slice(0, 10);
-        if (m.todayDate !== todayStr) {
-          m.todayDate = todayStr;
-          m.todayChars = [];
-        }
+        if (m.todayDate !== todayStr) { m.todayDate = todayStr; m.todayChars = []; }
         if (!Array.isArray(m.todayChars)) m.todayChars = [];
         return m;
       } catch {
         return { day: 1, lastDate: '', todayDate: new Date().toISOString().slice(0, 10), todayChars: [] };
       }
     }
-    function saveMeta(obj) {
-      localStorage.setItem(storageKey('meta'), JSON.stringify(obj));
+    function saveMeta(obj) { localStorage.setItem(storageKey('meta'), JSON.stringify(obj)); }
+
+    function $(id) { return document.getElementById(id); }
+    function shuffle(a) {
+      const arr = a.slice();
+      for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
+      return arr;
+    }
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 2200);
     }
 
-    // Curriculum unlocked for current profile based on startLevel + completed levels
+    /* ======================= 음성(TTS) ======================= */
+    function speak(text, rate) {
+      if (!('speechSynthesis' in window) || !text) { toast('이 기기에서는 소리로 읽어 주기가 안 될 수 있어요'); return; }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'ko-KR';
+        u.rate = rate || 0.9;
+        u.pitch = 1.05;
+        window.speechSynthesis.speak(u);
+      } catch { }
+    }
+
+    /* ======================= 프로필 ======================= */
+    function selectSetupLevel(lvl, btn) {
+      setupSelectedLevel = lvl;
+      document.querySelectorAll('#levelGrid .level-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+    function selectSetupTheme(theme, btn) {
+      setupSelectedTheme = theme;
+      document.querySelectorAll('#themeRow .theme-dot').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+    function openSetup(isNew) {
+      editingProfileId = isNew ? null : currentProfileId;
+      const prof = isNew ? null : getActiveProfile();
+      $('inputKidName').value = prof ? prof.name : '';
+      setupSelectedLevel = prof ? prof.startLevel : 'basic';
+      setupSelectedTheme = prof ? (prof.theme || 'pink') : 'pink';
+      document.querySelectorAll('#levelGrid .level-opt').forEach(b => b.classList.toggle('selected', b.dataset.level === setupSelectedLevel));
+      document.querySelectorAll('#themeRow .theme-dot').forEach(b => b.classList.toggle('selected', b.dataset.theme === setupSelectedTheme));
+      $('cancelSetupBtn').classList.toggle('hidden', profiles.length === 0);
+      $('setupView').classList.remove('hidden');
+      $('mainAppView').classList.add('hidden');
+    }
+    function openEditProfile() { openSetup(false); }
+    function cancelSetup() {
+      $('setupView').classList.add('hidden');
+      $('mainAppView').classList.remove('hidden');
+    }
+    function saveSetupProfile() {
+      const rawName = $('inputKidName').value.trim();
+      const name = rawName || '우리 아이';
+      if (editingProfileId) {
+        const idx = profiles.findIndex(p => p.id === editingProfileId);
+        if (idx >= 0) { profiles[idx].name = name; profiles[idx].startLevel = setupSelectedLevel; profiles[idx].theme = setupSelectedTheme; }
+      } else {
+        const id = 'kid_' + Date.now();
+        profiles.push({ id, name, startLevel: setupSelectedLevel, theme: setupSelectedTheme });
+        currentProfileId = id;
+      }
+      saveProfiles(profiles);
+      localStorage.setItem('hanja_v2_active', currentProfileId);
+      $('setupView').classList.add('hidden');
+      $('mainAppView').classList.remove('hidden');
+      activateProfile(currentProfileId);
+    }
+    function activateProfile(id) {
+      currentProfileId = id;
+      localStorage.setItem('hanja_v2_active', id);
+      const prof = getActiveProfile();
+      if (!prof) return;
+      document.body.setAttribute('data-theme', prof.theme || 'pink');
+      $('unlockBanner').classList.add('hidden');
+
+      const prog = loadProgress();
+      const lvls = getUnlockedLevels(prof, prog);
+      const currentLvl = lvls[lvls.length - 1];
+      $('brandBadge').textContent = prof.name.slice(0, 1);
+      $('brandTitle').textContent = `${prof.name}의 한자노트`;
+      $('brandSub').textContent = `${LEVEL_LABELS[prof.startLevel]} 시작 · 하루 최대 10자 · 지금 ${LEVEL_LABELS[currentLvl]}`;
+
+      renderProfileBar();
+      initTodaySession();
+      renderStats();
+      closeCertificate();
+      if (currentTab === 'dex') renderDex();
+      if (currentTab === 'history') renderHistory();
+      if (currentTab === 'exam') renderExamHome();
+    }
+    function renderProfileBar() {
+      const bar = $('profileBar');
+      bar.innerHTML = profiles.map(p => `
+        <button class="kid-pill ${p.id === currentProfileId ? 'active' : ''}" onclick="activateProfile('${p.id}')">${p.name}</button>
+      `).join('') + `<button class="kid-pill" onclick="openSetup(true)">+ 추가</button>`;
+    }
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+      $('tabToday').classList.toggle('hidden', tab !== 'today');
+      $('tabDex').classList.toggle('hidden', tab !== 'dex');
+      $('tabExam').classList.toggle('hidden', tab !== 'exam');
+      $('tabHistory').classList.toggle('hidden', tab !== 'history');
+      $('examView').classList.add('hidden');
+      $('examResultView').classList.add('hidden');
+      if (tab === 'dex') renderDex();
+      if (tab === 'history') renderHistory();
+      if (tab === 'exam') { if (!exam) renderExamHome(); }
+    }
+
+    /* ======================= 급수 / 진도 ======================= */
     function getUnlockedLevels(profile, prog) {
       const startIdx = Math.max(0, LEVEL_ORDER.indexOf(profile.startLevel || 'basic'));
       const unlocked = [];
@@ -1426,145 +1695,493 @@
       }
       return unlocked;
     }
-
     function getUnlockedItems(profile, prog) {
       const lvls = getUnlockedLevels(profile, prog);
       const seen = new Set();
       const items = [];
       for (const lvl of lvls) {
         for (const it of HANJA_BANKS[lvl]) {
-          if (!seen.has(it.c)) {
-            seen.add(it.c);
-            items.push({ ...it, level: lvl });
-          }
+          if (!seen.has(it.c)) { seen.add(it.c); items.push({ ...it, level: lvl }); }
         }
       }
       return items;
     }
-
-    // Setup UI handlers
-    function selectSetupLevel(lvl, btn) {
-      setupSelectedLevel = lvl;
-      document.querySelectorAll('#levelGrid .level-opt').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
+    function currentLevelOf(profile, prog) {
+      const lvls = getUnlockedLevels(profile, prog);
+      return lvls[lvls.length - 1];
     }
-
-    function selectSetupTheme(theme, btn) {
-      setupSelectedTheme = theme;
-      document.querySelectorAll('#themeRow .theme-dot').forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-    }
-
-    function openSetup(isNew) {
-      editingProfileId = isNew ? null : currentProfileId;
-      const prof = isNew ? null : getActiveProfile();
-      document.getElementById('inputKidName').value = prof ? prof.name : '';
-      setupSelectedLevel = prof ? prof.startLevel : 'basic';
-      setupSelectedTheme = prof ? (prof.theme || 'pink') : 'pink';
-
-      document.querySelectorAll('#levelGrid .level-opt').forEach(b => {
-        b.classList.toggle('selected', b.dataset.level === setupSelectedLevel);
-      });
-      document.querySelectorAll('#themeRow .theme-dot').forEach(b => {
-        b.classList.toggle('selected', b.dataset.theme === setupSelectedTheme);
-      });
-
-      document.getElementById('cancelSetupBtn').classList.toggle('hidden', profiles.length === 0);
-      document.getElementById('setupView').classList.remove('hidden');
-      document.getElementById('mainAppView').classList.add('hidden');
-    }
-
-    function openEditProfile() {
-      openSetup(false);
-    }
-
-    function cancelSetup() {
-      document.getElementById('setupView').classList.add('hidden');
-      document.getElementById('mainAppView').classList.remove('hidden');
-    }
-
-    function saveSetupProfile() {
-      const rawName = document.getElementById('inputKidName').value.trim();
-      const name = rawName || '우리 아이';
-
-      if (editingProfileId) {
-        const idx = profiles.findIndex(p => p.id === editingProfileId);
-        if (idx >= 0) {
-          profiles[idx].name = name;
-          profiles[idx].startLevel = setupSelectedLevel;
-          profiles[idx].theme = setupSelectedTheme;
-        }
-      } else {
-        const id = 'kid_' + Date.now();
-        profiles.push({ id, name, startLevel: setupSelectedLevel, theme: setupSelectedTheme });
-        currentProfileId = id;
+    function levelOfChar(c) {
+      for (const lvl of LEVEL_ORDER) {
+        if (lvl === 'basic') continue;
+        if (HANJA_BANKS[lvl].some(x => x.c === c)) return lvl;
       }
+      return 'g8';
+    }
+    function itemOf(c) { return CHAR_INDEX[c]; }
 
-      saveProfiles(profiles);
-      localStorage.setItem('hanja_v2_active', currentProfileId);
-      document.getElementById('setupView').classList.add('hidden');
-      document.getElementById('mainAppView').classList.remove('hidden');
-      activateProfile(currentProfileId);
+    /* ======================= 오답(빨간 딱지) 기록 ======================= */
+    function markWrong(c) {
+      const w = loadWeak();
+      const e = w[c] || { n: 0, streak: 0, last: '' };
+      e.n = (e.n || 0) + 1;
+      e.streak = 0;
+      e.last = todayStr();
+      w[c] = e;
+      saveWeak(w);
+    }
+    function markRight(c) {
+      const w = loadWeak();
+      if (!w[c]) return;
+      w[c].streak = (w[c].streak || 0) + 1;
+      if (w[c].streak >= 2) delete w[c];
+      saveWeak(w);
+    }
+    function weakEntries() {
+      const w = loadWeak();
+      return Object.keys(w).filter(c => CHAR_INDEX[c]).map(c => ({ c, ...w[c], item: CHAR_INDEX[c] }))
+        .sort((a, b) => (b.n - a.n) || (b.last > a.last ? 1 : -1));
     }
 
-    function activateProfile(id) {
-      currentProfileId = id;
-      localStorage.setItem('hanja_v2_active', id);
-      const prof = getActiveProfile();
-      if (!prof) return;
-
-      document.body.setAttribute('data-theme', prof.theme || 'pink');
-      document.getElementById('unlockBanner').classList.add('hidden');
-
-      const prog = loadProgress();
-      const lvls = getUnlockedLevels(prof, prog);
-      const currentLvlName = LEVEL_LABELS[lvls[lvls.length - 1]];
-
-      document.getElementById('brandBadge').textContent = prof.name.slice(0, 1);
-      document.getElementById('brandTitle').textContent = `${prof.name}의 한자노트`;
-      document.getElementById('brandSub').textContent = `${LEVEL_LABELS[prof.startLevel]} 시작 · 하루 최대 10자 (${currentLvlName})`;
-
-      renderProfileBar();
-      initTodaySession();
-      renderStats();
-      if (currentTab === 'dex') renderDex();
-      if (currentTab === 'history') renderHistory();
-    }
-
-    function renderProfileBar() {
-      const bar = document.getElementById('profileBar');
-      bar.innerHTML = profiles.map(p => `
-        <button class="kid-pill ${p.id === currentProfileId ? 'active' : ''}" onclick="activateProfile('${p.id}')">
-          ${p.name}
-        </button>
-      `).join('') + `<button class="kid-pill" onclick="openSetup(true)">+ 추가</button>`;
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
-      document.getElementById('tabToday').classList.toggle('hidden', tab !== 'today');
-      document.getElementById('tabDex').classList.toggle('hidden', tab !== 'dex');
-      document.getElementById('tabHistory').classList.toggle('hidden', tab !== 'history');
-
-      if (tab === 'dex') renderDex();
-      if (tab === 'history') renderHistory();
-    }
-
-    function renderStats() {
+    /* ======================= 오늘 학습 세션 (누적 분습) ======================= */
+    function buildSessionCards() {
       const prof = getActiveProfile();
       const prog = loadProgress();
       const meta = loadMeta();
-      const items = getUnlockedItems(prof, prog);
-      const lvls = getUnlockedLevels(prof, prog);
-      const learned = items.filter(it => !!prog[it.c]).length;
-      const todayCount = (meta.todayChars || []).length;
+      const day = meta.day || 1;
+      const list = getUnlockedItems(prof, prog);
+      const todayChars = meta.todayChars || [];
+      const weak = loadWeak();
 
-      document.getElementById('statDay').textContent = `${meta.day || 1}일차`;
-      document.getElementById('statToday').textContent = `${todayCount} / 10자`;
-      document.getElementById('statLearned').textContent = `${learned} / ${items.length}`;
-      document.getElementById('statStageLabel').textContent = `${LEVEL_LABELS[lvls[lvls.length - 1]]}까지 열림`;
-      document.getElementById('dailyCapBanner').classList.toggle('hidden', todayCount < 10);
+      if (todayChars.length >= 10) {
+        const todayPool = list.filter(it => todayChars.includes(it.c));
+        const pool = todayPool.length > 0 ? todayPool : list.slice(0, 10);
+        return shuffle(pool).slice(0, 5).map(it => ({ ...it, isReview: true, isDailyCapRepeat: true }));
+      }
+
+      const remaining = Math.max(0, 10 - todayChars.length);
+      const due = list.filter(it => prog[it.c] && prog[it.c].nextDay <= day && !todayChars.includes(it.c))
+        .sort((a, b) => (weak[b.c] ? 1 : 0) - (weak[a.c] ? 1 : 0) || prog[a.c].box - prog[b.c].box);
+      const fresh = list.filter(it => !prog[it.c] && !todayChars.includes(it.c));
+
+      const picked = [];
+      const used = new Set();
+      const newTarget = Math.min(5, remaining, fresh.length);
+
+      // 1) 어제 틀린 한자를 맨 앞에 (최우선 복습)
+      for (const it of due) {
+        if (picked.length >= 2) break;
+        if (weak[it.c] || prog[it.c].box === 1) { picked.push({ ...it, isReview: true }); used.add(it.c); }
+      }
+      // 2) 오늘 새 한자 (최대 5자)
+      let freshAdded = 0;
+      for (const it of fresh) {
+        if (freshAdded >= newTarget || picked.length >= 10) break;
+        picked.push({ ...it, isReview: false });
+        used.add(it.c);
+        freshAdded++;
+      }
+      // 3) 남는 칸은 누적 복습으로 (최대 5자 세트)
+      for (const it of due) {
+        if (picked.length >= 5) break;
+        if (used.has(it.c)) continue;
+        picked.push({ ...it, isReview: true });
+        used.add(it.c);
+      }
+      // 4) 그래도 모자라면 배운 한자/안 배운 한자로 채움
+      if (picked.length < Math.min(5, remaining)) {
+        const rest = list.filter(it => !used.has(it.c) && !todayChars.includes(it.c));
+        for (const it of rest) {
+          if (picked.length >= Math.min(5, remaining)) break;
+          picked.push({ ...it, isReview: !!prog[it.c] });
+          used.add(it.c);
+        }
+      }
+      return picked;
+    }
+
+    function buildDailyQuiz(learnCards) {
+      const prog = loadProgress();
+      const learned = Object.keys(prog).filter(c => CHAR_INDEX[c]);
+      const learnChars = new Set(learnCards.map(x => x.c));
+      const weak = loadWeak();
+
+      const extraPool = learned.filter(c => !learnChars.has(c))
+        .sort((a, b) => (weak[b] ? 1 : 0) - (weak[a] ? 1 : 0) || (prog[a].box - prog[b].box));
+      const extraCount = Math.min(5, Math.max(2, Math.ceil(learned.length / 10)));
+      const extras = extraPool.slice(0, extraCount).map(c => ({ ...CHAR_INDEX[c], isReview: true }));
+
+      const items = [...learnCards, ...extras];
+      const learnedSet = new Set(learned);
+      learnCards.forEach(x => learnedSet.add(x.c));
+      const wordPool = WORD_BANK.filter(w => w.chars.every(c => learnedSet.has(c)));
+      const usedWords = new Set();
+
+      return shuffle(items).map(it => makeDailyQuestion(it, learnedSet, wordPool, usedWords));
+    }
+
+    function makeOptions(correctLabel, poolLabels, count) {
+      const opts = new Set([correctLabel]);
+      const shuffledPool = shuffle(poolLabels);
+      for (const v of shuffledPool) {
+        if (opts.size >= count) break;
+        if (!opts.has(v)) opts.add(v);
+      }
+      return shuffle([...opts]).map(v => ({ label: v, correct: v === correctLabel }));
+    }
+
+    function distractorPool(item) {
+      const lvl = levelOfChar(item.c);
+      const bank = HANJA_BANKS[lvl];
+      return bank;
+    }
+
+    function makeDailyQuestion(item, learnedSet, wordPool, usedWords) {
+      const bank = distractorPool(item);
+      const r = Math.random();
+      const wordCandidates = wordPool.filter(w => w.chars.includes(item.c) && !usedWords.has(w.han));
+
+      if (wordCandidates.length > 0 && r < 0.22) {
+        const w = wordCandidates[Math.floor(Math.random() * wordCandidates.length)];
+        usedWords.add(w.han);
+        return {
+          type: '독음', item, prompt: '다음 한자어의 독음(읽는 소리)은?', target: w.han, targetKind: 'word', optionKind: 'text',
+          options: makeOptions(w.ko, WORD_BANK.map(x => x.ko), 4),
+          speakText: w.ko
+        };
+      }
+      if (r < 0.5) {
+        const heOthers = bank.filter(x => x.c !== item.c && x.he !== item.he).map(x => x.he);
+        return {
+          type: '훈음', item, prompt: '이 한자의 뜻과 소리는 무엇일까요?', target: item.c, targetKind: 'hanja', optionKind: 'text',
+          options: makeOptions(item.he, heOthers, 4), speakText: item.he
+        };
+      }
+      // 음(소리) 묻기
+      const myEum = item.he.split(' ').pop();
+      const eumOthers = bank.filter(x => x.c !== item.c).map(x => x.he.split(' ').pop()).filter(e => e !== myEum);
+      return {
+        type: '음', item, prompt: '이 한자의 음(소리)은 무엇일까요?', target: item.c, targetKind: 'hanja', optionKind: 'text',
+        options: makeOptions(myEum, eumOthers, 4), speakText: myEum
+      };
+    }
+
+    function initTodaySession() {
+      originalSessionCards = buildSessionCards();
+      sessionCards = [...originalSessionCards];
+      learnIdx = 0;
+      isRetryRound = false;
+      firstTryWrongSet = new Set();
+      wrongSet = new Set();
+      showSection('learnView');
+      renderLearn();
+      updatePracticeNote();
+    }
+
+    function showSection(id) {
+      ['learnView', 'quizView', 'retryView', 'completeView'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+    }
+
+    function updatePracticeNote() {
+      const prog = loadProgress();
+      const meta = loadMeta();
+      const learned = Object.keys(prog).length;
+      const fresh = originalSessionCards.filter(x => !x.isReview).length;
+      const review = originalSessionCards.filter(x => x.isReview).length;
+      $('practiceNoteText').textContent =
+        `오늘 새 한자 ${fresh}자 + 누적 복습 ${review}자 → 시험에서는 지금까지 배운 ${learned}자 중에서도 함께 나와요. (오늘 ${meta.todayChars.length}/10자)`;
+    }
+
+    /* ======================= 획순 ======================= */
+    function getPathStart(d) {
+      const m = d.match(/M\s*([0-9.]+)\s+([0-9.]+)/);
+      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 50, y: 50 };
+    }
+    function renderStrokeGuide(ch, activeIdx = -1) {
+      const svg = $('strokeGuideSvg');
+      const badge = $('strokeCountBadge');
+      const tip = $('strokeTip');
+      const playBtn = $('playStrokeBtn');
+      const strokes = STROKE_DATA[ch];
+      if (!strokes) {
+        svg.innerHTML = '';
+        badge.textContent = '위→아래 · 왼→오';
+        playBtn.classList.add('hidden');
+        tip.textContent = '위에서 아래로, 왼쪽에서 오른쪽으로 써 보세요!';
+        return;
+      }
+      playBtn.classList.remove('hidden');
+      badge.textContent = `총 ${strokes.length}획`;
+      tip.textContent = '①, ②, ③ 번호 순서대로 선 따라 그려 보세요!';
+      let html = '';
+      strokes.forEach((d, idx) => {
+        const isCurrent = idx === activeIdx;
+        const isPast = activeIdx >= 0 && idx < activeIdx;
+        const strokeColor = isCurrent ? '#EF476F' : isPast ? '#2EC4B6' : 'rgba(120,110,100,0.38)';
+        const strokeW = isCurrent ? 5.2 : 3.4;
+        const dash = isCurrent || isPast ? '' : 'stroke-dasharray="2.5 2.5"';
+        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" ${dash}/>`;
+      });
+      strokes.forEach((d, idx) => {
+        const pt = getPathStart(d);
+        const isCurrent = idx === activeIdx;
+        const bg = isCurrent ? '#EF476F' : '#FFB703';
+        const tx = isCurrent ? '#FFFFFF' : '#2D2A32';
+        html += `<circle cx="${pt.x}" cy="${pt.y}" r="5.6" fill="${bg}" stroke="#FFF" stroke-width="1.2"/>`;
+        html += `<text x="${pt.x}" y="${pt.y + 2.3}" text-anchor="middle" font-size="6.8" font-weight="800" fill="${tx}">${idx + 1}</text>`;
+      });
+      svg.innerHTML = html;
+    }
+    function animateStrokes() {
+      if (strokeAnimTimer) { clearInterval(strokeAnimTimer); strokeAnimTimer = null; }
+      const item = sessionCards[learnIdx];
+      if (!item || !STROKE_DATA[item.c]) { toast('이 한자는 획순 애니메이션이 없어요. 순서대로 따라 써 보세요!'); return; }
+      const total = STROKE_DATA[item.c].length;
+      let step = 0;
+      renderStrokeGuide(item.c, step);
+      strokeAnimTimer = setInterval(() => {
+        step++;
+        if (step >= total) {
+          clearInterval(strokeAnimTimer); strokeAnimTimer = null;
+          setTimeout(() => renderStrokeGuide(item.c, -1), 700);
+        } else { renderStrokeGuide(item.c, step); }
+      }, 800);
+    }
+
+    /* ======================= 학습 카드 ======================= */
+    function renderLearn() {
+      const item = sessionCards[learnIdx];
+      if (!item) return;
+      $('progressDots').innerHTML = sessionCards.map((c, idx) => {
+        const cls = idx === learnIdx ? 'dot current' : idx < learnIdx ? 'dot done' : 'dot';
+        return `<button class="${cls}" onclick="jumpLearn(${idx})">${c.c}</button>`;
+      }).join('');
+      $('stepCounter').textContent = `${learnIdx + 1} / ${sessionCards.length}`;
+
+      const pill = $('cardTypePill');
+      if (isRetryRound) { pill.textContent = '🚨 빨간 딱지 다시 보기'; pill.className = 'type-pill'; }
+      else if (item.isDailyCapRepeat) { pill.textContent = '🌙 오늘 배운 10자 반복 복습'; pill.className = 'type-pill'; }
+      else if (item.isReview) { pill.textContent = `🔁 누적 복습 (${LEVEL_LABELS[item.level] || levelOfChar(item.c)})`; pill.className = 'type-pill'; }
+      else { pill.textContent = `✨ 오늘의 새 한자 (${LEVEL_LABELS[item.level] || levelOfChar(item.c)})`; pill.className = 'type-pill new'; }
+
+      $('heroChar').textContent = item.c;
+      if (String(item.svg).startsWith('badge:')) {
+        $('heroSvg').style.display = 'none';
+      } else {
+        $('heroSvg').style.display = 'grid';
+        $('heroSvg').innerHTML = svgIcon(item.svg);
+      }
+      $('heroHunEum').textContent = item.he;
+      $('heroStory').textContent = item.story;
+      $('heroWords').innerHTML = item.words.map(w => `<span class="word-chip">${w}</span>`).join('');
+      $('canvasGuide').textContent = item.c;
+
+      if (strokeAnimTimer) { clearInterval(strokeAnimTimer); strokeAnimTimer = null; }
+      renderStrokeGuide(item.c, -1);
+      clearCanvas();
+
+      $('prevBtn').disabled = learnIdx === 0;
+      $('prevBtn').style.opacity = learnIdx === 0 ? '0.45' : '1';
+      $('nextBtn').textContent = learnIdx === sessionCards.length - 1 ? '🎯 분습 시험 보러 가기!' : '다음 글자 ➡️';
+    }
+    function jumpLearn(idx) { learnIdx = idx; renderLearn(); }
+    function prevLearn() { if (learnIdx > 0) { learnIdx--; renderLearn(); } }
+    function nextLearn() {
+      if (learnIdx < sessionCards.length - 1) { learnIdx++; renderLearn(); }
+      else { startQuiz(); }
+    }
+    function speakCurrent() {
+      const item = sessionCards[learnIdx];
+      if (item) speak(`${item.he}.`);
+    }
+    function speakCurrentStory() {
+      const item = sessionCards[learnIdx];
+      if (item) speak(`${item.he}. ${item.story}`, 0.92);
+    }
+
+    /* ======================= 문제 그리기 공통 ======================= */
+    function paintQuestion(q, ids, onPick) {
+      const typeEl = $(ids.type);
+      if (typeEl) typeEl.textContent = q.type;
+      $(ids.prompt).textContent = q.prompt;
+      const t = $(ids.target);
+      t.classList.remove('hidden');
+      t.className = 'quiz-target ' + (q.targetKind === 'hanja' ? 'hanja-q' : 'meaning-q');
+      if (q.targetKind === 'none') {
+        t.classList.add('hidden');
+        t.innerHTML = '';
+      } else if (q.targetKind === 'hanja') {
+        t.textContent = q.target;
+      } else if (q.targetKind === 'word') {
+        const sz = Math.max(20, Math.min(46, Math.floor(160 / String(q.target).length)));
+        t.innerHTML = `<div style="font-size:${sz}px;font-weight:800;line-height:1.15;letter-spacing:1px;">${q.target}</div>`;
+      } else {
+        t.innerHTML = `<div style="font-size:26px;">${q.target}</div>`;
+      }
+      const box = $(ids.options);
+      box.innerHTML = '';
+      q.options.forEach(o => {
+        const b = document.createElement('button');
+        b.className = q.optionKind === 'char' ? 'opt-btn big-char' : (String(o.label).length > 7 ? 'opt-btn opt-long' : 'opt-btn');
+        b.textContent = o.label;
+        b.onclick = () => onPick(b, o, q);
+        box.appendChild(b);
+      });
+    }
+
+    /* ======================= 매일 분습 시험 ======================= */
+    function startQuiz() {
+      quizQueue = buildDailyQuiz(originalSessionCards);
+      quizIdx = 0;
+      wrongSet = new Set();
+      firstTryWrongSet = new Set();
+      quizAnswered = false;
+      showSection('quizView');
+      $('quizModeTitle').textContent = isRetryRound ? '🚨 빨간 딱지 재시험!' : '🎯 오늘의 분습 시험 (신규 + 누적)';
+      renderQuizQuestion();
+    }
+    function speakQuiz() {
+      const q = quizQueue[quizIdx];
+      if (!q) return;
+      speak(`${q.prompt} ${q.speakText || q.target}. 보기. ${q.options.map(o => o.label).join(', ')}`, 0.95);
+    }
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQueue[quizIdx];
+      $('quizCounter').textContent = `${quizIdx + 1} / ${quizQueue.length}`;
+      $('quizProgressFill').style.width = `${(quizIdx / quizQueue.length) * 100}%`;
+      $('quizFeedback').classList.add('hidden');
+      $('quizNextBtn').classList.add('hidden');
+      paintQuestion(q, { type: 'quizTypePill', prompt: 'quizPrompt', target: 'quizTarget', options: 'quizOptions' }, handleAnswer);
+    }
+    function handleAnswer(btn, opt, q) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const fb = $('quizFeedback');
+      fb.classList.remove('hidden', 'ok', 'no');
+      if (opt.correct) {
+        btn.classList.add('correct');
+        fb.classList.add('ok');
+        fb.textContent = `⭕ 딩동댕! “${q.item.c}” (${q.item.he}) 맞았어요!`;
+        markRight(q.item.c);
+        playTone('ok');
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
+          if (b.textContent === q.item.c || b.textContent === q.item.he || b.textContent === q.speakText) b.classList.add('correct');
+        });
+        wrongSet.add(q.item.c);
+        if (!isRetryRound) firstTryWrongSet.add(q.item.c);
+        markWrong(q.item.c);
+        fb.classList.add('no');
+        fb.textContent = `❌ 아쉽다! 정답은 “${q.item.c}” (${q.item.he})예요. 빨간 딱지를 붙여 둘게요!`;
+        playTone('no');
+      }
+      const nextBtn = $('quizNextBtn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = quizIdx === quizQueue.length - 1 ? '결과 확인하기 ✨' : '다음 문제 ➡️';
+    }
+    function nextQuiz() {
+      if (!quizAnswered) return;
+      if (quizIdx < quizQueue.length - 1) { quizIdx++; renderQuizQuestion(); }
+      else { $('quizProgressFill').style.width = '100%'; finishQuizRound(); }
+    }
+    function finishQuizRound() {
+      if (wrongSet.size > 0) {
+        const wrongItems = [...wrongSet].map(c => CHAR_INDEX[c]).filter(Boolean);
+        $('wrongChips').innerHTML = wrongItems.map(x => `<div class="wrong-chip">${x.c} (${x.he})</div>`).join('');
+        $('retryDesc').textContent = `${wrongItems.length}개 한자가 헷갈렸어요. 다시 보고, 맞힐 때까지 한 번 더 풀어 봐요!`;
+        showSection('retryView');
+        return;
+      }
+      completeDaily(false);
+    }
+    function startRetryStudy() {
+      isRetryRound = true;
+      sessionCards = [...wrongSet].map(c => CHAR_INDEX[c]).filter(Boolean).map(x => ({ ...x, isReview: true, level: levelOfChar(x.c) }));
+      learnIdx = 0;
+      showSection('learnView');
+      renderLearn();
+      updatePracticeNote();
+    }
+    function completeDaily(skippedRetry) {
+      const prof = getActiveProfile();
+      const prog = loadProgress();
+      const prevLevels = getUnlockedLevels(prof, prog);
+      const meta = loadMeta();
+      const day = meta.day || 1;
+      const alreadyAtCap = (meta.todayChars || []).length >= 10;
+
+      if (!alreadyAtCap) {
+        originalSessionCards.forEach(item => {
+          if (meta.todayChars.length < 10 && !meta.todayChars.includes(item.c)) meta.todayChars.push(item.c);
+          const prev = prog[item.c] || { box: 1, seen: 0, wrong: 0, nextDay: day };
+          const missedFirst = firstTryWrongSet.has(item.c);
+          const newBox = missedFirst ? 1 : Math.min(5, prog[item.c] ? prev.box + 1 : 2);
+          const interval = BOX_INTERVALS[newBox] || 1;
+          prog[item.c] = {
+            box: newBox,
+            seen: (prev.seen || 0) + 1,
+            wrong: (prev.wrong || 0) + (missedFirst ? 1 : 0),
+            nextDay: day + interval,
+            lastDate: todayStr()
+          };
+        });
+        saveProgress(prog);
+      } else {
+        originalSessionCards.forEach(item => {
+          const prev = prog[item.c] || { box: 1, seen: 0, wrong: 0, nextDay: day };
+          const missedFirst = firstTryWrongSet.has(item.c);
+          const newBox = missedFirst ? 1 : Math.min(5, (prev.box || 1) + 1);
+          prog[item.c] = {
+            box: newBox, seen: (prev.seen || 0) + 1,
+            wrong: (prev.wrong || 0) + (missedFirst ? 1 : 0),
+            nextDay: day + (BOX_INTERVALS[newBox] || 1), lastDate: todayStr()
+          };
+        });
+        saveProgress(prog);
+      }
+
+      const newLevels = getUnlockedLevels(prof, prog);
+      if (newLevels.length > prevLevels.length) {
+        $('unlockText').textContent = `🎉 대단해요! ${LEVEL_LABELS[newLevels[newLevels.length - 1]]} 한자가 새로 열렸어요! 모의평가도 볼 수 있어요!`;
+        $('unlockBanner').classList.remove('hidden');
+      }
+
+      const history = loadHistory();
+      const firstScore = originalSessionCards.length - firstTryWrongSet.size;
+      history.unshift({
+        date: todayStr(), day: day,
+        chars: originalSessionCards.map(x => x.c),
+        firstScore, total: originalSessionCards.length,
+        retried: firstTryWrongSet.size
+      });
+      saveHistory(history.slice(0, 80));
+
+      if (!alreadyAtCap) { meta.day = day + 1; meta.lastDate = todayStr(); }
+      saveMeta(meta);
+      playTone('win');
+      renderStats();
+
+      const todayTotal = meta.todayChars.length;
+      $('completeTitle').textContent = firstScore === originalSessionCards.length
+        ? '와우! 한 번에 모두 정답! 🎉'
+        : (skippedRetry ? '오늘 공부 완료! 🌟' : '다시 도전해서 모두 성공! 🌟');
+      $('completeSub').textContent = `첫 시험 ${firstScore}/${originalSessionCards.length}개 정답 · 오늘 학습 ${todayTotal} / 10자`;
+      const capNotice = $('completeCapNotice');
+      const extraBtn = $('extraBtn');
+      if (todayTotal >= 10) {
+        capNotice.textContent = '🌙 오늘 하루 최대 10자를 모두 채웠어요! 더 하려면 오늘 배운 10자 안에서 반복해요.';
+        extraBtn.textContent = '🔁 오늘 10자 반복 복습하기';
+      } else {
+        capNotice.textContent = `💡 한자 공부는 하루 최대 10자까지! (오늘 ${10 - todayTotal}자 더 배울 수 있어요)`;
+        extraBtn.textContent = '🔥 5글자 더 공부하기';
+      }
+      showSection('completeView');
+      renderDex();
+    }
+    function startExtraSet() {
+      isRetryRound = false;
+      initTodaySession();
     }
 
     function playTone(type) {
@@ -1581,406 +2198,26 @@
           osc.frequency.value = freq;
           gain.gain.setValueAtTime(0.14, now + i * 0.09);
           gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.24);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + i * 0.09);
-          osc.stop(now + i * 0.09 + 0.25);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.25);
         });
-      } catch {}
+      } catch { }
     }
 
-    function speakCurrent() {
-      const item = sessionCards[learnIdx];
-      if (!item || !('speechSynthesis' in window)) return;
-      try {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(`${item.he}. ${item.story}`);
-        u.lang = 'ko-KR';
-        u.rate = 0.92;
-        window.speechSynthesis.speak(u);
-      } catch {}
-    }
-
-    function buildSessionCards() {
+    /* ======================= 통계 / 도감 ======================= */
+    function renderStats() {
       const prof = getActiveProfile();
       const prog = loadProgress();
       const meta = loadMeta();
-      const day = meta.day || 1;
-      const list = getUnlockedItems(prof, prog);
-      const todayChars = meta.todayChars || [];
-
-      // 하루 최대 10자를 이미 채웠으면 오늘 배운 10자 안에서만 반복!
-      if (todayChars.length >= 10) {
-        const todayPool = list.filter(it => todayChars.includes(it.c));
-        const pool = todayPool.length > 0 ? todayPool : list.slice(0, 10);
-        return pool.sort(() => Math.random() - 0.5).slice(0, 5).map(it => ({ ...it, isReview: true, isDailyCapRepeat: true }));
-      }
-
-      const remainingAllowance = Math.max(0, 10 - todayChars.length);
-      const due = list.filter(it => {
-        const p = prog[it.c];
-        return p && p.nextDay <= day && !todayChars.includes(it.c);
-      }).sort((a, b) => (prog[a.c].box - prog[b.c].box));
-
-      const unseen = list.filter(it => !prog[it.c] && !todayChars.includes(it.c));
-      const picked = [];
-      const seenChars = new Set();
-
-      const maxReview = unseen.length >= 3 ? 2 : 5;
-      for (const it of due) {
-        if (picked.length >= Math.min(5, remainingAllowance, maxReview)) break;
-        picked.push({ ...it, isReview: true });
-        seenChars.add(it.c);
-      }
-
-      for (const it of unseen) {
-        if (picked.length >= Math.min(5, remainingAllowance)) break;
-        picked.push({ ...it, isReview: false });
-        seenChars.add(it.c);
-      }
-
-      if (picked.length < Math.min(5, remainingAllowance)) {
-        const rest = list.filter(it => !seenChars.has(it.c) && !todayChars.includes(it.c))
-          .sort((a, b) => ((prog[a.c]?.box || 1) - (prog[b.c]?.box || 1)));
-        for (const it of rest) {
-          if (picked.length >= Math.min(5, remainingAllowance)) break;
-          picked.push({ ...it, isReview: true });
-          seenChars.add(it.c);
-        }
-      }
-
-      // 5글자 미만으로 남았으면 오늘 배운 글자에서 채워서 5글자 세트 구성
-      if (picked.length < 5) {
-        const fill = list.filter(it => !seenChars.has(it.c));
-        for (const it of fill) {
-          if (picked.length >= 5) break;
-          picked.push({ ...it, isReview: true });
-          seenChars.add(it.c);
-        }
-      }
-
-      return picked;
-    }
-
-    function initTodaySession() {
-      originalSessionCards = buildSessionCards();
-      sessionCards = [...originalSessionCards];
-      learnIdx = 0;
-      isRetryRound = false;
-      firstTryWrongSet = new Set();
-      wrongSet = new Set();
-      showSection('learnView');
-      renderLearn();
-    }
-
-    function showSection(id) {
-      ['learnView', 'quizView', 'retryView', 'completeView'].forEach(s => {
-        document.getElementById(s).classList.toggle('hidden', s !== id);
-      });
-    }
-
-    function getPathStart(d) {
-      const m = d.match(/M\s*([0-9.]+)\s+([0-9.]+)/);
-      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 50, y: 50 };
-    }
-
-    function renderStrokeGuide(ch, activeIdx = -1) {
-      const svg = document.getElementById('strokeGuideSvg');
-      const badge = document.getElementById('strokeCountBadge');
-      const tip = document.getElementById('strokeTip');
-      const playBtn = document.getElementById('playStrokeBtn');
-      const strokes = STROKE_DATA[ch];
-
-      if (!strokes) {
-        svg.innerHTML = '';
-        badge.textContent = '위→아래 · 왼→오';
-        playBtn.classList.add('hidden');
-        tip.textContent = '위에서 아래로, 왼쪽에서 오른쪽으로 써 보세요!';
-        return;
-      }
-
-      playBtn.classList.remove('hidden');
-      badge.textContent = `총 ${strokes.length}획`;
-      tip.textContent = '①, ②, ③ 번호 순서대로 선 따라 그려 보세요!';
-
-      let html = '';
-      strokes.forEach((d, idx) => {
-        const isCurrent = idx === activeIdx;
-        const isPast = activeIdx >= 0 && idx < activeIdx;
-        const strokeColor = isCurrent ? '#EF476F' : isPast ? '#2EC4B6' : 'rgba(120,110,100,0.38)';
-        const strokeW = isCurrent ? 5.2 : 3.4;
-        const dash = isCurrent || isPast ? '' : 'stroke-dasharray="2.5 2.5"';
-        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round" stroke-linejoin="round" ${dash}/>`;
-      });
-
-      strokes.forEach((d, idx) => {
-        const pt = getPathStart(d);
-        const isCurrent = idx === activeIdx;
-        const bg = isCurrent ? '#EF476F' : '#FFB703';
-        const tx = isCurrent ? '#FFFFFF' : '#2D2A32';
-        html += `<circle cx="${pt.x}" cy="${pt.y}" r="5.6" fill="${bg}" stroke="#FFF" stroke-width="1.2"/>`;
-        html += `<text x="${pt.x}" y="${pt.y + 2.3}" text-anchor="middle" font-size="6.8" font-weight="800" fill="${tx}">${idx + 1}</text>`;
-      });
-
-      svg.innerHTML = html;
-    }
-
-    function animateStrokes() {
-      if (strokeAnimTimer) {
-        clearInterval(strokeAnimTimer);
-        strokeAnimTimer = null;
-      }
-      const item = sessionCards[learnIdx];
-      if (!item || !STROKE_DATA[item.c]) return;
-      const total = STROKE_DATA[item.c].length;
-      let step = 0;
-      renderStrokeGuide(item.c, step);
-      strokeAnimTimer = setInterval(() => {
-        step++;
-        if (step >= total) {
-          clearInterval(strokeAnimTimer);
-          strokeAnimTimer = null;
-          setTimeout(() => renderStrokeGuide(item.c, -1), 700);
-        } else {
-          renderStrokeGuide(item.c, step);
-        }
-      }, 850);
-    }
-
-    function renderLearn() {
-      const item = sessionCards[learnIdx];
-      if (!item) return;
-
-      const dotsEl = document.getElementById('progressDots');
-      dotsEl.innerHTML = sessionCards.map((c, idx) => {
-        const cls = idx === learnIdx ? 'dot current' : idx < learnIdx ? 'dot done' : 'dot';
-        return `<button class="${cls}" onclick="jumpLearn(${idx})">${c.c}</button>`;
-      }).join('');
-
-      document.getElementById('stepCounter').textContent = `${learnIdx + 1} / ${sessionCards.length}`;
-
-      const pill = document.getElementById('cardTypePill');
-      if (isRetryRound) {
-        pill.textContent = '🔁 틀린 한자 다시 보기';
-        pill.className = 'type-pill';
-      } else if (item.isDailyCapRepeat) {
-        pill.textContent = `🌙 오늘의 10자 반복 복습`;
-        pill.className = 'type-pill';
-      } else if (item.isReview) {
-        pill.textContent = `🔁 분산 복습 (${LEVEL_LABELS[item.level]})`;
-        pill.className = 'type-pill';
-      } else {
-        pill.textContent = `✨ 새 한자 (${LEVEL_LABELS[item.level]})`;
-        pill.className = 'type-pill new';
-      }
-
-      document.getElementById('heroChar').textContent = item.c;
-      document.getElementById('heroSvg').innerHTML = svgIcon(item.svg);
-      document.getElementById('heroHunEum').textContent = item.he;
-      document.getElementById('heroStory').textContent = item.story;
-      document.getElementById('heroWords').innerHTML = item.words.map(w => `<span class="word-chip">${w}</span>`).join('');
-      document.getElementById('canvasGuide').textContent = item.c;
-
-      if (strokeAnimTimer) {
-        clearInterval(strokeAnimTimer);
-        strokeAnimTimer = null;
-      }
-      renderStrokeGuide(item.c, -1);
-      clearCanvas();
-
-      document.getElementById('prevBtn').disabled = learnIdx === 0;
-      document.getElementById('prevBtn').style.opacity = learnIdx === 0 ? '0.45' : '1';
-      document.getElementById('nextBtn').textContent =
-        learnIdx === sessionCards.length - 1 ? '🎯 시험 보러 가기!' : '다음 글자 ➡️';
-    }
-
-    function jumpLearn(idx) { learnIdx = idx; renderLearn(); }
-    function prevLearn() { if (learnIdx > 0) { learnIdx--; renderLearn(); } }
-    function nextLearn() {
-      if (learnIdx < sessionCards.length - 1) { learnIdx++; renderLearn(); }
-      else { startQuiz(sessionCards); }
-    }
-
-    function startQuiz(cards) {
-      quizQueue = [...cards].sort(() => Math.random() - 0.5);
-      quizIdx = 0;
-      wrongSet = new Set();
-      showSection('quizView');
-      document.getElementById('quizModeTitle').textContent = isRetryRound
-        ? '🔁 헷갈린 한자 재시험!'
-        : '🎯 오늘의 한자 시험';
-      renderQuizQuestion();
-    }
-
-    function renderQuizQuestion() {
-      quizAnswered = false;
-      const item = quizQueue[quizIdx];
-      document.getElementById('quizCounter').textContent = `${quizIdx + 1} / ${quizQueue.length}`;
-      document.getElementById('quizFeedback').classList.add('hidden');
-      document.getElementById('quizNextBtn').classList.add('hidden');
-
-      const askMeaning = Math.random() > 0.45;
-      const targetEl = document.getElementById('quizTarget');
-      const promptEl = document.getElementById('quizPrompt');
-
-      if (askMeaning) {
-        promptEl.textContent = '이 한자의 뜻과 소리는 무엇일까요?';
-        targetEl.className = 'quiz-target hanja-q';
-        targetEl.textContent = item.c;
-      } else {
-        promptEl.textContent = `"${item.he}" 한자는 어느 것일까요?`;
-        targetEl.className = 'quiz-target meaning-q';
-        targetEl.innerHTML = `<div style="width:68px;height:68px;">${svgIcon(item.svg)}</div><div>${item.he}</div>`;
-      }
-
-      const pool = getUnlockedItems(getActiveProfile(), loadProgress()).filter(x => x.c !== item.c);
-      const distractors = pool.sort(() => Math.random() - 0.5).slice(0, 3);
-      const options = [item, ...distractors].sort(() => Math.random() - 0.5);
-
-      const optsEl = document.getElementById('quizOptions');
-      optsEl.innerHTML = '';
-      options.forEach(opt => {
-        const btn = document.createElement('button');
-        btn.className = askMeaning ? 'opt-btn' : 'opt-btn big-char';
-        btn.textContent = askMeaning ? opt.he : opt.c;
-        btn.onclick = () => handleAnswer(btn, opt.c === item.c, item);
-        optsEl.appendChild(btn);
-      });
-    }
-
-    function handleAnswer(btn, isCorrect, item) {
-      if (quizAnswered) return;
-      quizAnswered = true;
-
-      const fb = document.getElementById('quizFeedback');
-      fb.classList.remove('hidden', 'ok', 'no');
-
-      if (isCorrect) {
-        btn.classList.add('correct');
-        fb.classList.add('ok');
-        fb.textContent = `⭕ 딩동댕! "${item.c}" (${item.he}) 맞았어요!`;
-        playTone('ok');
-      } else {
-        btn.classList.add('wrong');
-        wrongSet.add(item.c);
-        if (!isRetryRound) firstTryWrongSet.add(item.c);
-        document.querySelectorAll('#quizOptions .opt-btn').forEach(b => {
-          if (b.textContent === item.c || b.textContent === item.he) b.classList.add('correct');
-        });
-        fb.classList.add('no');
-        fb.textContent = `❌ 아쉽다! 정답은 "${item.c}" (${item.he})예요. 끝나고 다시 봐요!`;
-        playTone('no');
-      }
-
-      const nextBtn = document.getElementById('quizNextBtn');
-      nextBtn.classList.remove('hidden');
-      nextBtn.textContent = quizIdx === quizQueue.length - 1 ? '결과 확인하기 ✨' : '다음 문제 ➡️';
-    }
-
-    function nextQuiz() {
-      if (quizIdx < quizQueue.length - 1) { quizIdx++; renderQuizQuestion(); }
-      else { finishQuizRound(); }
-    }
-
-    function finishQuizRound() {
-      const prof = getActiveProfile();
-      const allItems = getUnlockedItems(prof, loadProgress());
-
-      if (wrongSet.size > 0) {
-        const wrongItems = allItems.filter(x => wrongSet.has(x.c));
-        document.getElementById('wrongChips').innerHTML = wrongItems
-          .map(x => `<div class="wrong-chip">${x.c} (${x.he})</div>`).join('');
-        document.getElementById('retryDesc').textContent =
-          `${wrongItems.length}개 한자를 다시 재미있게 보고, 맞힐 때까지 한 번 더 풀어봐요!`;
-        showSection('retryView');
-        return;
-      }
-
-      const prog = loadProgress();
-      const prevLevels = getUnlockedLevels(prof, prog);
-      const meta = loadMeta();
-      const todayStr = new Date().toISOString().slice(0, 10);
-      const currentDay = meta.day || 1;
-      const alreadyAtCap = (meta.todayChars || []).length >= 10;
-
-      if (!alreadyAtCap) {
-        originalSessionCards.forEach(item => {
-          if (meta.todayChars.length < 10 && !meta.todayChars.includes(item.c)) {
-            meta.todayChars.push(item.c);
-          }
-          const prev = prog[item.c] || { box: 1, seen: 0, wrong: 0, nextDay: currentDay };
-          const missedFirst = firstTryWrongSet.has(item.c);
-          const newBox = missedFirst ? 1 : Math.min(5, (prog[item.c] ? prev.box + 1 : 2));
-          const interval = BOX_INTERVALS[newBox] || 1;
-          prog[item.c] = {
-            box: newBox,
-            seen: prev.seen + 1,
-            wrong: prev.wrong + (missedFirst ? 1 : 0),
-            nextDay: currentDay + interval,
-            lastDate: todayStr
-          };
-        });
-        saveProgress(prog);
-      }
-
-      const newLevels = getUnlockedLevels(prof, prog);
-      if (newLevels.length > prevLevels.length) {
-        const unlockedLvl = newLevels[newLevels.length - 1];
-        document.getElementById('unlockText').textContent =
-          `🎉 대단해요! ${LEVEL_LABELS[unlockedLvl]} 한자가 새로 열렸어요!`;
-        document.getElementById('unlockBanner').classList.remove('hidden');
-      }
-
-      const history = loadHistory();
-      const firstScore = originalSessionCards.length - firstTryWrongSet.size;
-      history.unshift({
-        date: todayStr,
-        day: currentDay,
-        chars: originalSessionCards.map(x => x.c),
-        firstScore,
-        total: originalSessionCards.length,
-        retried: firstTryWrongSet.size
-      });
-      saveHistory(history.slice(0, 60));
-
-      if (!alreadyAtCap) {
-        meta.day = currentDay + 1;
-        meta.lastDate = todayStr;
-      }
-      saveMeta(meta);
-
-      playTone('win');
-      renderStats();
-
-      const todayTotal = meta.todayChars.length;
-      document.getElementById('completeTitle').textContent =
-        firstScore === originalSessionCards.length ? '와우! 한 번에 모두 정답! 🎉' : '다시 도전해서 모두 성공! 🌟';
-      document.getElementById('completeSub').textContent =
-        `첫 시험 ${firstScore}/${originalSessionCards.length}개 정답 · 오늘 학습 ${todayTotal} / 10자`;
-
-      const capNotice = document.getElementById('completeCapNotice');
-      const extraBtn = document.getElementById('extraBtn');
-      if (todayTotal >= 10) {
-        capNotice.textContent = '🌙 오늘 하루 최대 10자를 모두 채웠어요! 더 하려면 오늘 배운 10자 안에서만 반복해요.';
-        extraBtn.textContent = '🔁 오늘 10자 반복 복습하기';
-      } else {
-        capNotice.textContent = `💡 한자 공부는 하루 최대 10자까지만 가능해요! (오늘 ${10 - todayTotal}자 더 배울 수 있어요)`;
-        extraBtn.textContent = '🔥 5글자 더 공부하기';
-      }
-      showSection('completeView');
-    }
-
-    function startRetryStudy() {
-      isRetryRound = true;
-      const allItems = getUnlockedItems(getActiveProfile(), loadProgress());
-      sessionCards = allItems.filter(x => wrongSet.has(x.c)).map(x => ({ ...x, isReview: true }));
-      learnIdx = 0;
-      showSection('learnView');
-      renderLearn();
-    }
-
-    function startExtraSet() {
-      initTodaySession();
+      const lvl = currentLevelOf(prof, prog);
+      const bank = HANJA_BANKS[lvl];
+      const learned = bank.filter(it => !!prog[it.c]).length;
+      const todayCount = (meta.todayChars || []).length;
+      $('statDay').textContent = `${meta.day || 1}일차`;
+      $('statToday').textContent = `${todayCount} / 10자`;
+      $('statLearned').textContent = `${learned} / ${bank.length}`;
+      $('statStageLabel').textContent = `${LEVEL_LABELS[lvl]} 진도`;
+      $('dailyCapBanner').classList.toggle('hidden', todayCount < 10);
     }
 
     function setDexFilter(f, btn) {
@@ -1989,44 +2226,42 @@
       btn.classList.add('active');
       renderDex();
     }
-
     function renderDex() {
       const prog = loadProgress();
       const list = getUnlockedItems(getActiveProfile(), prog);
-      const grid = document.getElementById('dexGrid');
+      const grid = $('dexGrid');
+      const weak = loadWeak();
+      const weakList = weakEntries();
+      $('weakBanner').classList.toggle('hidden', weakList.length === 0);
+      $('weakCount').textContent = weakList.length;
 
-      const filtered = list.filter(it => {
-        const p = prog[it.c];
-        if (dexFilter === 'learned') return !!p;
-        if (dexFilter === 'box1') return p && p.box === 1;
-        if (dexFilter === 'master') return p && p.box >= 5;
-        return true;
-      });
+      let filtered = list;
+      if (dexFilter === 'learned') filtered = list.filter(it => !!prog[it.c]);
+      else if (dexFilter === 'weak') filtered = list.filter(it => !!weak[it.c]);
+      else if (dexFilter === 'box1') filtered = list.filter(it => prog[it.c] && prog[it.c].box === 1);
+      else if (dexFilter === 'master') filtered = list.filter(it => prog[it.c] && prog[it.c].box >= 5);
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 30px; color: var(--text-sub);">아직 해당하는 한자가 없어요!</div>`;
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 30px; color: var(--text-sub);">${dexFilter === 'weak' ? '아직 빨간 딱지가 없어요. 아주 잘하고 있어요! 🌟' : '아직 해당하는 한자가 없어요!'}</div>`;
         return;
       }
-
       grid.innerHTML = filtered.map(it => {
         const p = prog[it.c];
+        const isWeak = !!weak[it.c];
         const boxText = !p ? LEVEL_LABELS[it.level] : p.box >= 5 ? '👑 5단계' : `${p.box}단계`;
         const boxCls = p && p.box >= 5 ? 'box-badge b5' : 'box-badge';
         return `
-          <div class="dex-item ${p ? '' : 'unseen'}" onclick="previewChar('${it.c}')">
+          <div class="dex-item ${p ? '' : 'unseen'} ${isWeak ? 'weak' : ''}" onclick="previewChar('${it.c}')">
             <div class="dex-char">${it.c}</div>
             <div class="dex-he">${it.he}</div>
-            <span class="${boxCls}">${boxText}</span>
-          </div>
-        `;
+            ${isWeak ? `<span class="red-tag">🚨 ${weak[it.c].n}번 틀림</span>` : `<span class="${boxCls}">${boxText}</span>`}
+          </div>`;
       }).join('');
     }
-
     function previewChar(ch) {
-      const list = getUnlockedItems(getActiveProfile(), loadProgress());
-      const item = list.find(x => x.c === ch);
+      const item = CHAR_INDEX[ch];
       if (!item) return;
-      originalSessionCards = [{ ...item, isReview: true }];
+      originalSessionCards = [{ ...item, isReview: true, level: levelOfChar(ch) }];
       sessionCards = [...originalSessionCards];
       learnIdx = 0;
       isRetryRound = false;
@@ -2035,51 +2270,462 @@
       switchTab('today');
       showSection('learnView');
       renderLearn();
+      updatePracticeNote();
+    }
+    function startWeakClinic() {
+      const list = weakEntries();
+      if (list.length === 0) { toast('빨간 딱지가 없어요! 🌟'); return; }
+      isRetryRound = true;
+      originalSessionCards = list.slice(0, 10).map(e => ({ ...e.item, isReview: true, level: levelOfChar(e.c) }));
+      sessionCards = [...originalSessionCards];
+      learnIdx = 0;
+      firstTryWrongSet = new Set();
+      wrongSet = new Set();
+      switchTab('today');
+      showSection('learnView');
+      renderLearn();
+      updatePracticeNote();
     }
 
     function renderHistory() {
+      const exams = loadExams();
+      const exList = $('examHistoryList');
+      if (exams.length === 0) {
+        exList.innerHTML = `<div style="text-align:center; padding: 24px; color: var(--text-sub); font-size:14px;">아직 모의평가 기록이 없어요. 🏆 모의평가에서 첫 합격증에 도전해 볼까요?</div>`;
+      } else {
+        exList.innerHTML = exams.map((h, i) => `
+          <div class="history-row exam-history-row">
+            <div>
+              <div style="font-family:'Jua',sans-serif; font-size:16px;">${h.level} ${h.mode === 'half' ? '하프' : '실전'} 모의평가 · ${h.date}</div>
+              <div style="font-size:12.5px; color:var(--text-sub);">${h.certNo ? '합격증 ' + h.certNo : '다시 도전하면 합격증이 나와요!'}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="${h.pass ? 'pass-pill' : 'fail-pill'}">${h.pass ? '합격' : '불합격'}</span>
+              <span style="font-family:'Jua',sans-serif; font-size:19px; color:var(--accent-dark);">${h.correct} / ${h.total}</span>
+              ${h.pass ? `<button class="btn btn-secondary btn-sm" onclick="openCertFromHistory(${i})">🎖️</button>` : ''}
+            </div>
+          </div>`).join('');
+      }
+
       const history = loadHistory();
-      const listEl = document.getElementById('historyList');
+      const listEl = $('historyList');
       if (history.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center; padding: 30px; color: var(--text-sub);">아직 완료한 시험 기록이 없어요. 오늘 5글자부터 시작해 볼까요?</div>`;
+        listEl.innerHTML = `<div style="text-align:center; padding: 24px; color: var(--text-sub); font-size:14px;">아직 완료한 시험 기록이 없어요. 오늘 5글자부터 시작해 볼까요?</div>`;
         return;
       }
       listEl.innerHTML = history.map(h => `
         <div class="history-row">
           <div>
             <div style="font-family:'Jua',sans-serif; font-size:17px;">${h.day}일차 · ${h.chars.join(' ')}</div>
-            <div style="font-size:13px; color:var(--text-sub);">${h.date} · 재도전 ${h.retried}개 포함 최종 통과</div>
+            <div style="font-size:13px; color:var(--text-sub);">${h.date} · 다시 본 ${h.retried}개 포함 최종 통과</div>
           </div>
-          <div style="font-family:'Jua',sans-serif; font-size:20px; color:var(--accent-dark);">
-            ${h.firstScore} / ${h.total}
-          </div>
-        </div>
-      `).join('');
+          <div style="font-family:'Jua',sans-serif; font-size:20px; color:var(--accent-dark);">${h.firstScore} / ${h.total}</div>
+        </div>`).join('');
     }
-
-    function confirmReset() { document.getElementById('resetConfirmBox').classList.remove('hidden'); }
-    function cancelReset() { document.getElementById('resetConfirmBox').classList.add('hidden'); }
+    function confirmReset() { $('resetConfirmBox').classList.remove('hidden'); }
+    function cancelReset() { $('resetConfirmBox').classList.add('hidden'); }
     function doReset() {
-      localStorage.removeItem(storageKey('progress'));
-      localStorage.removeItem(storageKey('history'));
-      localStorage.removeItem(storageKey('meta'));
+      ['progress', 'history', 'meta', 'weak', 'exams'].forEach(s => localStorage.removeItem(storageKey(s)));
       cancelReset();
       activateProfile(currentProfileId);
     }
 
-    const canvas = document.getElementById('traceCanvas');
-    const ctx = canvas.getContext('2d');
-    let drawing = false;
 
-    function getPos(e) {
-      const rect = canvas.getBoundingClientRect();
-      const touch = e.touches ? e.touches[0] : e;
+    /* ======================= 실전 모의평가 ======================= */
+    function rand(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function examPlan(level, mode) {
+      const conf = LEVEL_INFO[level].exam;
+      if (!conf) return null;
+      if (mode === 'full') return conf.plan.slice();
+      const total = 25, sum = conf.total;
+      let counts = conf.plan.map(([t, n]) => ({ t, n: Math.max(1, Math.round(n * total / sum)) }));
+      let s = counts.reduce((a, b) => a + b.n, 0);
+      while (s > total) { const c = counts.find(c => c.n > 1); c.n--; s--; }
+      while (s < total) { const c = counts.find(c => c.t === '독음') || counts[0]; c.n++; s++; }
+      return counts.map(c => [c.t, c.n]);
+    }
+
+    function antonymPairs(bank) {
+      const set = new Set(bank.map(x => x.c));
+      return ANTONYMS.filter(([a, b]) => set.has(a) && set.has(b));
+    }
+
+    function qReading(ctx) {
+      const { bank, words, used } = ctx;
+      const avail = words.filter(w => !used.words.has(w.han));
+      if (avail.length > 0) {
+        const w = rand(avail);
+        used.words.add(w.han);
+        return {
+          type: '독음', prompt: '다음 한자어의 독음(읽는 소리)은?', target: w.han, targetKind: 'word', optionKind: 'text',
+          options: makeOptions(w.ko, WORD_BANK.map(x => x.ko), 4), speakText: w.ko, items: w.chars
+        };
+      }
+      let pool = bank.filter(x => !used.chars.has(x.c));
+      if (pool.length === 0) pool = bank;
+      const it = rand(pool);
+      used.chars.add(it.c);
+      const e = it.he.split(' ').pop();
       return {
-        x: (touch.clientX - rect.left) * (canvas.width / rect.width),
-        y: (touch.clientY - rect.top) * (canvas.height / rect.height)
+        type: '독음', prompt: '다음 한자의 음(소리)은?', target: it.c, targetKind: 'hanja', optionKind: 'text',
+        options: makeOptions(e, bank.map(x => x.he.split(' ').pop()), 4), item: it.c, speakText: e
       };
     }
 
+    function qHunEum(ctx) {
+      const { bank, used } = ctx;
+      let pool = bank.filter(x => !used.chars.has(x.c));
+      if (pool.length === 0) pool = bank;
+      const it = rand(pool);
+      used.chars.add(it.c);
+      const others = bank.filter(x => x.he !== it.he).map(x => x.he);
+      return {
+        type: '훈음', prompt: '이 한자의 뜻과 소리는 무엇일까요?', target: it.c, targetKind: 'hanja', optionKind: 'text',
+        options: makeOptions(it.he, others, 4), item: it.c, speakText: it.he
+      };
+    }
+
+    function qAntonym(ctx) {
+      const { bank, used } = ctx;
+      const pairs = antonymPairs(bank).filter(([a, b]) => !used.ant.has(a + b));
+      if (pairs.length === 0) return null;
+      const [a, b] = rand(pairs);
+      used.ant.add(a + b);
+      const others = bank.filter(x => x.c !== a && x.c !== b).map(x => x.c);
+      return {
+        type: '반의어', prompt: `‘${a}’(${CHAR_INDEX[a] ? CHAR_INDEX[a].he : ''})의 반대 한자는?`,
+        target: a, targetKind: 'hanja', optionKind: 'char',
+        options: makeOptions(b, others, 4), item: a, speakText: `${a}의 반대 한자는?`
+      };
+    }
+
+    function qMeaning(ctx) {
+      const { bank, used } = ctx;
+      let pool = bank.filter(x => !used.chars.has(x.c));
+      if (pool.length === 0) pool = bank;
+      const it = rand(pool);
+      used.chars.add(it.c);
+      const hun = it.he.split(' ')[0];
+      const others = bank.filter(x => x.c !== it.c).map(x => x.c);
+      return {
+        type: '뜻풀이', prompt: `‘${hun}’이라는 뜻을 가진 한자는?`, target: `‘${hun}’`, targetKind: 'text', optionKind: 'char',
+        options: makeOptions(it.c, others, 4), item: it.c, speakText: `${hun}, 이 뜻을 가진 한자는?`
+      };
+    }
+
+    function qFill(ctx) {
+      const { bank, words, used } = ctx;
+      const avail = words.filter(w => !used.words.has(w.han) && w.chars.every(c => CHAR_INDEX[c]));
+      if (avail.length === 0) return null;
+      const w = rand(avail);
+      used.words.add(w.han);
+      const i = Math.floor(Math.random() * w.chars.length);
+      const answer = w.chars[i];
+      const blanked = w.chars.map((c, j) => j === i ? '□' : c).join('');
+      const others = bank.filter(x => x.c !== answer).map(x => x.c);
+      return {
+        type: '완성형', prompt: `다음 낱말을 완성하세요. (${w.ko})`, target: blanked, targetKind: 'word', optionKind: 'char',
+        options: makeOptions(answer, others, 4), item: answer, speakText: `${w.ko}에 들어갈 한자는?`
+      };
+    }
+
+    function qStroke(ctx) {
+      const { used } = ctx;
+      const pool = STROKE_QUESTIONS.filter((q, i) => !used.stroke.has(i));
+      if (pool.length === 0) return null;
+      const idx = STROKE_QUESTIONS.indexOf(rand(pool));
+      used.stroke.add(idx);
+      const q = STROKE_QUESTIONS[idx];
+      const labels = q.options.map((o, i) => ({ label: o, correct: i === q.ans }));
+      return {
+        type: '필순', prompt: q.q, target: '', targetKind: 'none', optionKind: 'text',
+        options: shuffle(labels), speakText: q.q
+      };
+    }
+
+    function qSameSound(ctx) {
+      const { bank, used } = ctx;
+      const bySound = {};
+      bank.forEach(x => {
+        const e = x.he.split(' ').pop();
+        (bySound[e] = bySound[e] || []).push(x);
+      });
+      const groups = Object.keys(bySound).filter(e => bySound[e].length >= 2);
+      if (groups.length === 0) return null;
+      const e = rand(groups);
+      const same = bySound[e].filter(x => !used.chars.has(x.c));
+      if (same.length === 0) return null;
+      const it = rand(same);
+      const sameOthers = same.filter(x => x.c !== it.c);
+      if (sameOthers.length === 0) return null;
+      used.chars.add(it.c);
+      const wrongPool = bank.filter(x => x.he.split(' ').pop() !== e).map(x => x.c);
+      return {
+        type: '동음이의어', prompt: `‘${it.c}’(${it.he})와 음이 같은 한자는?`, target: it.c, targetKind: 'hanja', optionKind: 'char',
+        options: makeOptions(rand(sameOthers).c, shuffle(wrongPool).slice(0, 3), 4),
+        item: it.c, speakText: `${it.c}, 음이 같은 한자는?`
+      };
+    }
+
+    function qIdiom(ctx) {
+      const { used } = ctx;
+      const pool = IDIOMS.filter((x, i) => !used.idioms.has(i));
+      if (pool.length === 0) return null;
+      const idx = IDIOMS.indexOf(rand(pool));
+      used.idioms.add(idx);
+      const it = IDIOMS[idx];
+      const others = IDIOMS.filter(x => x !== it).map(x => x.m);
+      return {
+        type: '사자성어', prompt: `‘${it.w}’(${it.r})의 뜻으로 알맞은 것은?`, target: it.w, targetKind: 'word', optionKind: 'text',
+        options: makeOptions(it.m, others, 4), speakText: `${it.r}, 이 사자성어의 뜻은?`
+      };
+    }
+
+    function buildExamQuestions(level, plan) {
+      const bank = HANJA_BANKS[level];
+      const words = wordsForLevel(level);
+      const used = { chars: new Set(), words: new Set(), idioms: new Set(), stroke: new Set(), ant: new Set() };
+      const ctx = { bank, words, used };
+      const qs = [];
+      plan.forEach(([type, n]) => {
+        for (let i = 0; i < n; i++) {
+          let q = null;
+          if (type === '독음') q = qReading(ctx);
+          else if (type === '훈음') q = qHunEum(ctx);
+          else if (type === '반의어') q = qAntonym(ctx);
+          else if (type === '완성형') q = qFill(ctx);
+          else if (type === '뜻풀이') q = qMeaning(ctx);
+          else if (type === '필순') q = qStroke(ctx);
+          else if (type === '동음') q = qSameSound(ctx);
+          else if (type === '사자성어') q = qIdiom(ctx);
+          if (!q) q = qHunEum(ctx);
+          qs.push(q);
+        }
+      });
+      return qs;
+    }
+
+    function renderExamHome() {
+      const prof = getActiveProfile();
+      const prog = loadProgress();
+      const startIdx = Math.max(0, LEVEL_ORDER.indexOf(prof.startLevel || 'basic'));
+      const levels = LEVEL_ORDER.filter((l, i) => i >= startIdx && l !== 'basic');
+      const wrap = $('examLevels');
+      wrap.innerHTML = levels.map(lv => {
+        const conf = LEVEL_INFO[lv].exam;
+        const bank = HANJA_BANKS[lv];
+        const learned = bank.filter(x => !!prog[x.c]).length;
+        const pct = Math.round(learned / bank.length * 100);
+        return `
+          <div class="exam-card">
+            <div class="exam-card-head">
+              <div class="exam-card-title">${LEVEL_LABELS[lv]} 모의평가</div>
+              <div class="exam-card-count">${conf.total}문항</div>
+            </div>
+            <div class="exam-card-meta">배정한자 ${bank.length}자 중 <b>${learned}자</b> 학습 · 합격 기준 ${conf.pass}문항(70%)</div>
+            <div class="mini-progress"><div style="width:${pct}%"></div></div>
+            <div class="exam-card-actions">
+              <button class="btn btn-gold btn-sm" onclick="startExam('${lv}','full')">🏆 실전 ${conf.total}문항</button>
+              <button class="btn btn-secondary btn-sm" onclick="startExam('${lv}','half')">⚡ 하프 25문항</button>
+            </div>
+          </div>`;
+      }).join('') + `
+        <div class="exam-card">
+          <div class="exam-card-head"><div class="exam-card-title">🚨 취약 한자 집중 연습</div></div>
+          <div class="exam-card-meta">빨간 딱지가 붙은 한자만 모아서 다시 공부해요. 시험 전 5분 연습!</div>
+          <div class="exam-card-actions">
+            <button class="btn btn-secondary btn-sm" onclick="startWeakClinic()">🚨 빨간 딱지 연습 시작</button>
+          </div>
+        </div>`;
+    }
+
+    function hideAllPanels() {
+      ['tabToday', 'tabDex', 'tabExam', 'tabHistory', 'examView', 'examResultView'].forEach(id => $(id).classList.add('hidden'));
+    }
+
+    function startExam(level, mode) {
+      const plan = examPlan(level, mode);
+      if (!plan) return;
+      const questions = buildExamQuestions(level, plan);
+      const total = questions.length;
+      exam = { level, mode, questions, idx: 0, answers: [], locked: false, total, pass: Math.ceil(total * 0.7) };
+      lastExamRecord = null;
+      hideAllPanels();
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'exam'));
+      $('examView').classList.remove('hidden');
+      $('examTitle').textContent = `${LEVEL_LABELS[level]} ${mode === 'half' ? '하프' : '실전'} 모의평가`;
+      $('examNextBtn').classList.add('hidden');
+      renderExamQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderExamQuestion() {
+      const q = exam.questions[exam.idx];
+      exam.locked = false;
+      $('examCounter').textContent = `${exam.idx + 1} / ${exam.total}`;
+      $('examProgressFill').style.width = `${(exam.idx / exam.total) * 100}%`;
+      $('examNextBtn').classList.add('hidden');
+      paintQuestion(q, { type: 'examTypePill', prompt: 'examPrompt', target: 'examTarget', options: 'examOptions' }, pickExam);
+    }
+
+    function speakExam() {
+      if (!exam) return;
+      const q = exam.questions[exam.idx];
+      speak(`${q.prompt} ${q.speakText || q.target || ''}. 보기. ${q.options.map(o => o.label).join(', ')}`, 0.95);
+    }
+
+    let examAdvanceTimer = null;
+    function pickExam(btn, opt) {
+      if (!exam || exam.locked) return;
+      exam.locked = true;
+      document.querySelectorAll('#examOptions .opt-btn').forEach(b => b.classList.remove('picked'));
+      btn.classList.add('picked');
+      exam.answers.push({ q: exam.questions[exam.idx], correct: !!opt.correct, picked: opt.label });
+      $('examNextBtn').classList.remove('hidden');
+      $('examNextBtn').textContent = exam.idx === exam.total - 1 ? '채점하기 🎯' : '다음 문제 ➡️';
+      clearTimeout(examAdvanceTimer);
+      examAdvanceTimer = setTimeout(() => { if (exam && exam.locked) nextExamQuestion(); }, 520);
+    }
+
+    function nextExamQuestion() {
+      if (!exam) return;
+      if (exam.answers.length <= exam.idx) return;
+      clearTimeout(examAdvanceTimer);
+      exam.idx++;
+      if (exam.idx >= exam.total) { finishExam(); return; }
+      $('examProgressFill').style.width = `${(exam.idx / exam.total) * 100}%`;
+      renderExamQuestion();
+    }
+
+    function quitExam() {
+      if (!exam) { backToExamHome(); return; }
+      if (!quitArmed) {
+        quitArmed = true;
+        toast('한 번 더 누르면 시험을 그만둘게요. 기록은 저장되지 않아요.');
+        setTimeout(() => { quitArmed = false; }, 3000);
+        return;
+      }
+      quitArmed = false;
+      exam = null;
+      backToExamHome();
+    }
+
+    function finishExam() {
+      const total = exam.total;
+      const correct = exam.answers.filter(a => a.correct).length;
+      const pct = Math.round(correct / total * 100);
+      const pass = correct >= exam.pass;
+      const wrongChars = [...new Set(exam.answers.filter(a => !a.correct).flatMap(a => a.q.item ? [a.q.item] : (a.q.items || [])).filter(c => !!CHAR_INDEX[c]))];
+
+      wrongChars.forEach(c => markWrong(c));
+      const prog = loadProgress();
+      const day = loadMeta().day || 1;
+      wrongChars.forEach(c => {
+        const p = prog[c] || { box: 1, seen: 0, wrong: 0, nextDay: day };
+        prog[c] = { box: 1, seen: (p.seen || 0) + 1, wrong: (p.wrong || 0) + 1, nextDay: day + 1, lastDate: todayStr() };
+      });
+      saveProgress(prog);
+
+      const exams = loadExams();
+      const passCount = exams.filter(x => x.pass && x.level === exam.level).length;
+      const num = exam.level.replace('g', '');
+      const record = {
+        date: todayStr(), level: exam.level, mode: exam.mode,
+        total, correct, pct, pass, need: exam.pass, wrongChars,
+        certNo: pass ? `MH-${num}-${String(passCount + 1).padStart(4, '0')}` : '',
+        name: getActiveProfile().name
+      };
+      exams.unshift(record);
+      saveExams(exams.slice(0, 60));
+      lastExamRecord = record;
+      exam = null;
+      playTone(pass ? 'win' : 'no');
+      renderExamResult(record);
+      renderStats();
+      renderDex();
+    }
+
+    function renderExamResult(r) {
+      hideAllPanels();
+      $('examResultView').classList.remove('hidden');
+      $('resultEmoji').textContent = r.pass ? '🏆' : '💪';
+      $('resultScore').textContent = `${r.correct} / ${r.total}`;
+      $('resultGrade').textContent = r.pass
+        ? `${LEVEL_LABELS[r.level]} 합격! 참 잘했어요 🎉`
+        : `아깝다! ${r.need - r.correct}문항만 더 맞히면 합격이에요`;
+      $('resultGrade').style.color = r.pass ? 'var(--accent-dark)' : 'var(--text-sub)';
+      $('resultPct').textContent = `${r.pct}점`;
+      $('resultPass').textContent = `${r.need}`;
+      $('resultWrong').textContent = `${r.total - r.correct}`;
+      $('certOpenBtn').classList.toggle('hidden', !r.pass);
+      $('resultWrongChips').innerHTML = r.wrongChars.length
+        ? r.wrongChars.map(c => `<div class="wrong-chip">${c} (${CHAR_INDEX[c] ? CHAR_INDEX[c].he : ''})</div>`).join('')
+        : `<div style="font-size:14px; color:var(--green); font-weight:700;">틀린 한자가 하나도 없어요! 완벽해요 🌟</div>`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (r.pass) setTimeout(() => openCertificate(), 500);
+    }
+
+    function retryExamWrong() {
+      if (!lastExamRecord || lastExamRecord.wrongChars.length === 0) { toast('틀린 한자가 없어요! 🌟'); return; }
+      isRetryRound = true;
+      originalSessionCards = lastExamRecord.wrongChars.map(c => ({ ...CHAR_INDEX[c], isReview: true, level: levelOfChar(c) }));
+      sessionCards = [...originalSessionCards];
+      learnIdx = 0;
+      wrongSet = new Set(lastExamRecord.wrongChars);
+      firstTryWrongSet = new Set();
+      currentTab = 'today';
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'today'));
+      hideAllPanels();
+      $('tabToday').classList.remove('hidden');
+      showSection('learnView');
+      renderLearn();
+      updatePracticeNote();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToExamHome() {
+      exam = null;
+      currentTab = 'exam';
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'exam'));
+      hideAllPanels();
+      $('tabExam').classList.remove('hidden');
+      renderExamHome();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ======================= 합격증 ======================= */
+    function certDateText(dstr) {
+      const [y, m, d] = dstr.split('-').map(Number);
+      return `${y}년 ${m}월 ${d}일`;
+    }
+    function openCertRecord(r) {
+      if (!r || !r.pass) return;
+      $('certRibbon').textContent = '제1회 매일한자 공식 모의고사';
+      $('certName').textContent = r.name || getActiveProfile().name;
+      $('certLevel').textContent = LEVEL_LABELS[r.level];
+      $('certScore').textContent = `${r.pct}점 (${r.correct}/${r.total})`;
+      $('certVerdict').textContent = '합격';
+      $('certNo').textContent = r.certNo || `MH-${r.level.replace('g', '')}-0001`;
+      $('certDate').textContent = certDateText(r.date);
+      $('certModal').classList.remove('hidden');
+    }
+    function openCertificate() { openCertRecord(lastExamRecord); }
+    function openCertFromHistory(i) {
+      const list = loadExams();
+      openCertRecord(list[i]);
+    }
+    function closeCertificate() { $('certModal').classList.add('hidden'); }
+
+    /* ======================= 따라쓰기 캔버스 ======================= */
+    const canvas = $('traceCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const touch = e.touches ? e.touches[0] : e;
+      return { x: (touch.clientX - rect.left) * (canvas.width / rect.width), y: (touch.clientY - rect.top) * (canvas.height / rect.height) };
+    }
     function startDraw(e) {
       e.preventDefault();
       drawing = true;
@@ -2087,7 +2733,6 @@
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
     }
-
     function moveDraw(e) {
       if (!drawing) return;
       e.preventDefault();
@@ -2095,15 +2740,13 @@
       ctx.lineWidth = 10;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      const theme = getActiveProfile()?.theme || 'pink';
+      const theme = (getActiveProfile() || {}).theme || 'pink';
       ctx.strokeStyle = theme === 'mint' ? '#1E9E92' : theme === 'blue' ? '#2F48C4' : theme === 'orange' ? '#CC6B00' : '#E04F70';
       ctx.lineTo(p.x, p.y);
       ctx.stroke();
     }
-
     function endDraw() { drawing = false; }
     function clearCanvas() { ctx.clearRect(0, 0, canvas.width, canvas.height); }
-
     canvas.addEventListener('mousedown', startDraw);
     canvas.addEventListener('mousemove', moveDraw);
     window.addEventListener('mouseup', endDraw);
@@ -2111,16 +2754,18 @@
     canvas.addEventListener('touchmove', moveDraw, { passive: false });
     canvas.addEventListener('touchend', endDraw);
 
-    // Boot
+    /* ======================= 시작 ======================= */
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCertificate(); });
     profiles = loadProfiles();
     if (profiles.length === 0) {
       openSetup(true);
     } else {
       const savedActive = localStorage.getItem('hanja_v2_active');
       const targetId = profiles.some(p => p.id === savedActive) ? savedActive : profiles[0].id;
-      document.getElementById('mainAppView').classList.remove('hidden');
+      $('mainAppView').classList.remove('hidden');
       activateProfile(targetId);
     }
+
   </script>
 </body>
 </html>
