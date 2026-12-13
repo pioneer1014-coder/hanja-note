@@ -907,7 +907,7 @@
     .cert-title { font-family: "Jua", sans-serif; font-size: 25px; letter-spacing: 2px; margin: 10px 0 2px; color: #8A5A00; }
     .cert-sub { font-size: 11px; letter-spacing: 4px; color: #A98445; margin-bottom: 14px; }
     .cert-name { font-family: "Jua", sans-serif; font-size: 30px; margin: 6px 0 2px; }
-    .cert-line { font-size: 13px; color: #6B5636; margin-bottom: 12px; }
+    .cert-line { font-size: 12.5px; line-height: 1.5; color: #6B5636; margin-bottom: 12px; padding: 0 4px; word-break: keep-all; }
     .cert-table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 14px; }
     .cert-table th, .cert-table td { border: 1px solid #E3D3AC; padding: 8px 6px; }
     .cert-table th { background: #FBF1D8; font-weight: 700; width: 34%; color: #8A5A00; }
@@ -915,9 +915,9 @@
     .cert-stamp {
       position: absolute; right: 18px; bottom: 16px; width: 84px; height: 84px; border-radius: 50%;
       border: 3px solid #C0392B; color: #C0392B; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      font-family: "Jua", sans-serif; font-size: 13px; line-height: 1.2; transform: rotate(-14deg); opacity: .88;
+      font-family: "Jua", sans-serif; font-size: 10.5px; line-height: 1.15; transform: rotate(-14deg); opacity: .9; gap: 1px;
     }
-    .cert-stamp b { font-size: 22px; }
+    .cert-stamp b { font-size: 15px; letter-spacing: -0.5px; display: block; }
     .cert-date { font-size: 12px; color: #6B5636; text-align: left; padding-left: 4px; }
     .cert-footer { display: flex; gap: 8px; margin-top: 14px; }
     .cert-footer .btn { flex: 1; }
@@ -956,7 +956,8 @@
       .cert-card { padding: 22px 14px 74px; }
       .cert-title { font-size: 21px; }
       .cert-name { font-size: 25px; }
-      .cert-stamp { width: 68px; height: 68px; font-size: 11px; right: 12px; bottom: 12px; }
+      .cert-stamp { width: 68px; height: 68px; font-size: 9.5px; right: 12px; bottom: 12px; }
+      .cert-stamp b { font-size: 13px; }
     }
 
   </style>
@@ -2296,7 +2297,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
         exList.innerHTML = exams.map((h, i) => `
           <div class="history-row exam-history-row">
             <div>
-              <div style="font-family:'Jua',sans-serif; font-size:16px;">${h.level} ${h.mode === 'half' ? '하프' : '실전'} 모의평가 · ${h.date}</div>
+              <div style="font-family:'Jua',sans-serif; font-size:16px;">${LEVEL_LABELS[h.level] || h.level} ${h.mode === 'half' ? '하프' : '실전'} 모의평가 · ${h.date}</div>
               <div style="font-size:12.5px; color:var(--text-sub);">${h.certNo ? '합격증 ' + h.certNo : '다시 도전하면 합격증이 나와요!'}</div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
