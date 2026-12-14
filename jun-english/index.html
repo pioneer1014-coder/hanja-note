@@ -3336,28 +3336,44 @@ function makePage(no, unit, k) {
   const rnd = wbRng(no * 7919 + 61);
   const pattern = WB_PATTERNS[k % WB_PATTERNS.length];
   const tasks = pattern.map((type, ti) => makeTask(type, unit.words, ti + k, no, rnd));
-  return { no, key: unit.key, book: unit.set === 0 ? 3 : 4, words: unit.words, tasks };
+  return { no, key: unit.key, book: unit.book || 3, words: unit.words, tasks };
 }
 function buildWorkbook() {
-  const units = [];
-  LAB_SETS.forEach((set, si) => set.fams.forEach(f => {
-    const ws = famWords(f);
-    if (ws.length >= 2) units.push({ set: si, key: f.key, words: ws });
-  }));
-  const b3 = units.filter(u => u.set === 0);
-  const b4 = units.filter(u => u.set !== 0);
+  // 책 한 권 = 패밀리 3개 묶음 (예: -ame · -ake · -ate), 단어 3개 이상인 묶음만
+  function groupSet(fams) {
+    const out = [];
+    for (let i = 0; i < fams.length; i += 3) {
+      const chunk = fams.slice(i, i + 3);
+      const words = [...new Set(chunk.flatMap(f => famWords(f)))];
+      if (words.length >= 2) out.push({ key: chunk.map(f => f.key).join(' · '), keys: chunk.map(f => f.key), words });
+    }
+    return out;
+  }
+  function compact(groups) {
+    const out = [];
+    groups.forEach(g => {
+      if (g.words.length < 4 && out.length) {
+        const prev = out[out.length - 1];
+        prev.words = [...new Set(prev.words.concat(g.words))];
+        prev.keys = prev.keys.concat(g.keys);
+      } else out.push({ key: g.key, keys: g.keys.slice(), words: g.words.slice() });
+    });
+    return out.map(g => ({ key: g.keys.slice(0, 3).join(' · ') + (g.keys.length > 3 ? ' …' : ''), words: g.words }));
+  }
+  const jp3 = compact(groupSet(LAB_SETS[0].fams));
+  const jp4 = compact(groupSet(LAB_SETS[1].fams.concat(LAB_SETS[2].fams)));
   function spread(list, total) {
     if (!list.length) return [];
     const base = Math.floor(total / list.length), extra = total % list.length;
     return list.map((u, i) => ({ ...u, pages: base + (i < extra ? 1 : 0) }));
   }
-  const plan = [...spread(b3, 50), ...spread(b4, 50)];
+  const plan = [...spread(jp3, 50).map(u => ({ ...u, book: 3 })), ...spread(jp4, 50).map(u => ({ ...u, book: 4 }))];
   const pages = [];
   let no = 1;
   plan.forEach(u => { for (let k = 0; k < u.pages; k++) pages.push(makePage(no++, u, k)); });
   while (pages.length < WB_TOTAL) {
     const last = pages[pages.length - 1];
-    pages.push(makePage(pages.length + 1, { key: last.key, words: last.words, set: last.book === 3 ? 0 : 1 }, last.tasks.length));
+    pages.push(makePage(pages.length + 1, { key: last.key, words: last.words, book: last.book }, last.tasks.length));
   }
   return pages.slice(0, WB_TOTAL);
 }
@@ -3561,6 +3577,7 @@ function renderBookList() {
 function wbPick(i, ev) {
   const t = wbTask(); if (!t) return;
   const w = state.wb;
+  if (w.picked !== null && w.picked !== undefined) return;
   if (t.type === 'quiz') {
     const q = t.qs[w.qi]; if (!q) return;
     const ok = q.type === 'fill' ? q.opts[i] === q.on : q.opts[i].en === q.word.en;
