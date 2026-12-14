@@ -837,6 +837,7 @@ body{font-size:17px}
 .shelf-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 4px 8px}
 .shelf-h h3{font-family:var(--font-title); font-size:17px; font-weight:400; line-height:1.25}
 .shelf-h .rng{font-size:11.5px; font-weight:900; color:var(--ink-soft); flex:none}
+.shelf-note{margin:-2px 4px 8px; font-size:11.5px; font-weight:800; color:var(--ink-soft); line-height:1.45; opacity:.92}
 .pg-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px}
 @media (min-width:560px){ .pg-grid{grid-template-columns:repeat(8,minmax(0,1fr))} }
 .pg{position:relative; aspect-ratio:1/1; min-width:0; border-radius:16px; border:3px solid rgba(37,64,47,.42);
@@ -847,6 +848,8 @@ body{font-size:17px}
 .pg.ch1{border-color:rgba(224,168,28,.6)} .pg.ch2{border-color:rgba(44,131,72,.6)}
 .pg.ch3{border-color:rgba(28,108,149,.6)} .pg.ch4{border-color:rgba(192,70,44,.6)}
 .pg.ch5{border-color:rgba(106,63,176,.6)} .pg.ch6{border-color:rgba(192,70,44,.75); background:#FFF1D6}
+.pg.final{background:#FFF6D9; border-color:#C08F1C; box-shadow:inset 0 0 0 2px rgba(224,168,28,.35)}
+.pg.final .n{color:#8A5B00}
 .pg.done{background:#FFF5CE; border-color:#C08F1C}
 .pg.done .n{color:#6B4A05}
 .pg.cur{border-color:var(--coral); box-shadow:0 0 0 4px rgba(255,122,92,.3), 0 3px 0 rgba(37,64,47,.16); animation:pgPulse 1.7s ease-in-out infinite}
@@ -949,8 +952,8 @@ body{font-size:17px}
     <button class="book-cta" id="bookCta">
       <span class="bk-art" aria-hidden="true">📖</span>
       <span class="bk-txt">
-        <span class="bk-t" id="bookCtaTitle">소마셈 100쪽 이어하기</span>
-        <span class="bk-d" id="bookCtaSub">현재 <b>1쪽</b> / 100쪽 · ⭐ 0쪽 완료</span>
+        <span class="bk-t" id="bookCtaTitle">수학 놀이터 100쪽 이어하기</span>
+        <span class="bk-d" id="bookCtaSub">현재 <b>1쪽</b> · 쉬움 · ⭐ 0쪽 완료</span>
       </span>
       <span class="bk-go" aria-hidden="true"></span>
       <span class="bk-bar" aria-hidden="true"><i id="bookCtaBarFill"></i></span>
@@ -1127,13 +1130,13 @@ body{font-size:17px}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="#25402F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="t">
-        <h2>소마셈 100쪽 책장</h2>
+        <h2>수학 놀이터 100쪽 책장</h2>
         <div class="s" id="shelfSub">이어서 할 쪽은 빨간 테두리예요</div>
       </div>
     </div>
     <div class="shelf-head">
-      <div class="ct">📖 이준이의 10 놀이 워크북</div>
-      <div class="cs">끝낸 쪽에는 ⭐ 도장이 찍혀요 · 한 쪽에 5~6문제</div>
+      <div class="ct">📖 이준이의 5세 수학 놀이터 · 100쪽</div>
+      <div class="cs">한 쪽에 5~6문제, 유형이 골고루 섞여요 · 뒤로 갈수록 어려워져요</div>
       <div class="shelf-prog" role="img" aria-label="100쪽 중 끝낸 쪽"><i id="shelfBarFill"></i></div>
       <div class="shelf-count" id="shelfCount">0 / 100쪽</div>
     </div>
@@ -1814,8 +1817,10 @@ function treasureSVG(){
 function clockNotNeeded(){ return ''; }
 
 /* ---------- 문제: 구슬 주머니 (P6) ---------- */
-function genPouch(){
-  const n = rnd(4,8), need = 10-n;
+function genPouch(L){
+  // L=1: 보수 1~5 (5~9에서 10 모으기) · L=2: 전 범위 1~9 · 기본: 4~8
+  const n = (L === 1) ? rnd(5,9) : (L === 2) ? rnd(1,9) : rnd(4,8);
+  const need = 10-n;
   const q = {
     sig: 'pouch-'+n,
     prompt: '구슬이 <em>'+n+'</em>개! <em>10</em>개가 되게 오른쪽 주머니를 톡톡 눌러 봐요!',
@@ -1858,8 +1863,9 @@ function genPouch(){
 }
 
 /* ---------- 문제: 텐프레임 10 만들기 (P6) ---------- */
-function genFrame(){
-  const n = rnd(3,8), need = 10-n;
+function genFrame(L){
+  const n = (L === 1) ? rnd(5,9) : (L === 2) ? rnd(1,9) : rnd(3,8);
+  const need = 10-n;
   let cells = '';
   for(let i=0;i<10;i++){
     const on = i < n;
@@ -1889,8 +1895,8 @@ function genFrame(){
 }
 
 /* ---------- 문제: 도토리 10 가르기 (P6) ---------- */
-function genAcorn(){
-  const left = rnd(3,9), right = 10-left;
+function genAcorn(L){
+  const left = (L === 1) ? rnd(5,9) : (L === 2) ? rnd(1,9) : rnd(3,9), right = 10-left;
   const hideLeft = rnd(0,99) < 25;
   const answer = hideLeft ? left : right;
   function basket(x, count, hidden, label){
@@ -1940,8 +1946,8 @@ function genAcorn(){
 }
 
 /* ---------- 문제: 짝꿍 카드 (P6) ---------- */
-function genPair(){
-  let a = rnd(1,9);
+function genPair(L){
+  let a = (L === 1) ? pick([5,6,7,8,9]) : rnd(1,9);
   if(a === 5) a = 4;
   const b = 10-a;
   let d = rnd(1,9);
@@ -2020,16 +2026,26 @@ const MARKET_ITEMS = [
   { name:'아이스크림', art:function(){ return icecreamArt(); } },
   { name:'참외', art:function(){ return melonArt(); } }
 ];
-function genMarket(){
-  let a = rnd(2,8);
-  if(a === 5) a = 4;
+function genMarket(L){
+  // L 4~5는 물건 네 개 — 10원이 되는 짝이 두 벌이라 더 복합적
+  const wide = (L >= 4);
+  let a = (L === 1) ? pick([5,6,7,8,9]) : rnd(2,8);
+  if(a === 5 && L !== 1) a = 4;
   const b = 10-a;
-  let d = rnd(2,8), guard = 0;
-  while((d === a || d === b) && guard++ < 40) d = rnd(2,8);
-  const goods = shuffle(MARKET_ITEMS).slice(0,3);
-  const prices = shuffle([a,b,d]);
+  const list = [a, b];
+  if(wide){
+    const cands = [1,2,3,4].filter(function(v){ return v !== a && v !== b; });
+    const c = pick(cands.length ? cands : [3]);
+    list.push(c, 10-c);
+  } else {
+    let d = (L === 1) ? pick([1,2,3,4]) : rnd(2,8), guard = 0;
+    while((d === a || d === b) && guard++ < 40) d = (L === 1) ? pick([1,2,3,4]) : rnd(2,8);
+    list.push(d);
+  }
+  const goods = shuffle(MARKET_ITEMS).slice(0, list.length);
+  const prices = shuffle(list);
   const q = {
-    sig: 'market-'+a+'-'+b+'-'+d,
+    sig: 'market-'+list.slice().sort(function(x,y){ return x-y; }).join('-'),
     prompt: '<em>10원</em>이 되는 물건 두 개를 담아요!',
     say: '마트에 왔어요. 더해서 딱 10원이 되는 물건 두 개를 장바구니에 담아 보세요.',
     stage: '<div class="market">'+goods.map(function(g,i){
@@ -2097,13 +2113,23 @@ function genMarket(){
   return q;
 }
 
+/* ---------- 세 수 더하기의 세 번째 수 (난이도별) ---------- */
+function pickC(L, a, b){
+  let hi = 5;
+  if(L === 2) hi = 3;
+  else if(L === 3) hi = 6;
+  else if(L >= 4) hi = 8;
+  const cand = [];
+  for(let v=1; v<=hi; v++){ if(v !== a && v !== b) cand.push(v); }
+  return cand.length ? pick(cand) : 1;
+}
+
 /* ---------- 문제: 세 수 더하기 (P7) ---------- */
-function genThree(){
+function genThree(L){
   let a = rnd(2,8);
   if(a === 5) a = 4;
   const b = 10-a;
-  const cand = [1,2,3,4,5].filter(function(v){ return v !== a && v !== b; });
-  const c = pick(cand);
+  const c = pickC(L, a, b);
   const order = shuffle([a,b,c]);
   const total = 10 + c;
   const q = {
@@ -2247,13 +2273,24 @@ function genSplit(){
 }
 
 /* ---------- 문제: 보물 길찾기 ---------- */
-function genMaze(){
-  const cur = rnd(3,9), need = 10-cur;
-  let d1 = rnd(1,9), d2 = rnd(1,9), guard = 0;
-  function bad(v){ return v === need || v === cur || v + cur === 10; }
-  while((bad(d1)) && guard++ < 60) d1 = rnd(1,9);
-  guard = 0;
-  while((bad(d2) || d2 === d1) && guard++ < 60) d2 = rnd(1,9);
+function genMaze(L){
+  const cur = (L === 1) ? pick([7,8,9]) : (L >= 4) ? rnd(2,9) : rnd(3,9);
+  const need = 10-cur;
+  function bad(v){ return v === need || v === cur; }
+  let d1, d2, guard = 0;
+  if(L >= 4){
+    // 고난도: 정답 바로 옆 수를 미끼로 놓아요
+    d1 = (need >= 9) ? need-1 : (need <= 1 ? need+1 : (rnd(0,1) ? need+1 : need-1));
+    d2 = rnd(2,9);
+    guard = 0;
+    while((bad(d2) || d2 === d1) && guard++ < 60) d2 = rnd(2,9);
+  } else {
+    d1 = rnd(1,9);
+    while(bad(d1) && guard++ < 60) d1 = rnd(1,9);
+    guard = 0;
+    d2 = rnd(1,9);
+    while((bad(d2) || d2 === d1) && guard++ < 60) d2 = rnd(1,9);
+  }
   const nums = shuffle([need, d1, d2]);
   const q = {
     sig: 'maze-'+cur,
@@ -2307,11 +2344,13 @@ const STORY_TEMPLATES = [
   { who:'빨간 자동차', who2:'파란 자동차', unit:'대', art1:function(){ return carArt(PAL.red); }, art2:function(){ return carArt(PAL.blue); }, place:'자동차 나라' },
   { who:'사과', who2:'딸기', unit:'개', art1:function(){ return appleArt(PAL.red); }, art2:function(){ return strawberryArt(); }, place:'과일 나라' }
 ];
-function genStory(){
+function genStory(L){
   const t = pick(STORY_TEMPLATES);
-  const a = rnd(4,9);
-  let b = 10-a + rnd(1,4);
-  if(b > 9) b = 9;
+  let a, b;
+  if(L === 2){ a = rnd(7,9); b = Math.min(9, 10-a + rnd(1,3)); }             // 모두 11~13
+  else if(L === 3){ a = rnd(5,9); b = Math.min(9, 10-a + rnd(2,5)); }        // 모두 11~16
+  else if(L >= 4){ a = rnd(4,9); b = Math.min(9, 10-a + rnd(1, Math.max(1, a-1))); }  // 모두 11~18
+  else { a = rnd(4,9); b = Math.min(9, 10-a + rnd(1,4)); }
   const total = a+b;
   const q = {
     sig: 'story-'+t.who+'-'+a+'-'+b,
@@ -2369,8 +2408,8 @@ function tfCells(n, live){
   }
   return s;
 }
-function genWrite(){
-  const n = rnd(2,8), need = 10-n;
+function genWrite(L){
+  const n = (L === 1) ? pick([5,6,7,8,9]) : (L === 2) ? rnd(1,9) : rnd(2,8), need = 10-n;
   const q = {
     sig: 'write-'+n,
     prompt: '구슬 <em>'+n+'</em>개. 10이 되려면?<br>칸에 <em>직접 써 보세요</em>!',
@@ -2490,10 +2529,12 @@ function genWrite(){
 }
 
 /* ---------- 선 잇기 ---------- */
-function genConnect(){
-  const nums = shuffle([2,3,4,5,6,7,8,9]).slice(0,3);
-  const left = nums;
-  const right = shuffle(nums.map(function(v){ return 10-v; }));
+function genConnect(L){
+  // 짝 [작은 수, 큰 수] 중에서 골라요 — 한 수의 짝이 두 번 나오지 않아요
+  const k = (L >= 4) ? 4 : 3;
+  const picked = shuffle([[4,6],[3,7],[2,8],[1,9]]).slice(0, k);
+  const left = picked.map(function(pr){ return (L === 1) ? pr[1] : (rnd(0,1) ? pr[0] : pr[1]); });
+  const right = shuffle(left.map(function(v){ return 10-v; }));
   const q = {
     sig: 'connect-'+left.join('-'),
     prompt: '<em>10</em>이 되는 두 수를 <em>선으로</em> 이어요!',
@@ -2599,9 +2640,9 @@ function genConnect(){
 }
 
 /* =========================================================
-   소마셈 P6·P7 100쪽 워크북
+   이준이의 5세 수학 놀이터 · 100쪽 워크북
    - 시드를 고정해 1쪽~100쪽이 항상 같은 문제로 열린다
-   - 한 쪽에 5~6문제, 모두 500문제 이상
+   - 한 쪽에 5~6문제, 유형을 섞고(나선형) 뒤로 갈수록 어려워진다
    ========================================================= */
 
 /* ---------- 시드 난수 ---------- */
@@ -2662,8 +2703,8 @@ function utubeSVG(left, right, hideLeft){
 }
 
 /* ---------- 문제: 실에 구슬 꿰기 ---------- */
-function genString(){
-  const n = rnd(3,7), need = 10-n;
+function genString(L){
+  const n = (L === 1) ? rnd(5,9) : (L === 2) ? rnd(1,9) : rnd(3,7), need = 10-n;
   let slots = '';
   for(let i=0;i<10;i++){
     const on = i < n;
@@ -2736,8 +2777,8 @@ function genUtube(){
 }
 
 /* ---------- 문제: 두 수 가르기 (10은 a와 ?) ---------- */
-function genBond(){
-  const a = rnd(2,8);
+function genBond(L){
+  const a = (L === 1) ? pick([5,6,7,8,9]) : (L === 2) ? rnd(1,9) : rnd(2,8);
   const answer = 10-a;
   const q = {
     sig: 'bond-'+a,
@@ -2758,8 +2799,8 @@ function genBond(){
 }
 
 /* ---------- 문제: 손수건에 가려진 구슬 ---------- */
-function genHide(){
-  const hide = rnd(1,4);
+function genHide(L){
+  const hide = (L === 1) ? rnd(1,3) : (L === 2) ? rnd(1,5) : rnd(1,4);
   const shown = 10-hide;
   let cells = '';
   for(let i=0;i<10;i++){
@@ -2785,12 +2826,11 @@ function genHide(){
 }
 
 /* ---------- 문제: 세 수 더하기 (답 고르기) ---------- */
-function genThreeSum(){
+function genThreeSum(L){
   let a = rnd(2,8);
   if(a === 5) a = 4;
   const b = 10-a;
-  const cand = [1,2,3,4,5].filter(function(v){ return v !== a && v !== b; });
-  const c = pick(cand);
+  const c = pickC(L, a, b);
   const mid = rnd(0,1) === 1;
   const order = mid ? [a,c,b] : [a,b,c];
   const total = 10+c;
@@ -2904,42 +2944,151 @@ function mkSplitDrill(a, b, flavor){
   return q;
 }
 
-function genSplitSum(){
-  const a = rnd(6,9);
+function genSplitSum(L){
+  const a = (L === 3) ? pick([8,9]) : (L === 4) ? rnd(7,9) : rnd(6,9);
   const need = 10-a;
-  let b = need + rnd(1,4);
+  const cap = (L === 3) ? 3 : (L === 4) ? 4 : 9-need;
+  let b = need + rnd(1, Math.max(1, Math.min(cap, 9-need)));
   if(b > 9) b = 9;
   return mkSplitDrill(a, b, 'sum');
 }
 
+/* ---------- 난이도별 갈라 더하기 (2단계형 / 답고르기형) ---------- */
+function genSplitLevel(L, mode){
+  const a = (L === 3) ? pick([8,9]) : (L === 4) ? rnd(7,9) : rnd(6,9);
+  const need = 10-a;
+  const cap = (L === 3) ? 3 : (L === 4) ? 4 : 9-need;
+  let rest = rnd(1, Math.max(1, Math.min(cap, 9-need)));
+  let b = need + rest;
+  if(b > 9){ b = 9; rest = b - need; }
+  if(rest < 1){ rest = 1; b = need + 1; }
+  return mkSplitDrill(a, b, mode || (rnd(0,1) ? 'two' : 'sum'));
+}
+
 /* =========================================================
-   100쪽 책 구성
+   100쪽 책 구성 — 나선형 혼합 + 난이도 점진
+   ---------------------------------------------------------
+   매 쪽에 서로 다른 유형이 골고루 섞이고,
+   입문 → 기초 → 도약 → 심화 → 마스터로 갈수록
+   다루는 수와 방법이 한 걸음씩 어려워져요.
    ========================================================= */
 const BOOK_TOTAL = 100;
 const BOOK_KEY = { cur:'jun5.book.cur', done:'jun5.book.p' };
 
-const BOOK_CHAPTERS = [
-  { from:1,  to:20,  id:'ch1', name:'10 모으기', tag:'P6', note:'구슬 주머니 · 텐프레임 · 실 꿰기 · 따라쓰기', gens:[genPouch, genFrame, genString, genWrite] },
-  { from:21, to:40,  id:'ch2', name:'10 가르기', tag:'P6', note:'도토리 · U자 통로 · 두 수 가르기 · 손수건', gens:[genAcorn, genUtube, genBond, genHide] },
-  { from:41, to:55,  id:'ch3', name:'10 만들기 · 10원 마트', tag:'P6', note:'짝꿍 카드 · 10원 마트 · 선 잇기 · 텐프레임', gens:[genPair, genMarket, genConnect, genFrame] },
-  { from:56, to:75,  id:'ch4', name:'세 수 더하기', tag:'P7', note:'10을 먼저 만들어 세 수를 더해요', gens:[genThree, genThreeSum] },
-  { from:76, to:95,  id:'ch5', name:'갈라서 더하기', tag:'P7', note:'6+n · 7+n · 8+n · 9+n 차례로', gens:[] },
-  { from:96, to:100, id:'ch6', name:'보물 · 문장제 · 왕시험', tag:'P7', note:'길찾기 · 이야기 셈 · 마지막 시험', gens:[] }
+/* 유형 하나 = 만드는 함수 + 유형군(cat)
+   cat은 '한 쪽에 몇 가지가 섞였나'를 셀 때 써요 */
+const BOOK_KINDS = {
+  pouch:   { cat:'make',     make:function(L){ return genPouch(L); } },
+  frame:   { cat:'make',     make:function(L){ return genFrame(L); } },
+  string:  { cat:'make',     make:function(L){ return genString(L); } },
+  acorn:   { cat:'split',    make:function(L){ return genAcorn(L); } },
+  bond:    { cat:'split',    make:function(L){ return genBond(L); } },
+  hide:    { cat:'split',    make:function(L){ return genHide(L); } },
+  pair:    { cat:'pair',     make:function(L){ return genPair(L); } },
+  market:  { cat:'market',   make:function(L){ return genMarket(L); } },
+  connect: { cat:'connect',  make:function(L){ return genConnect(L); } },
+  write:   { cat:'write',    make:function(L){ return genWrite(L); } },
+  three:   { cat:'three',    make:function(L){ return genThree(L); } },
+  threeSum:{ cat:'three',    make:function(L){ return genThreeSum(L); } },
+  splitTwo:{ cat:'splitAdd', make:function(L){ return genSplitLevel(L, 'two'); } },
+  splitSum:{ cat:'splitAdd', make:function(L){ return genSplitLevel(L, 'sum'); } },
+  maze:    { cat:'maze',     make:function(L){ return genMaze(L); } },
+  story:   { cat:'story',    make:function(L){ return genStory(L); } }
+};
+
+/* 단계별 구성
+   slots: 이 단계에서 쪽마다 반드시 한 문제씩 들어가는 유형 묶음
+   extra: 6문제인 쪽에서 한 문제 더 고를 때 쓰는 후보 */
+const BOOK_STAGES = [
+  {
+    from:1, to:20, id:'ch1', tag:'P6', hint:'쉬움', level:1,
+    label:'1~20쪽 입문',
+    note:'구슬 주머니 · 도토리 · 10원 마트 · 선 잇기 · 따라 쓰기 · 보물 길찾기',
+    slots:[['pouch','frame','string'], ['acorn','bond'], ['market','connect'], ['write'], ['maze']],
+    extra:['pouch','frame','acorn','bond','connect','maze']
+  },
+  {
+    from:21, to:40, id:'ch2', tag:'P6', hint:'기초', level:2,
+    label:'21~40쪽 기초',
+    note:'모으기 · 가르기 · 마트 · 선 잇기 · 세 수 더하기 · 문장제',
+    slots:[['pouch','frame','string'], ['acorn','bond','hide'], ['market','connect'], ['threeSum','three'], ['story']],
+    extra:['pouch','acorn','threeSum','story','pair']
+  },
+  {
+    from:41, to:60, id:'ch3', tag:'P7', hint:'도약', level:3,
+    label:'41~60쪽 도약',
+    note:'가르기 · 선 잇기 · 세 수 더하기 · 9+n 갈라 더하기 · 문장제',
+    slots:[['acorn','bond'], ['connect','market'], ['threeSum','three'], ['splitTwo','splitSum'], ['story']],
+    extra:['pouch','frame','splitTwo','threeSum','story']
+  },
+  {
+    from:61, to:80, id:'ch4', tag:'P7', hint:'심화', level:4,
+    label:'61~80쪽 심화',
+    note:'세 수 더하기 · 8+n·9+n 갈라 더하기 · 복합 마트·선 잇기 · 문장제',
+    slots:[['threeSum','three'], ['splitTwo','splitSum'], ['market','connect'], ['story']],
+    extra:['splitTwo','splitSum','threeSum','three']
+  },
+  {
+    from:81, to:100, id:'ch5', tag:'P7', hint:'마스터', level:5,
+    label:'81~100쪽 마스터',
+    note:'6~9+n 갈라 더하기(2단계·답고르기) · 세 수 · 보물 길찾기 · 고난도 문장제',
+    slots:[['splitTwo'], ['splitSum'], ['threeSum','three'], ['maze'], ['story']],
+    extra:['splitTwo','splitSum','threeSum','story']
+  }
 ];
 
-function bookChapter(p){
-  for(let i=0;i<BOOK_CHAPTERS.length;i++){
-    const c = BOOK_CHAPTERS[i];
-    if(p >= c.from && p <= c.to) return c;
+/* 마지막 쪽(수학 왕 시험)은 대표 유형 6문제 */
+const BOOK_FINAL_KINDS = ['pouch','acorn','threeSum','splitSum','maze','story'];
+/* 어떤 이유로든 문제가 모자랄 때 채우는 순서 */
+const BOOK_FALLBACK = ['pouch','frame','acorn','bond','threeSum','splitSum','story','maze','connect','market'];
+
+function bookStageOf(p){
+  p = parseInt(p, 10) || 1;
+  for(let i=0;i<BOOK_STAGES.length;i++){
+    const s = BOOK_STAGES[i];
+    if(p >= s.from && p <= s.to) return s;
   }
-  return BOOK_CHAPTERS[0];
+  return BOOK_STAGES[0];
 }
 function bookPageCount(p){ return (p % 4 === 0) ? 6 : 5; }
 function bookPageName(p){
   if(p === BOOK_TOTAL) return '수학 왕 시험';
-  if(p >= 96 && p <= 97) return '보물 길찾기';
-  if(p >= 98) return '공룡 문장제';
-  return bookChapter(p).name;
+  return bookStageOf(p).hint;
+}
+
+/* 한 쪽에 들어갈 유형 순서를 정해요 (단계 묶음마다 하나씩 → 유형이 섞임) */
+function bookPlan(st, want){
+  const used = {}, out = [];
+  st.slots.forEach(function(group){
+    const fresh = group.filter(function(k){ return !used[k]; });
+    const k = pick(fresh.length ? fresh : group);
+    used[k] = 1; out.push(k);
+  });
+  const extra = (st.extra && st.extra.length) ? st.extra : BOOK_FALLBACK;
+  while(out.length < want){
+    const fresh = extra.filter(function(k){ return !used[k]; });
+    const k = pick(fresh.length ? fresh : extra);
+    used[k] = 1; out.push(k);
+  }
+  return shuffle(out);
+}
+
+/* 유형 하나로 문제를 만들어요.
+   같은 쪽에 두 번 나오지 않고(seen), 바로 앞 쪽 문제는 되도록 피해요(avoid) */
+function bookMake(kind, L, seen, tries, avoid){
+  const K = BOOK_KINDS[kind];
+  if(!K) return null;
+  for(let i=0;i<(tries || 40);i++){
+    let q = null;
+    try{ q = K.make(L); }catch(e){ q = null; }
+    if(!q || !q.sig) continue;
+    if(seen[q.sig]) continue;
+    if(avoid && avoid[q.sig] && i < (tries || 40) - 6) continue;
+    q.kind = kind;
+    q.cat = K.cat;
+    return q;
+  }
+  return null;
 }
 
 function bookPush(items, q){
@@ -2947,53 +3096,57 @@ function bookPush(items, q){
   q.wrong = false;
   items.push(q);
 }
-function bookFill(items, seen, want, gens){
-  let gi = 0, guard = 0;
-  while(items.length < want && guard++ < 400){
-    const g = gens[gi++ % gens.length];
-    let q = null;
-    try{ q = g(); }catch(e){ q = null; }
-    if(!q) continue;
-    if(seen[q.sig] && guard < 300) continue;
-    seen[q.sig] = 1;
-    bookPush(items, q);
-  }
-  return items;
-}
 
-function buildBookPage(p){
-  const ch = bookChapter(p);
+/* 한 쪽치 문제 만들기 (avoid: 앞 쪽에서 쓴 문제 시그) */
+function bookBuildPage(p, avoid){
+  const st = bookStageOf(p);
   const want = bookPageCount(p);
   const seed = (Math.imul(p + 17, 2654435761) ^ 0x9E3779B9) >>> 0;
   return withSeed(seed, function(){
     const items = [], seen = {};
-    if(p === 96 || p === 97){
-      bookFill(items, seen, want, [genMaze]);
-    } else if(p === 98 || p === 99){
-      bookFill(items, seen, want, [genStory]);
-    } else if(p === 100){
-      bookFill(items, seen, want, [genPouch, genFrame, genAcorn, genPair, genThreeSum, genSplitSum]);
-    } else if(ch.id === 'ch5'){
-      const front = 6 + Math.floor((p - 76) / 5);
-      const need = 10 - front;
-      const bs = [];
-      for(let b = need+1; b <= 9; b++) bs.push(b);
-      const combos = [];
-      for(let i=0;i<want;i++){
-        combos.push({ a: front, b: bs[i % bs.length], flavor: (i % 2 === 0) ? 'two' : 'sum' });
+    const plan = (p === BOOK_TOTAL) ? BOOK_FINAL_KINDS.slice() : bookPlan(st, want);
+    plan.forEach(function(kind){
+      let q = bookMake(kind, st.level, seen, 40, avoid);
+      if(!q){
+        const alt = BOOK_FALLBACK.filter(function(k){ return !seen[k]; });
+        for(let i=0;i<alt.length && !q;i++) q = bookMake(alt[i], st.level, seen, 30, avoid);
       }
-      const order = shuffle(combos);
-      order.forEach(function(o){
-        let q = null;
-        try{ q = mkSplitDrill(o.a, o.b, o.flavor); }catch(e){ q = null; }
-        if(q && !seen[q.sig] && items.length < want){ seen[q.sig] = 1; bookPush(items, q); }
-      });
-      bookFill(items, seen, want, [genSplitSum]);
-    } else {
-      bookFill(items, seen, want, ch.gens);
+      if(!q) return;
+      seen[q.sig] = 1;
+      bookPush(items, q);
+    });
+    let guard = 0;
+    while(items.length < want && guard++ < 60){
+      const q = bookMake(BOOK_FALLBACK[guard % BOOK_FALLBACK.length], st.level, seen, 40, null);
+      if(!q) continue;
+      seen[q.sig] = 1;
+      bookPush(items, q);
     }
     return items;
   });
+}
+
+/* 바로 앞 쪽과 같은 문제가 또 나오지 않게, 앞 쪽에서 쓴 문제를 피해요.
+   (쪽 번호만으로 늘 같은 문제가 나오도록 시그만 기억해 둡니다) */
+const BOOK_SIG_CACHE = {};
+function bookPageSigs(p){
+  if(BOOK_SIG_CACHE[p]) return BOOK_SIG_CACHE[p];
+  let avoid = null;
+  if(p > 1){
+    avoid = {};
+    bookPageSigs(p - 1).forEach(function(s){ avoid[s] = 1; });
+  }
+  const sigs = bookBuildPage(p, avoid).map(function(q){ return q.sig; });
+  BOOK_SIG_CACHE[p] = sigs;
+  return sigs;
+}
+function buildBookPage(p){
+  let avoid = null;
+  if(p > 1){
+    avoid = {};
+    bookPageSigs(p - 1).forEach(function(s){ avoid[s] = 1; });
+  }
+  return bookBuildPage(p, avoid);
 }
 
 /* ---------- 100쪽 진도 ---------- */
@@ -3021,7 +3174,7 @@ function startBookPage(p){
   p = parseInt(p, 10);
   if(isNaN(p)) p = 1;
   p = Math.max(1, Math.min(BOOK_TOTAL, p));
-  const ch = bookChapter(p);
+  const ch = bookStageOf(p);
   let items = [];
   try{ items = buildBookPage(p); }catch(e){ console.warn('book page', e); items = []; }
   if(!items.length){ toast('이 쪽 문제를 못 만들었어요'); return; }
@@ -3038,9 +3191,10 @@ function startBookPage(p){
 /* ---------- 홈 이어하기 버튼 ---------- */
 function renderBookCta(){
   const nxt = bookNextPage(), done = bookDoneCount();
+  const st = bookStageOf(nxt);
   const t = $('bookCtaTitle'), d = $('bookCtaSub'), bar = $('bookCtaBarFill');
-  if(t) t.textContent = (done >= BOOK_TOTAL) ? '100쪽을 다 했어요!' : '소마셈 100쪽 이어하기';
-  if(d) d.innerHTML = '현재 <b>' + nxt + '쪽</b> / 100쪽 · ⭐ ' + done + '쪽 완료';
+  if(t) t.textContent = (done >= BOOK_TOTAL) ? '100쪽을 다 했어요!' : '수학 놀이터 100쪽 이어하기';
+  if(d) d.innerHTML = '현재 <b>' + nxt + '쪽</b> · ' + st.hint + ' · ⭐ ' + done + '쪽 완료';
   if(bar) bar.style.width = Math.max(2, done) + '%';
 }
 
@@ -3056,18 +3210,21 @@ function renderBookShelf(){
   const sub = $('shelfSub');
   if(sub) sub.textContent = (done >= BOOK_TOTAL) ? '모든 쪽을 다 했어요! 언제든 다시 골라 풀 수 있어요.' : '이어서 할 쪽은 빨간 테두리예요 · 누르면 그 쪽이 열려요';
 
-  wrap.innerHTML = BOOK_CHAPTERS.map(function(ch){
+  wrap.innerHTML = BOOK_STAGES.map(function(ch){
     let cells = '';
     for(let p=ch.from;p<=ch.to;p++){
       const isDone = bookIsDone(p);
-      const cls = 'pg ' + ch.id + (isDone ? ' done' : '') + (p === nxt ? ' cur' : '');
-      cells += '<button type="button" class="' + cls + '" data-page="' + p + '" aria-label="' + p + '쪽' + (isDone ? ' 완료' : '') + '">' +
+      const isFinal = (p === BOOK_TOTAL);
+      const cls = 'pg ' + ch.id + (isDone ? ' done' : '') + (p === nxt ? ' cur' : '') + (isFinal ? ' final' : '');
+      const lbl = p + '쪽' + (isFinal ? ' 수학 왕 시험' : '') + (isDone ? ' 완료' : '') + ' · ' + ch.hint;
+      cells += '<button type="button" class="' + cls + '" data-page="' + p + '" aria-label="' + lbl + '">' +
         '<span class="n">' + p + '</span>' +
         (isDone ? '<span class="stamp">' + svg(starArt(PAL.yellow), 20) + '</span>' : '') +
         '</button>';
     }
     return '<div class="shelf-sec">' +
-      '<div class="shelf-h"><h3>' + ch.name + '</h3><span class="rng">' + ch.from + '~' + ch.to + '쪽</span></div>' +
+      '<div class="shelf-h"><h3>' + ch.label + '</h3><span class="rng">' + ch.tag + ' · ' + ch.hint + '</span></div>' +
+      '<div class="shelf-note">' + ch.note + '</div>' +
       '<div class="pg-grid">' + cells + '</div>' +
       '</div>';
   }).join('');
@@ -3092,6 +3249,17 @@ try{
     startBookPage: startBookPage,
     openBookShelf: openBookShelf,
     BOOK_TOTAL: BOOK_TOTAL,
+    stageOf: bookStageOf,
+    bookPageName: bookPageName,
+    mixOf: function(p){
+      const items = buildBookPage(p);
+      const kinds = [], cats = [];
+      items.forEach(function(q){
+        if(kinds.indexOf(q.kind) === -1) kinds.push(q.kind);
+        if(cats.indexOf(q.cat) === -1) cats.push(q.cat);
+      });
+      return { kinds: kinds, cats: cats, count: items.length };
+    },
     now: function(){
       const q = ST.q;
       if(!q) return null;
@@ -3721,7 +3889,7 @@ function renderParentPanel(){
       '<div class="stat"><div class="k">푼 문제</div><div class="v">' + today.solved + '문제</div></div>' +
       '<div class="stat"><div class="k">맞힌 문제</div><div class="v">' + today.correct + '문제</div></div>' +
     '</div>' +
-    '<div class="prog-row"><span class="nm">소마셈 100쪽 워크북</span>' +
+    '<div class="prog-row"><span class="nm">수학 놀이터 100쪽 워크북</span>' +
       '<span class="bar"><i style="width:' + Math.max(0, Math.min(100, bookDoneCount())) + '%"></i></span>' +
       '<span class="pc">' + bookDoneCount() + '/100쪽</span></div>' +
     '</div>' +
