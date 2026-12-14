@@ -1945,7 +1945,7 @@ function saySeq(parts, cb) {
   const next = () => { if (i >= parts.length) { if (cb) cb(); return; } const p = parts[i++]; TTS.say(p.t, p.l || 'en-US', p.r || 0.95, next); };
   next();
 }
-const SLOW = 0.6, NORMAL = 1.0;
+const SLOW = 0.65, NORMAL = 1.0;
 let soundWarned = false;
 function warnNoSound() {
   if (soundWarned) return; soundWarned = true;
@@ -3050,7 +3050,7 @@ function renderParent() {
       <div class="pcard">
         <h3>이용 팁</h3>
         <p class="note" style="margin:0">· 영어 글자는 교재와 같은 동그란 일층 a 폰트(Andika)로 보여 줍니다.<br>
-        · 모든 영어 단어에 보통/느리게(0.6배속)/쪼개서 듣기가 있어요.<br>
+        · 모든 영어 단어에 보통(1.0배속)/느리게(0.65배속)/쪼개서 듣기가 있어요.<br>
         · 따라 쓰기는 초록 점에서 시작해 주황 화살표 방향으로 긋습니다.<br>
         · 맞힐 때마다 코인, 통과하면 정글 친구 알을 받아요.<br>
         · 소리가 안 나면 볼륨·무음 모드를 확인하고 크롬 브라우저에서 열어 주세요.</p>
