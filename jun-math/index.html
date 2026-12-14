@@ -801,6 +801,125 @@ body{font-size:17px}
 .pad-guide text{font-family:var(--font-title); opacity:.42}
 .pad-guide .start-dot{opacity:.9}
 .pad-box.drawing .pad-guide text{opacity:.14}
+
+/* ===== 소마셈 100쪽 워크북 ===== */
+.book-cta{position:relative; display:flex; align-items:center; gap:12px; width:100%; margin:4px 0 10px;
+  padding:15px 16px 18px; border-radius:26px; border:3px solid #1E6B39; text-align:left; overflow:hidden;
+  background:linear-gradient(135deg,#EAF8E6,#CBEFD2 58%,#AEDFBE); box-shadow:0 7px 0 #7FB98A}
+.book-cta:active{transform:translateY(4px); box-shadow:0 3px 0 #7FB98A}
+.book-cta .bk-art{width:60px; height:60px; flex:none; border-radius:18px; background:var(--card);
+  border:3px solid var(--ink); display:grid; place-items:center; font-size:31px; box-shadow:0 3px 0 rgba(37,64,47,.2)}
+.book-cta .bk-txt{flex:1; min-width:0; position:relative; z-index:1}
+.book-cta .bk-t{display:block; font-family:var(--font-title); font-size:22px; line-height:1.2; color:#16381F}
+.book-cta .bk-d{display:block; margin-top:4px; font-size:13px; font-weight:900; color:#33603F}
+.book-cta .bk-d b{font-size:18px; color:#C0462C}
+.book-cta .bk-go{flex:none; width:0; height:0; border-left:17px solid #23563A;
+  border-top:12px solid transparent; border-bottom:12px solid transparent; margin-left:2px; position:relative; z-index:1}
+.book-cta .bk-bar{position:absolute; left:0; right:0; bottom:0; height:8px; background:rgba(37,64,47,.14)}
+.book-cta .bk-bar i{display:block; height:100%; width:2%; background:linear-gradient(90deg,#FFD75E,#4FBF74); transition:width .35s}
+@media (prefers-color-scheme: dark){
+  .book-cta{background:linear-gradient(135deg,#2A4A33,#223C2A); border-color:#4FA173; box-shadow:0 7px 0 #16281C}
+  .book-cta .bk-t{color:#EAF7EC} .book-cta .bk-d{color:#BFE3C9} .book-cta .bk-go{border-left-color:#9BD8B0}
+}
+.book-shelf-btn{width:100%; margin:0 0 2px; min-height:54px; border-radius:18px; border:2.5px dashed rgba(37,64,47,.45);
+  font-family:var(--font-title); font-size:17px; color:var(--ink-soft); background:rgba(255,253,247,.6); box-shadow:none}
+.book-shelf-btn:active{transform:translateY(2px)}
+@media (prefers-color-scheme: dark){ .book-shelf-btn{background:rgba(38,59,46,.6)} }
+
+.shelf-head{margin-top:4px; background:var(--card); border:3px solid var(--ink); border-radius:24px;
+  padding:13px 15px; box-shadow:var(--shadow)}
+.shelf-head .ct{font-family:var(--font-title); font-size:18px}
+.shelf-head .cs{font-size:12px; color:var(--ink-soft); font-weight:800; margin-top:3px; line-height:1.4}
+.shelf-prog{margin-top:10px; height:15px; border-radius:9px; background:rgba(37,64,47,.14); overflow:hidden}
+.shelf-prog i{display:block; height:100%; width:2%; background:linear-gradient(90deg,#FFD75E,#4FBF74); transition:width .3s}
+.shelf-count{margin-top:6px; font-family:var(--font-title); font-size:17px; color:var(--coral)}
+.shelf-sec{margin-top:16px}
+.shelf-h{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:0 4px 8px}
+.shelf-h h3{font-family:var(--font-title); font-size:17px; font-weight:400; line-height:1.25}
+.shelf-h .rng{font-size:11.5px; font-weight:900; color:var(--ink-soft); flex:none}
+.pg-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px}
+@media (min-width:560px){ .pg-grid{grid-template-columns:repeat(8,minmax(0,1fr))} }
+.pg{position:relative; aspect-ratio:1/1; min-width:0; border-radius:16px; border:3px solid rgba(37,64,47,.42);
+  background:var(--card); display:grid; place-items:center; box-shadow:0 3px 0 rgba(37,64,47,.16); overflow:hidden;
+  transition:transform .08s, box-shadow .08s}
+.pg:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(37,64,47,.16)}
+.pg .n{font-family:var(--font-title); font-size:22px; line-height:1; color:var(--ink)}
+.pg.ch1{border-color:rgba(224,168,28,.6)} .pg.ch2{border-color:rgba(44,131,72,.6)}
+.pg.ch3{border-color:rgba(28,108,149,.6)} .pg.ch4{border-color:rgba(192,70,44,.6)}
+.pg.ch5{border-color:rgba(106,63,176,.6)} .pg.ch6{border-color:rgba(192,70,44,.75); background:#FFF1D6}
+.pg.done{background:#FFF5CE; border-color:#C08F1C}
+.pg.done .n{color:#6B4A05}
+.pg.cur{border-color:var(--coral); box-shadow:0 0 0 4px rgba(255,122,92,.3), 0 3px 0 rgba(37,64,47,.16); animation:pgPulse 1.7s ease-in-out infinite}
+.pg .stamp{position:absolute; right:1px; bottom:1px; width:20px; height:20px; transform:rotate(-12deg); filter:drop-shadow(0 1px 0 rgba(0,0,0,.16))}
+.pg .stamp svg{width:100%; height:100%; display:block}
+.book-stamp .bs-star{width:36px; height:36px; display:block}
+.book-stamp .bs-star svg{width:100%; height:100%; display:block}
+@media (prefers-color-scheme: dark){
+  .book-stamp{background:radial-gradient(circle at 38% 28%, #6B5518, #4A3B12); border-color:#C08F1C}
+  .book-stamp .bs-pg{color:#FFE9A8}
+}
+@keyframes pgPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-color-scheme: dark){
+  .pg.done{background:#4A3B12} .pg.done .n{color:#FFE9A8}
+}
+
+.book-stamp{display:none; margin:4px auto 0; width:92px; height:92px; border-radius:50%;
+  border:5px double #C08F1C; background:radial-gradient(circle at 38% 28%, #FFF8DE, #FFE28A);
+  flex-direction:column; align-items:center; justify-content:center; gap:0; transform:rotate(-8deg);
+  box-shadow:0 5px 0 rgba(192,143,28,.28)}
+.book-stamp.on{display:flex; animation:stampIn .55s cubic-bezier(.2,1.6,.4,1) both}
+.book-stamp .bs-star{font-size:30px; line-height:1}
+.book-stamp .bs-pg{font-family:var(--font-title); font-size:16px; color:#8A5A00; line-height:1.1}
+@keyframes stampIn{0%{transform:scale(2) rotate(-26deg); opacity:0} 65%{transform:scale(.92) rotate(-5deg); opacity:1} 100%{transform:scale(1) rotate(-8deg)}}
+
+/* 실 꿰기 */
+.str-wrap{display:flex; flex-direction:column; align-items:center; gap:9px; width:100%}
+.str-row{position:relative; display:flex; align-items:center; justify-content:center; gap:3px;
+  width:100%; max-width:430px; padding:14px 0}
+.str-row::before{content:""; position:absolute; left:1%; right:1%; top:50%; height:5px; border-radius:3px;
+  background:#C08A4E; opacity:.6; transform:translateY(-50%)}
+.str-slot{position:relative; z-index:1; flex:1 1 0; min-width:0; max-width:40px; aspect-ratio:1/1;
+  border-radius:50%; border:2px dashed rgba(37,64,47,.32); background:rgba(255,253,247,.85);
+  display:grid; place-items:center; padding:0}
+.str-slot .bead{width:78%; height:78%; border-radius:50%; background:#5BB8F0;
+  border:2.2px solid rgba(37,64,47,.55);
+  box-shadow:inset -2px -3px 0 rgba(0,0,0,.13), inset 2px 2px 0 rgba(255,255,255,.4);
+  transform:scale(0); transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+.str-slot.on{border-style:solid; border-color:rgba(37,64,47,.5); background:transparent}
+.str-slot.on .bead{transform:scale(1)}
+.str-slot.pop .bead{animation:beadPop .32s ease-out}
+.str-count{font-family:var(--font-title); font-size:22px; color:var(--ink-soft)}
+.str-count b{font-size:32px; color:var(--coral)}
+
+/* U자 통로 */
+.ut-wrap{display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; max-width:440px}
+.ut-svg{width:100%; height:auto; display:block}
+
+/* 두 수 가르기 본(bond) */
+.bondbig{display:flex; flex-direction:column; align-items:center; width:100%; max-width:340px}
+.bb-row{display:flex; gap:44px; align-items:center; justify-content:center}
+.bb-box{width:74px; height:70px; border-radius:18px; border:3px solid var(--ink); background:var(--card);
+  display:grid; place-items:center; font-family:var(--font-title); font-size:36px; box-shadow:0 4px 0 rgba(37,64,47,.18)}
+.bb-box.top{width:88px; height:80px; font-size:46px; background:linear-gradient(#FFE28A,#FFC53D);
+  border-color:#8A6412; color:#5A3A00; box-shadow:0 0 18px rgba(255,197,61,.55)}
+.bb-box.q{border:3px dashed var(--coral); color:var(--coral); background:var(--card)}
+.bb-lines{width:240px; height:44px; display:block; margin:3px 0}
+
+/* 손수건 */
+.tf .cell.cover{background:repeating-linear-gradient(45deg,#FFD9E2 0 6px,#FFB9CD 6px 12px);
+  border:2.5px solid #E58BA6}
+.tf .cell.cover::after{content:"?"; position:absolute; font-family:var(--font-title); font-size:19px; color:#A93E5B}
+
+/* 세 수 답 고르기 */
+.threesum{display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap; width:100%}
+.threesum .nbead{box-shadow:0 4px 0 rgba(37,64,47,.18)}
+/* 세 수 줄이 한 줄에 들어가게 ("3 + 7 + 4 = ?") */
+.three-row{flex-wrap:nowrap; gap:0}
+.three-row .nbead{width:clamp(44px,13vw,58px); height:clamp(44px,13vw,58px); font-size:clamp(24px,7vw,30px); flex:none}
+.three-row .sym{font-size:clamp(18px,5vw,25px); padding:0}
+.three-row .qmark{width:clamp(40px,12vw,50px); height:clamp(40px,12vw,50px); font-size:clamp(22px,6.4vw,28px); flex:none}
+/* 뒤의 수 갈라 더하기(답 고르기) */
+.spsum{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; width:100%}
 </style>
 </head>
 <body>
@@ -826,6 +945,17 @@ body{font-size:17px}
         </button>
       </div>
     </div>
+
+    <button class="book-cta" id="bookCta">
+      <span class="bk-art" aria-hidden="true">📖</span>
+      <span class="bk-txt">
+        <span class="bk-t" id="bookCtaTitle">소마셈 100쪽 이어하기</span>
+        <span class="bk-d" id="bookCtaSub">현재 <b>1쪽</b> / 100쪽 · ⭐ 0쪽 완료</span>
+      </span>
+      <span class="bk-go" aria-hidden="true"></span>
+      <span class="bk-bar" aria-hidden="true"><i id="bookCtaBarFill"></i></span>
+    </button>
+    <button class="book-shelf-btn" id="bookShelfBtn">📚 1~100쪽 책장 보기</button>
 
     <div class="hero" id="heroBox">
       <div id="heroScene"></div>
@@ -946,6 +1076,10 @@ body{font-size:17px}
     <div class="done-wrap">
       <div class="done-kicker" id="doneKicker">한 판 완성!</div>
       <div class="done-stars" id="doneStars"></div>
+      <div class="book-stamp" id="bookStamp" aria-hidden="true">
+        <span class="bs-star">⭐</span>
+        <span class="bs-pg" id="bookStampPg">1쪽</span>
+      </div>
       <div class="prize">
         <div class="inner">
           <div id="prizeSticker"></div>
@@ -984,6 +1118,27 @@ body{font-size:17px}
     </div>
     <div class="album" id="albumGrid"></div>
     <div class="album-legend">아직 비어 있는 칸은 놀이를 하면 하나씩 채워져요.</div>
+  </section>
+
+  <!-- ============ 소마셈 100쪽 책장 ============ -->
+  <section id="screenBook" class="screen">
+    <div class="sheet-top">
+      <button class="icon-btn" id="shelfBack" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5 8 12l6.5 7" fill="none" stroke="#25402F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="t">
+        <h2>소마셈 100쪽 책장</h2>
+        <div class="s" id="shelfSub">이어서 할 쪽은 빨간 테두리예요</div>
+      </div>
+    </div>
+    <div class="shelf-head">
+      <div class="ct">📖 이준이의 10 놀이 워크북</div>
+      <div class="cs">끝낸 쪽에는 ⭐ 도장이 찍혀요 · 한 쪽에 5~6문제</div>
+      <div class="shelf-prog" role="img" aria-label="100쪽 중 끝낸 쪽"><i id="shelfBarFill"></i></div>
+      <div class="shelf-count" id="shelfCount">0 / 100쪽</div>
+    </div>
+    <div id="shelfList"></div>
+    <div class="album-legend">끝낸 쪽도 다시 눌러서 몇 번이고 다시 풀 수 있어요.</div>
   </section>
 </div>
 
@@ -1595,11 +1750,11 @@ function iconBag(){
 
 /* ---------- 단계 ---------- */
 const AREAS = [
-  { id:'ten', n:1, name:'10 구슬 주머니', desc:'10이 되게 구슬을 모아요', tag:'P6', tint:'#FFEFC2', color:'#E0A81C', icon:iconBag, gens:[genPouch, genFrame, genWrite] },
-  { id:'split10', n:2, name:'10 가르기 · 도토리', desc:'10을 둘로 갈라요', tag:'P6', tint:'#DDF4E3', color:'#2C8348', icon:iconAcorn, gens:[genAcorn] },
-  { id:'pair', n:3, name:'10 짝꿍 · 10원 마트', desc:'더해서 10이 되는 둘', tag:'P6', tint:'#DCEFFA', color:'#1C6C95', icon:iconPair, gens:[genPair, genMarket, genConnect] },
-  { id:'three', n:4, name:'10 채워 세 수 더하기', desc:'10을 먼저 만들어요', tag:'P7', tint:'#FFE4DC', color:'#C0462C', icon:iconThree, gens:[genThree] },
-  { id:'make10', n:5, name:'수 갈라 10 만들어 더하기', desc:'뒤의 수를 갈라요', tag:'P7', tint:'#EEE2FB', color:'#6A3FB0', icon:iconSplit, gens:[genSplit] }
+  { id:'ten', n:1, name:'10 구슬 주머니', desc:'10이 되게 구슬을 모아요', tag:'P6', tint:'#FFEFC2', color:'#E0A81C', icon:iconBag, gens:[genPouch, genFrame, genWrite, genString] },
+  { id:'split10', n:2, name:'10 가르기 · 도토리', desc:'10을 둘로 갈라요', tag:'P6', tint:'#DDF4E3', color:'#2C8348', icon:iconAcorn, gens:[genAcorn, genUtube, genBond, genHide] },
+  { id:'pair', n:3, name:'10 짝꿍 · 10원 마트', desc:'더해서 10이 되는 둘', tag:'P6', tint:'#DCEFFA', color:'#1C6C95', icon:iconPair, gens:[genPair, genMarket, genConnect, genFrame] },
+  { id:'three', n:4, name:'10 채워 세 수 더하기', desc:'10을 먼저 만들어요', tag:'P7', tint:'#FFE4DC', color:'#C0462C', icon:iconThree, gens:[genThree, genThreeSum] },
+  { id:'make10', n:5, name:'수 갈라 10 만들어 더하기', desc:'뒤의 수를 갈라요', tag:'P7', tint:'#EEE2FB', color:'#6A3FB0', icon:iconSplit, gens:[genSplit, genSplitSum] }
 ];
 const BONUS = [
   { id:'maze', name:'보물 길찾기', desc:'10이 되는 길로 보물을 찾아요', icon:iconMap, gens:[genMaze] },
@@ -1736,7 +1891,7 @@ function genFrame(){
 /* ---------- 문제: 도토리 10 가르기 (P6) ---------- */
 function genAcorn(){
   const left = rnd(3,9), right = 10-left;
-  const hideLeft = Math.random() < 0.25;
+  const hideLeft = rnd(0,99) < 25;
   const answer = hideLeft ? left : right;
   function basket(x, count, hidden, label){
     let ac = '';
@@ -1984,6 +2139,7 @@ function genThree(){
       sel = [];
     }
     function showPhase2(keepEl, otherEl){
+      if(ST.q !== q) return;
       phase = 2;
       keepEl.classList.remove('sel'); otherEl.classList.remove('sel');
       els.forEach(function(e){ e.classList.add('gone'); });
@@ -2076,6 +2232,7 @@ function genSplit(){
       speak(a + josa(a,'eun') + ' ' + need + josa(need,'eul') + ' 만나 10이 됐어요. ' + b + josa(b,'eun') + ' ' + need + josa(need,'wa') + ' ' + rest + '로 갈라졌어요. 10 더하기 ' + rest + josa(rest,'eun') + ' 얼마일까요?');
       setTimeout(function(){
         ST.locked = false;
+        if(ST.q !== q) return;
         const qp = document.getElementById('qPrompt');
         if(qp) qp.innerHTML = '<em>10 + '+rest+'</em><br>답을 골라요!';
         const opts = uniqueNums(total, 4, Math.max(10, total-3), 18).map(function(v){ return { html:String(v), value:v, label:v }; });
@@ -2190,6 +2347,7 @@ function genStory(){
         speak('맞아! ' + a + ' 더하기 ' + b + '. 이제 답을 골라 볼까요?');
         setTimeout(function(){
           ST.locked = false;
+          if(ST.q !== q) return;
           const list = uniqueNums(total, 4, Math.max(5,total-3), 18).map(function(v){ return { html:String(v), value:v, label:v }; });
           ctx2.api.setOptions(list);
         }, 1100);
@@ -2441,6 +2599,519 @@ function genConnect(){
 }
 
 /* =========================================================
+   소마셈 P6·P7 100쪽 워크북
+   - 시드를 고정해 1쪽~100쪽이 항상 같은 문제로 열린다
+   - 한 쪽에 5~6문제, 모두 500문제 이상
+   ========================================================= */
+
+/* ---------- 시드 난수 ---------- */
+function mulberry32(seed){
+  let a = seed >>> 0;
+  return function(){
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), 1 | t);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function withSeed(seed, fn){
+  const saveR = rnd, saveP = pick, saveS = shuffle;
+  const r = mulberry32(seed);
+  rnd = function(a,b){ return a + Math.floor(r()*(b-a+1)); };
+  pick = function(arr){ return arr[Math.floor(r()*arr.length)]; };
+  shuffle = function(arr){
+    const a2 = arr.slice();
+    for(let i=a2.length-1;i>0;i--){ const j = Math.floor(r()*(i+1)); const t = a2[i]; a2[i] = a2[j]; a2[j] = t; }
+    return a2;
+  };
+  try{ return fn(); }
+  finally{ rnd = saveR; pick = saveP; shuffle = saveS; }
+}
+
+/* ---------- 그림 조각 ---------- */
+function utubeSVG(left, right, hideLeft){
+  const L = 88, R = 232;
+  const lN = hideLeft ? 0 : left;
+  const rN = hideLeft ? right : 0;
+  function balls(n, x, color){
+    let s = '';
+    for(let i=0;i<n;i++){
+      s += '<circle cx="'+x+'" cy="'+(150 - i*14)+'" r="6.6" fill="'+color+'" stroke="'+INK+'" stroke-width="2"/>';
+    }
+    return s;
+  }
+  function chip(x, n, hidden){
+    if(hidden){
+      return '<rect x="'+(x-28)+'" y="0" width="56" height="29" rx="10" fill="'+PAL.white+'" stroke="'+PAL.red+'" stroke-width="3" stroke-dasharray="6 5"/>'+
+        '<text x="'+x+'" y="22" text-anchor="middle" font-family="Jua" font-size="20" fill="'+PAL.red+'">?</text>';
+    }
+    return '<rect x="'+(x-28)+'" y="0" width="56" height="29" rx="10" fill="'+PAL.cream+'" stroke="'+INK+'" stroke-width="3"/>'+
+      '<text x="'+x+'" y="22" text-anchor="middle" font-family="Jua" font-size="20" fill="'+INK+'">'+n+'</text>';
+  }
+  const pipe = 'M'+L+' 34 L'+L+' 112 Q'+L+' 176 160 176 Q'+R+' 176 '+R+' 112 L'+R+' 34';
+  return '<svg viewBox="0 0 320 212" class="ut-svg" aria-hidden="true">'+
+    '<path d="'+pipe+'" fill="none" stroke="'+INK+'" stroke-width="36" stroke-linecap="round"/>'+
+    '<path d="'+pipe+'" fill="none" stroke="#F6D9B4" stroke-width="27" stroke-linecap="round"/>'+
+    balls(lN, L, PAL.blue)+
+    balls(rN, R, PAL.orange)+
+    chip(L, left, hideLeft)+
+    chip(R, right, !hideLeft)+
+    '<text x="160" y="21" text-anchor="middle" font-family="Jua" font-size="15" fill="'+INK+'" opacity=".55">모두 10개</text>'+
+    '</svg>';
+}
+
+/* ---------- 문제: 실에 구슬 꿰기 ---------- */
+function genString(){
+  const n = rnd(3,7), need = 10-n;
+  let slots = '';
+  for(let i=0;i<10;i++){
+    const on = i < n;
+    slots += '<button type="button" class="str-slot'+(on?' on':'')+'" data-i="'+i+'" '+(on?'disabled':'')+
+      ' aria-label="'+(i+1)+'번째 칸'+(on?' 구슬 있음':' 비어 있음')+'"><i class="bead"></i></button>';
+  }
+  const q = {
+    sig:'string-'+n,
+    prompt:'구슬 <em>'+n+'</em>개를 꿰었어요.<br><em>10</em>개가 되게 더 꿰어요!',
+    say:'실에 구슬이 '+n+'개 꿰어져 있어요. 10개가 되게 빈 곳을 눌러 구슬을 꿰어 보세요.',
+    hint: n+'에서 10이 되려면 '+need+'개가 더 필요해. 빈 곳을 '+need+'번 눌러 봐!',
+    hintSay: n+'에서 10이 되려면 '+need+'개가 더 필요해. 빈 곳을 눌러 봐.',
+    stage:'<div class="str-wrap">'+
+      '<div class="str-row" id="strRow">'+slots+'</div>'+
+      '<div class="str-count">지금 <b id="strCnt">'+n+'</b>개</div>'+
+      '<div class="tap-note">빈 곳을 톡톡 눌러요</div></div>',
+    auto: true
+  };
+  q.mount = function(ctx){
+    const row = $('strRow'), cnt = $('strCnt');
+    if(!row) return;
+    let got = n;
+    row.addEventListener('click', function(e){
+      if(ST.locked) return;
+      const b = e.target && e.target.closest ? e.target.closest('.str-slot') : null;
+      if(!b || b.classList.contains('on')) return;
+      b.classList.add('on');
+      b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
+      got++;
+      if(cnt) cnt.textContent = got;
+      SFX.pop(got);
+      if(got >= 10){
+        setTimeout(function(){
+          if(ST.locked) return;
+          speak('와! 10개를 꿰었어. '+n+' 더하기 '+need+josa(need,'eun')+' 10!');
+          ctx.api.good();
+        }, 380);
+      }
+    });
+  };
+  q.onHint = function(){
+    const row = $('strRow');
+    if(!row) return;
+    const empty = row.querySelectorAll('.str-slot:not(.on)');
+    for(let i=0;i<empty.length;i++){
+      empty[i].style.boxShadow = '0 0 0 4px rgba(255,197,61,.75)';
+      (function(el){ setTimeout(function(){ el.style.boxShadow = ''; }, 1000); })(empty[i]);
+    }
+  };
+  return q;
+}
+
+/* ---------- 문제: U자 통로 10 가르기 ---------- */
+function genUtube(){
+  const left = rnd(3,7), right = 10-left;
+  const hideLeft = rnd(0,9) < 2;
+  const answer = hideLeft ? left : right;
+  const q = {
+    sig: 'utube-'+left+(hideLeft?'L':'R'),
+    prompt: '구슬 <em>10</em>개가 두 통로로 나뉘었어요.<br><em>?</em>는 몇 개일까요?',
+    say: '구슬 10개가 U자 통로를 타고 두 곳으로 나뉘었어요. 물음표에는 몇 개가 들어갈까요?',
+    hint: '10을 '+left+josa(left,'wa')+' '+right+'로 가르면 돼. 그래서 답은 '+answer+'!',
+    hintSay: '10은 '+left+josa(left,'wa')+' '+right+'로 갈라. 답은 '+answer+'.',
+    stage: '<div class="ut-wrap">'+utubeSVG(left, right, hideLeft)+'</div>',
+    options: uniqueNums(answer, 4, 1, 9).map(function(v){ return { html:String(v), value:v, label:v+'개' }; }),
+    answer: answer,
+    onHint: function(){ }
+  };
+  return q;
+}
+
+/* ---------- 문제: 두 수 가르기 (10은 a와 ?) ---------- */
+function genBond(){
+  const a = rnd(2,8);
+  const answer = 10-a;
+  const q = {
+    sig: 'bond-'+a,
+    prompt: '<em>10</em>을 '+a+'와 몇으로 가를까요?',
+    say: '10을 '+a+'와 몇으로 가를 수 있을까요?',
+    hint: '10에서 '+a+'를 빼면 '+answer+'! '+a+josa(a,'wa')+' '+answer+josa(answer,'i')+' 10이 돼.',
+    hintSay: '10에서 '+a+'를 빼면 '+answer+'. '+a+josa(a,'wa')+' '+answer+josa(answer,'i')+' 10이 돼.',
+    stage: '<div class="bondbig">'+
+      '<div class="bb-row"><span class="bb-box top">10</span></div>'+
+      '<svg class="bb-lines" viewBox="0 0 220 44" aria-hidden="true"><path d="M110 3 v9 M110 12 L46 41 M110 12 L174 41" fill="none" stroke="'+INK+'" stroke-width="3.4" stroke-linecap="round"/></svg>'+
+      '<div class="bb-row"><span class="bb-box">'+a+'</span><span class="bb-box q">?</span></div>'+
+      '</div><div class="tap-note">10을 둘로 가른 짝을 찾아요</div>',
+    options: uniqueNums(answer, 4, 1, 9).map(function(v){ return { html:String(v), value:v, label:v+'개' }; }),
+    answer: answer,
+    onHint: function(){ }
+  };
+  return q;
+}
+
+/* ---------- 문제: 손수건에 가려진 구슬 ---------- */
+function genHide(){
+  const hide = rnd(1,4);
+  const shown = 10-hide;
+  let cells = '';
+  for(let i=0;i<10;i++){
+    if(i < shown){
+      cells += '<div class="cell on" aria-label="'+(i+1)+'번째 구슬 있음"><i class="bead"></i></div>';
+    } else {
+      cells += '<div class="cell cover" aria-label="'+(i+1)+'번째 가려짐"><i class="cloth"></i></div>';
+    }
+  }
+  const q = {
+    sig: 'hide-'+hide,
+    prompt: '구슬 <em>10</em>개 중 <em>몇 개</em>가 손수건에 가려졌어요?',
+    say: '구슬이 10개 있어요. 그중 몇 개가 손수건에 가려졌어요. 가려진 구슬은 몇 개일까요?',
+    hint: '10개 중 '+shown+'개가 보여. 10에서 '+shown+'을 빼면 '+hide+'!',
+    hintSay: '10개 중 '+shown+'개가 보여. 가려진 구슬은 '+hide+'개야.',
+    stage: '<div class="tf-wrap"><div class="tf" style="width:min(360px,94%)">'+cells+'</div>'+
+      '<div class="tf-count">보이는 구슬 <b>'+shown+'</b>개 · 모두 10개</div></div>',
+    options: uniqueNums(hide, 4, 1, 5).map(function(v){ return { html:String(v), value:v, label:v+'개' }; }),
+    answer: hide,
+    onHint: function(){ }
+  };
+  return q;
+}
+
+/* ---------- 문제: 세 수 더하기 (답 고르기) ---------- */
+function genThreeSum(){
+  let a = rnd(2,8);
+  if(a === 5) a = 4;
+  const b = 10-a;
+  const cand = [1,2,3,4,5].filter(function(v){ return v !== a && v !== b; });
+  const c = pick(cand);
+  const mid = rnd(0,1) === 1;
+  const order = mid ? [a,c,b] : [a,b,c];
+  const total = 10+c;
+  const beads = order.map(function(v){ return '<span class="nbead">'+v+'</span>'; }).join('<span class="sym">+</span>');
+  const q = {
+    sig: 'threesum-'+a+'-'+b+'-'+c+'-'+(mid?'m':'e'),
+    prompt: '세 수를 더해요.<br><em>10</em>을 먼저 만들면 쉬워요!',
+    say: order.join(' 더하기 ')+'. 10이 되는 두 수를 먼저 만들어 보세요. 답은 얼마일까요?',
+    hint: a+'와 '+b+'를 더하면 10이야. 그다음 '+c+'를 더하면 '+total+'!',
+    hintSay: a+josa(a,'wa')+' '+b+josa(b,'eul')+' 더하면 10이야. 10 더하기 '+c+josa(c,'eun')+' '+total+'.',
+    stage: '<div class="threesum">'+beads+'<span class="sym eq">=</span><span class="qmark">?</span></div>'+
+      '<div class="tap-note">10이 되는 두 수를 먼저!</div>',
+    options: uniqueNums(total, 4, 11, 18).map(function(v){ return { html:String(v), value:v, label:v }; }),
+    answer: total,
+    onHint: function(){
+      const els = document.querySelectorAll('#stage .nbead');
+      for(let i=0;i<els.length;i++){
+        const v = parseInt(els[i].textContent,10);
+        if(v === a || v === b){
+          els[i].style.boxShadow = '0 0 0 5px rgba(255,197,61,.85)';
+          (function(el){ setTimeout(function(){ el.style.boxShadow = ''; }, 1300); })(els[i]);
+        }
+      }
+    }
+  };
+  return q;
+}
+
+/* ---------- 문제: 뒤의 수 갈라 10 만들어 더하기 (6+n ~ 9+n) ---------- */
+function mkSplitDrill(a, b, flavor){
+  const need = 10-a;
+  const rest = b-need;
+  const total = a+b;
+  if(flavor === 'sum'){
+    return {
+      sig: 'split-'+a+'-'+b+'-sum',
+      prompt: '<em>'+a+' + '+b+'</em><br>답을 골라요!',
+      say: a+' 더하기 '+b+'. '+b+'를 10이 되게 갈라서 더해 보세요. 답은 얼마일까요?',
+      hint: b+josa(b,'eul')+' '+need+josa(need,'wa')+' '+rest+'로 갈라. 10 더하기 '+rest+'는 '+total+'!',
+      hintSay: b+josa(b,'eul')+' '+need+josa(need,'wa')+' '+rest+'로 갈라. 답은 '+total+'.',
+      stage: '<div class="spsum"><span class="sp-card">'+a+'</span><span class="sym">+</span><span class="sp-card">'+b+'</span>'+
+        '<span class="sym eq">=</span><span class="qmark">?</span></div>'+
+        '<div class="tap-note">뒤의 수를 갈라 10을 먼저 만들어요</div>',
+      options: uniqueNums(total, 4, 11, 18).map(function(v){ return { html:String(v), value:v, label:v }; }),
+      answer: total,
+      onHint: function(){
+        const els = document.querySelectorAll('#stage .sp-card');
+        for(let i=0;i<els.length;i++){
+          if(parseInt(els[i].textContent,10) === b){
+            els[i].style.boxShadow = '0 0 0 5px rgba(255,197,61,.85)';
+            (function(el){ setTimeout(function(){ el.style.boxShadow = ''; }, 1300); })(els[i]);
+          }
+        }
+      }
+    };
+  }
+  const q = {
+    sig: 'split-'+a+'-'+b+'-two',
+    prompt: '<em>'+a+' + '+b+'</em><br>'+a+josa(a,'i')+' <em>10</em>이 되려면?',
+    say: a+' 더하기 '+b+'. '+a+josa(a,'i')+' 10이 되려면 몇이 더 필요할까요?',
+    hint: '10에서 '+a+'를 빼면 '+need+'. '+b+josa(b,'eul')+' '+need+josa(need,'wa')+' '+rest+'로 갈라 보자!',
+    hintSay: a+josa(a,'i')+' 10이 되려면 '+need+josa(need,'i')+' 필요해. 10에서 '+a+'를 빼면 '+need+'야.',
+    stage: '<div class="split-wrap">'+
+      '<div class="split-prob" id="spProb">'+
+        '<div class="sp-card" id="spA">'+a+'</div>'+
+        '<span class="sym">+</span>'+
+        '<div class="sp-card" id="spB">'+b+'</div>'+
+        '<span class="sym eq">=</span><span class="qmark">?</span>'+
+      '</div>'+
+      '<div id="splitBoard"></div>'+
+    '</div>',
+    options: uniqueNums(need, 3, 1, 5).map(function(v){ return { html:String(v), value:v, label:v }; }),
+    answer: need,
+    onHint: function(){ }
+  };
+  q.phase = 1;
+  q.check = function(v){ return q.phase === 1 ? v === need : v === total; };
+  q.mount = function(ctx){ ctx.api.setCheck(q.check); };
+  q.afterCorrect = function(ctx, val){
+    if(q.phaseDone) return false;
+    if(val === need && q.phase === 1){
+      q.phaseDone = true;
+      q.phase = 2;
+      ST.locked = true;
+      const spA = $('spA'), spB = $('spB'), board = $('splitBoard');
+      if(spA){ spA.classList.add('ten'); spA.innerHTML = '10<span class="tag">10 완성!</span>'; }
+      if(spB){ spB.classList.add('rest'); spB.innerHTML = rest + '<span class="tag">남은 수</span>'; }
+      if(board){
+        board.innerHTML = '<div class="split-board">'+
+          '<div class="split-caption"><b>'+b+'</b>'+josa(b,'eul')+' <b>'+need+'</b>'+josa(need,'wa')+' <b>'+rest+'</b>로 갈라요</div>'+
+          '<div class="bond"><div class="bond-top">'+b+'</div>'+
+          '<svg class="bond-svg" viewBox="0 0 150 32"><path d="M75 2 v10 M75 12 L30 30 M75 12 L120 30" fill="none" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/></svg>'+
+          '<div class="bond-pair"><span class="b hot">'+need+'</span><span class="b rest">'+rest+'</span></div></div>'+
+          '</div>';
+      }
+      SFX.good(); confetti(12); addStar(spA);
+      speak(a+josa(a,'eun')+' '+need+josa(need,'eul')+' 만나 10이 됐어요. '+b+josa(b,'eun')+' '+need+josa(need,'wa')+' '+rest+'로 갈라졌어요. 10 더하기 '+rest+josa(rest,'eun')+' 얼마일까요?');
+      setTimeout(function(){
+        ST.locked = false;
+        if(ST.q !== q) return;
+        const qp = document.getElementById('qPrompt');
+        if(qp) qp.innerHTML = '<em>10 + '+rest+'</em><br>답을 골라요!';
+        const opts = uniqueNums(total, 4, Math.max(10, total-3), 18).map(function(v){ return { html:String(v), value:v, label:v }; });
+        ctx.api.setOptions(opts);
+        if(ctx.api.clearHint) ctx.api.clearHint();
+      }, 1300);
+      return true;
+    }
+    return false;
+  };
+  return q;
+}
+
+function genSplitSum(){
+  const a = rnd(6,9);
+  const need = 10-a;
+  let b = need + rnd(1,4);
+  if(b > 9) b = 9;
+  return mkSplitDrill(a, b, 'sum');
+}
+
+/* =========================================================
+   100쪽 책 구성
+   ========================================================= */
+const BOOK_TOTAL = 100;
+const BOOK_KEY = { cur:'jun5.book.cur', done:'jun5.book.p' };
+
+const BOOK_CHAPTERS = [
+  { from:1,  to:20,  id:'ch1', name:'10 모으기', tag:'P6', note:'구슬 주머니 · 텐프레임 · 실 꿰기 · 따라쓰기', gens:[genPouch, genFrame, genString, genWrite] },
+  { from:21, to:40,  id:'ch2', name:'10 가르기', tag:'P6', note:'도토리 · U자 통로 · 두 수 가르기 · 손수건', gens:[genAcorn, genUtube, genBond, genHide] },
+  { from:41, to:55,  id:'ch3', name:'10 만들기 · 10원 마트', tag:'P6', note:'짝꿍 카드 · 10원 마트 · 선 잇기 · 텐프레임', gens:[genPair, genMarket, genConnect, genFrame] },
+  { from:56, to:75,  id:'ch4', name:'세 수 더하기', tag:'P7', note:'10을 먼저 만들어 세 수를 더해요', gens:[genThree, genThreeSum] },
+  { from:76, to:95,  id:'ch5', name:'갈라서 더하기', tag:'P7', note:'6+n · 7+n · 8+n · 9+n 차례로', gens:[] },
+  { from:96, to:100, id:'ch6', name:'보물 · 문장제 · 왕시험', tag:'P7', note:'길찾기 · 이야기 셈 · 마지막 시험', gens:[] }
+];
+
+function bookChapter(p){
+  for(let i=0;i<BOOK_CHAPTERS.length;i++){
+    const c = BOOK_CHAPTERS[i];
+    if(p >= c.from && p <= c.to) return c;
+  }
+  return BOOK_CHAPTERS[0];
+}
+function bookPageCount(p){ return (p % 4 === 0) ? 6 : 5; }
+function bookPageName(p){
+  if(p === BOOK_TOTAL) return '수학 왕 시험';
+  if(p >= 96 && p <= 97) return '보물 길찾기';
+  if(p >= 98) return '공룡 문장제';
+  return bookChapter(p).name;
+}
+
+function bookPush(items, q){
+  q.idx = items.length;
+  q.wrong = false;
+  items.push(q);
+}
+function bookFill(items, seen, want, gens){
+  let gi = 0, guard = 0;
+  while(items.length < want && guard++ < 400){
+    const g = gens[gi++ % gens.length];
+    let q = null;
+    try{ q = g(); }catch(e){ q = null; }
+    if(!q) continue;
+    if(seen[q.sig] && guard < 300) continue;
+    seen[q.sig] = 1;
+    bookPush(items, q);
+  }
+  return items;
+}
+
+function buildBookPage(p){
+  const ch = bookChapter(p);
+  const want = bookPageCount(p);
+  const seed = (Math.imul(p + 17, 2654435761) ^ 0x9E3779B9) >>> 0;
+  return withSeed(seed, function(){
+    const items = [], seen = {};
+    if(p === 96 || p === 97){
+      bookFill(items, seen, want, [genMaze]);
+    } else if(p === 98 || p === 99){
+      bookFill(items, seen, want, [genStory]);
+    } else if(p === 100){
+      bookFill(items, seen, want, [genPouch, genFrame, genAcorn, genPair, genThreeSum, genSplitSum]);
+    } else if(ch.id === 'ch5'){
+      const front = 6 + Math.floor((p - 76) / 5);
+      const need = 10 - front;
+      const bs = [];
+      for(let b = need+1; b <= 9; b++) bs.push(b);
+      const combos = [];
+      for(let i=0;i<want;i++){
+        combos.push({ a: front, b: bs[i % bs.length], flavor: (i % 2 === 0) ? 'two' : 'sum' });
+      }
+      const order = shuffle(combos);
+      order.forEach(function(o){
+        let q = null;
+        try{ q = mkSplitDrill(o.a, o.b, o.flavor); }catch(e){ q = null; }
+        if(q && !seen[q.sig] && items.length < want){ seen[q.sig] = 1; bookPush(items, q); }
+      });
+      bookFill(items, seen, want, [genSplitSum]);
+    } else {
+      bookFill(items, seen, want, ch.gens);
+    }
+    return items;
+  });
+}
+
+/* ---------- 100쪽 진도 ---------- */
+function bookCur(){
+  const v = parseInt(load(BOOK_KEY.cur, '1'), 10);
+  if(isNaN(v) || v < 1) return 1;
+  return Math.min(v, BOOK_TOTAL);
+}
+function bookIsDone(p){ return load(BOOK_KEY.done + p, '0') === '1'; }
+function bookDoneCount(){
+  let n = 0;
+  for(let p=1;p<=BOOK_TOTAL;p++){ if(bookIsDone(p)) n++; }
+  return n;
+}
+function bookMarkDone(p){ store(BOOK_KEY.done + p, '1'); }
+function bookNextPage(){
+  const cur = bookCur();
+  if(!bookIsDone(cur)) return cur;
+  for(let p=cur+1;p<=BOOK_TOTAL;p++){ if(!bookIsDone(p)) return p; }
+  for(let p=1;p<=BOOK_TOTAL;p++){ if(!bookIsDone(p)) return p; }
+  return BOOK_TOTAL;
+}
+
+function startBookPage(p){
+  p = parseInt(p, 10);
+  if(isNaN(p)) p = 1;
+  p = Math.max(1, Math.min(BOOK_TOTAL, p));
+  const ch = bookChapter(p);
+  let items = [];
+  try{ items = buildBookPage(p); }catch(e){ console.warn('book page', e); items = []; }
+  if(!items.length){ toast('이 쪽 문제를 못 만들었어요'); return; }
+  const area = { id:'page'+p, name:p+'쪽 · '+bookPageName(p), desc:ch.note, book:p, tag:ch.tag };
+  ST.area = area;
+  ST.round = { area: area, items: items, idx: 0, wrong: new Set(), review: false, base: null, stars: 0, book: p };
+  stopSpeak();
+  store(BOOK_KEY.cur, String(p));
+  showScreen('quiz');
+  renderQuestion();
+  SFX.tap();
+}
+
+/* ---------- 홈 이어하기 버튼 ---------- */
+function renderBookCta(){
+  const nxt = bookNextPage(), done = bookDoneCount();
+  const t = $('bookCtaTitle'), d = $('bookCtaSub'), bar = $('bookCtaBarFill');
+  if(t) t.textContent = (done >= BOOK_TOTAL) ? '100쪽을 다 했어요!' : '소마셈 100쪽 이어하기';
+  if(d) d.innerHTML = '현재 <b>' + nxt + '쪽</b> / 100쪽 · ⭐ ' + done + '쪽 완료';
+  if(bar) bar.style.width = Math.max(2, done) + '%';
+}
+
+/* ---------- 책장 ---------- */
+function renderBookShelf(){
+  const wrap = $('shelfList');
+  if(!wrap) return;
+  const nxt = bookNextPage(), done = bookDoneCount();
+  const cnt = $('shelfCount');
+  if(cnt) cnt.textContent = done + ' / 100쪽';
+  const fill = $('shelfBarFill');
+  if(fill) fill.style.width = Math.max(2, done) + '%';
+  const sub = $('shelfSub');
+  if(sub) sub.textContent = (done >= BOOK_TOTAL) ? '모든 쪽을 다 했어요! 언제든 다시 골라 풀 수 있어요.' : '이어서 할 쪽은 빨간 테두리예요 · 누르면 그 쪽이 열려요';
+
+  wrap.innerHTML = BOOK_CHAPTERS.map(function(ch){
+    let cells = '';
+    for(let p=ch.from;p<=ch.to;p++){
+      const isDone = bookIsDone(p);
+      const cls = 'pg ' + ch.id + (isDone ? ' done' : '') + (p === nxt ? ' cur' : '');
+      cells += '<button type="button" class="' + cls + '" data-page="' + p + '" aria-label="' + p + '쪽' + (isDone ? ' 완료' : '') + '">' +
+        '<span class="n">' + p + '</span>' +
+        (isDone ? '<span class="stamp">' + svg(starArt(PAL.yellow), 20) + '</span>' : '') +
+        '</button>';
+    }
+    return '<div class="shelf-sec">' +
+      '<div class="shelf-h"><h3>' + ch.name + '</h3><span class="rng">' + ch.from + '~' + ch.to + '쪽</span></div>' +
+      '<div class="pg-grid">' + cells + '</div>' +
+      '</div>';
+  }).join('');
+
+  setTimeout(function(){
+    const el = wrap.querySelector('.pg.cur');
+    if(el && el.scrollIntoView) el.scrollIntoView({ block:'center' });
+  }, 80);
+}
+function openBookShelf(){
+  renderBookShelf();
+  showScreen('book');
+}
+
+/* 검증용 손잡이 (아이가 누르는 곳은 아니에요) */
+try{
+  window.__jun5 = {
+    buildBookPage: buildBookPage,
+    bookPageCount: bookPageCount,
+    bookNextPage: bookNextPage,
+    bookDoneCount: bookDoneCount,
+    startBookPage: startBookPage,
+    openBookShelf: openBookShelf,
+    BOOK_TOTAL: BOOK_TOTAL,
+    now: function(){
+      const q = ST.q;
+      if(!q) return null;
+      return { sig: q.sig, answer: q.answer, options: (q.options || []).map(function(o){ return String(o.value); }) };
+    },
+    solvable: function(){
+      const q = ST.q;
+      if(!q || !q.options) return [];
+      const out = [];
+      q.options.forEach(function(o, i){
+        let ok = false;
+        try{ ok = q.check ? !!q.check(o.value) : (o.value === q.answer); }catch(e){ ok = false; }
+        if(ok) out.push(i);
+      });
+      return out;
+    }
+  };
+}catch(e){}
+
+/* =========================================================
    진행 엔진 · 화면 · 저장
    ========================================================= */
 
@@ -2484,7 +3155,7 @@ function praiseLine(v){
 
 /* ---------- 화면 ---------- */
 function showScreen(name){
-  const ids = { home:'screenHome', quiz:'screenQuiz', done:'screenDone', review:'screenReview', album:'screenAlbum' };
+  const ids = { home:'screenHome', quiz:'screenQuiz', done:'screenDone', review:'screenReview', album:'screenAlbum', book:'screenBook' };
   Object.keys(ids).forEach(function(k){
     const el = $(ids[k]);
     if(el) el.classList.toggle('on', k === name);
@@ -2558,7 +3229,7 @@ function makeApi(q){
     advance: function(){ ST.locked = false; advance(); },
     good: function(el){ goodAnswer(q, el, q.answer); },
     oops: function(el){ oopsAnswer(q, el); },
-    setOptions: function(list, cls){ q.options = list; renderOptions(q, cls); },
+    setOptions: function(list, cls){ if(ST.q !== q) return; q.options = list; renderOptions(q, cls); },
     setCheck: function(fn){ q.check = fn; },
     clearHint: function(){ hideTino(); },
     save: function(){}
@@ -2576,6 +3247,7 @@ function submit(value, el, q){
 }
 
 function goodAnswer(q, el, value){
+  if(ST.q !== q) return;
   stopIdle();
   const handled = (typeof q.afterCorrect === 'function') ? q.afterCorrect(q._api, value) : false;
   if(handled === true) return;
@@ -2595,6 +3267,7 @@ function goodAnswer(q, el, value){
 }
 
 function oopsAnswer(q, el){
+  if(ST.q !== q) return;
   SFX.oops();
   if(el){
     el.classList.add('bad');
@@ -2608,6 +3281,7 @@ function oopsAnswer(q, el){
   resetIdle(14000);
 }
 function markWrong(q){
+  if(ST.q && q !== ST.q) return;
   const r = ST.round;
   q.wrong = true;
   if(r && !r.base){
@@ -2702,6 +3376,8 @@ function endRound(){
   const r = ST.round;
   if(!r) return;
   if(r.exam){ finishRound(false); return; }
+  /* 워크북은 한 쪽을 끝내면 바로 다음 쪽으로 넘어가요 (복습은 자유 연습에서) */
+  if(r.book){ finishRound(false); return; }
   if(r.wrong.size > 0){
     showReviewScreen(r);
     return;
@@ -2722,7 +3398,7 @@ function startReview(){
   if(!base) return;
   const items = Array.from(base.wrong).map(function(i){ return base.items[i]; });
   items.forEach(function(q){ q.wrong = false; q.done = false; });
-  ST.round = { area: base.area, items: items, idx: 0, wrong: new Set(), review: true, base: base.base || base };
+  ST.round = { area: base.area, items: items, idx: 0, wrong: new Set(), review: true, base: base.base || base, book: base.book || null };
   showScreen('quiz');
   renderQuestion();
 }
@@ -2775,16 +3451,46 @@ function finishRound(skipped){
   }
 
   renderDone(st, stars, isNew, wrongCount, total, { exam: isExam, passed: passed, score: score });
+  if(base.book) markBookDone(base.book, total, score);
   showScreen('done');
   renderHome();
   if(passed){ SFX.fanfare(); confetti(26); }
   else { SFX.soft(); }
 }
 
+/* ---------- 워크북 쪽 완료 처리 ---------- */
+function markBookDone(page, total, score){
+  bookMarkDone(page);
+  store(BOOK_KEY.cur, String(page));
+  const p = parseInt(page, 10);
+  const perfect = (score === total);
+  const kick = $('doneKicker');
+  if(kick) kick.textContent = p + '쪽 완료!';
+  const stamp = $('bookStamp'), pg = $('bookStampPg');
+  if(stamp){
+    if(pg) pg.textContent = p + '쪽';
+    const starEl = stamp.querySelector('.bs-star');
+    if(starEl) starEl.innerHTML = svg(starArt(PAL.yellow), 34);
+    stamp.classList.remove('on'); void stamp.offsetWidth; stamp.classList.add('on');
+  }
+  const again = $('againBtn');
+  if(again) again.textContent = (p < BOOK_TOTAL) ? ('다음 쪽 · ' + (p+1) + '쪽') : '100쪽까지 다 했어요!';
+  const other = $('otherBtn');
+  if(other) other.textContent = '책장 보기';
+  const note = $('doneNote');
+  if(note){
+    note.innerHTML = '<b>' + p + '쪽</b> 도장을 찍었어요. ' +
+      (perfect ? '한 문제도 안 틀렸어요!' : (score + '문제를 맞혔어요. 다시 풀고 싶으면 책장에서 이 쪽을 눌러요.')) +
+      ((p < BOOK_TOTAL) ? '<br>다음은 <b>' + (p+1) + '쪽</b>이에요.' : '<br>100쪽을 모두 마쳤어요!');
+  }
+}
+
 /* ---------- 완료 화면 ---------- */
 let prizeTimer = null;
 function renderDone(st, stars, isNew, wrongCount, total, res){
   res = res || {};
+  const stampInit = $('bookStamp');
+  if(stampInit) stampInit.classList.remove('on');
   const exam = !!res.exam, passed = res.passed !== false;
   const score = (res.score != null) ? res.score : (total - wrongCount);
   $('doneKicker').textContent = exam
@@ -2833,6 +3539,7 @@ function renderDone(st, stars, isNew, wrongCount, total, res){
 
 /* ---------- 홈 ---------- */
 function renderHome(){
+  renderBookCta();
   const owned = ownedStickers().length;
   $('albumCount').textContent = owned;
   $('albumSub').textContent = owned ? (owned + '개 모았어요') : '모은 스티커를 봐요';
@@ -3013,7 +3720,11 @@ function renderParentPanel(){
     '<div class="panel-sec"><h3>오늘</h3><div class="stat-grid">' +
       '<div class="stat"><div class="k">푼 문제</div><div class="v">' + today.solved + '문제</div></div>' +
       '<div class="stat"><div class="k">맞힌 문제</div><div class="v">' + today.correct + '문제</div></div>' +
-    '</div></div>' +
+    '</div>' +
+    '<div class="prog-row"><span class="nm">소마셈 100쪽 워크북</span>' +
+      '<span class="bar"><i style="width:' + Math.max(0, Math.min(100, bookDoneCount())) + '%"></i></span>' +
+      '<span class="pc">' + bookDoneCount() + '/100쪽</span></div>' +
+    '</div>' +
     '<div class="panel-sec"><h3>한 판에 몇 문제?</h3><div class="seg" style="width:100%;justify-content:space-between">' +
       '<button data-pcount="5" aria-pressed="' + (ST.count===5) + '" style="flex:1">5문제</button>' +
       '<button data-pcount="10" aria-pressed="' + (ST.count===10) + '" style="flex:1">10문제</button>' +
@@ -3144,6 +3855,20 @@ function init(){
   if(examBtn) examBtn.addEventListener('click', function(){ SFX.tap(); startExam(); });
   const startBtn = $('startBtn');
   if(startBtn) startBtn.addEventListener('click', function(){ SFX.tap(); startRound('ten'); });
+  const bookCta = $('bookCta');
+  if(bookCta) bookCta.addEventListener('click', function(){ SFX.tap(); startBookPage(bookNextPage()); });
+  const bookShelfBtn = $('bookShelfBtn');
+  if(bookShelfBtn) bookShelfBtn.addEventListener('click', function(){ SFX.tap(); openBookShelf(); });
+  const shelfBack = $('shelfBack');
+  if(shelfBack) shelfBack.addEventListener('click', function(){ showScreen('home'); renderHome(); });
+  const shelfList = $('shelfList');
+  if(shelfList) shelfList.addEventListener('click', function(e){
+    const card = e.target.closest('[data-page]');
+    if(!card) return;
+    SFX.tap();
+    startBookPage(card.getAttribute('data-page'));
+  });
+
   $('albumBtn').addEventListener('click', function(){ SFX.tap(); openAlbum(); });
   $('albumBtn2').addEventListener('click', function(){ SFX.tap(); openAlbum(); });
   $('albumBack').addEventListener('click', function(){ showScreen('home'); renderHome(); });
@@ -3174,12 +3899,25 @@ function init(){
     finishRound(true);
   });
   $('againBtn').addEventListener('click', function(){
-    const area = ST.round ? ST.round.area : ST.area;
+    const r = ST.round;
+    const area = r ? r.area : ST.area;
+    const bookPage = r ? (r.book || (r.base && r.base.book)) : null;
     clearTimeout(prizeTimer);
+    if(bookPage){
+      if(bookPage < BOOK_TOTAL) startBookPage(bookPage + 1);
+      else openBookShelf();
+      return;
+    }
     if(area && area.id === 'exam') startExam();
     else startRound(area ? area.id : 'ten');
   });
-  $('otherBtn').addEventListener('click', function(){ clearTimeout(prizeTimer); showScreen('home'); renderHome(); });
+  $('otherBtn').addEventListener('click', function(){
+    const r = ST.round;
+    const bookPage = r ? (r.book || (r.base && r.base.book)) : null;
+    clearTimeout(prizeTimer);
+    if(bookPage){ openBookShelf(); return; }
+    showScreen('home'); renderHome();
+  });
   $('doneAlbumBtn').addEventListener('click', function(){ clearTimeout(prizeTimer); openAlbum(); });
 
   const tinoArtEl = $('tinoArt');
