@@ -97,6 +97,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 @media (min-width:700px){.app{padding-left:24px;padding-right:24px}}
 /* 하단 버전 배지 — 태용님이 새로고침 후 새 버전인지 바로 확인용 */
 .ver-badge{display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:3px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-family:Pretendard,system-ui,sans-serif;font-size:.78rem;letter-spacing:.02em;opacity:.85;text-align:center}
+.ver-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px auto 0;padding:0 8px}
+.ver-row .ver-badge{margin:0}
+.ver-test{font-family:Pretendard,system-ui,sans-serif;font-size:.78rem;letter-spacing:.02em;padding:3px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer}
+.ver-test:active{transform:translateY(2px)}
 
 /* ---------- top bar ---------- */
 .topbar{display:flex;align-items:center;gap:10px;margin:2px 0 12px;min-height:60px}
@@ -489,7 +493,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <div class="app">
   <header class="topbar" id="topbar"></header>
   <main id="view"></main>
-  <div class="ver-badge" id="verbadge" aria-label="앱 버전">v1219-2 · 소리 클립 우선</div>
+  <div class="ver-row">
+    <div class="ver-badge" id="verbadge" aria-label="앱 버전">v1219-3 · WebAudio</div>
+    <button class="ver-test" type="button" data-act="sound-test" aria-label="소리 테스트">🔊 소리 테스트</button>
+  </div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2083,10 +2090,49 @@ const speechClipSrc = (text) => {
 const findClip = speechClipSrc;   // 클립 찾기 별칭
 /* 클립은 1.0배속 원음이다. '천천히 듣기'(rate < 0.85)는 0.72배속으로 천천히 들려준다 */
 const clipRate = (rate) => { const r = Number(rate) || 1; return r < 0.85 ? 0.72 : Math.max(0.85, Math.min(1.5, r)); };
+/* Web Audio API 직접 디코딩 재생(1순위) — HTMLAudioElement(Android MediaPlayer)를 거치지 않고
+   크롬 내장 디코더로 PCM 을 만들어 바로 스피커로 보낸다. 한 번 디코딩한 AudioBuffer 는 캐시해
+   다시 누를 때 0ms 로 재생한다. */
+const CLIP_BUFFERS = new Map();    // data URI -> AudioBuffer
+const CLIP_DECODING = new Map();   // data URI -> Promise<AudioBuffer>
+function clipDataToArrayBuffer(uri) {
+  const s = String(uri || '');
+  const i = s.indexOf(',');
+  const b64 = i >= 0 ? s.slice(i + 1) : s;
+  const bin = atob(b64);
+  const n = bin.length;
+  const bytes = new Uint8Array(n);
+  for (let k = 0; k < n; k++) bytes[k] = bin.charCodeAt(k);
+  return bytes.buffer;
+}
+function decodeClipBuffer(src) {
+  const cached = CLIP_BUFFERS.get(src);
+  if (cached) return Promise.resolve(cached);
+  const pending = CLIP_DECODING.get(src);
+  if (pending) return pending;
+  const ctx = actx();
+  if (!ctx || typeof ctx.decodeAudioData !== 'function') return Promise.reject(new Error('no-decodeAudioData'));
+  const ab = clipDataToArrayBuffer(src);
+  const p = new Promise((resolve, reject) => {
+    let settled = false;
+    const ok = buf => {
+      if (settled) return; settled = true; CLIP_DECODING.delete(src);
+      if (buf && buf.length > 0) { CLIP_BUFFERS.set(src, buf); resolve(buf); }
+      else reject(new Error('empty-buffer'));
+    };
+    const bad = err => { if (settled) return; settled = true; CLIP_DECODING.delete(src); reject(err || new Error('decode-failed')); };
+    try {
+      const ret = ctx.decodeAudioData(ab, ok, bad);
+      if (ret && typeof ret.then === 'function') ret.then(ok, bad);
+    } catch (e) { bad(e); }
+  });
+  CLIP_DECODING.set(src, p);
+  return p;
+}
 const TTS = {
   supported: (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'),
   voices: [], seq: 0, busy: false, timer: 0, startTimer: 0, clipTimer: 0, canceledAt: 0,
-  audioEl: null, playToken: 0, curUtter: null, lastError: '',
+  audioEl: null, playToken: 0, curUtter: null, lastError: '', lastPath: '', _src: null,
   load() { if (!this.supported) return; try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; } },
   voiceFor(lang) {
     const tag = String(lang || 'en-US').toLowerCase().replace('_', '-');
@@ -2105,6 +2151,7 @@ const TTS = {
     if (this.supported) { try { speechActive = speechActive || !!(window.speechSynthesis.speaking || window.speechSynthesis.pending); } catch (e) { } }
     if (speechActive) { try { window.speechSynthesis.cancel(); } catch (e) { } }
     if (this.audioEl) { try { this.audioEl.pause(); } catch (e) { } }
+    this._stopSrc();
     this.playToken++;
     this.busy = false; this.curUtter = null;
     if (speechActive) this.canceledAt = Date.now();
@@ -2123,10 +2170,10 @@ const TTS = {
     this.timer = setTimeout(() => this._speak(id, text, lang, rate, cb), gap);
   },
   /* speechSynthesis 전용 — 클립이 없는 문장(한국어 칭찬 등)만 여기로 온다 */
-  _speak(id, text, lang, rate, cb) {
+  _speak(id, text, lang, rate, cb, raw) {
     if (id !== this.seq) return;
     if (!soundOn()) { if (cb) cb(); return; }
-    if (speechClipSrc(text)) { this._clip(id, text, rate, cb); return; }
+    if (!raw && speechClipSrc(text)) { this._clip(id, text, rate, cb); return; }
     if (!this.supported) { if (cb) cb(); return; }
     const synth = window.speechSynthesis;
     if (!this.voices.length) this.load();
@@ -2164,15 +2211,18 @@ const TTS = {
   },
   /* 내장 클립을 하나의 Audio 요소(this.audioEl)로 재생한다. 같은 요소를 다시 쓰면 모바일 크롬에서
      연속 재생(onended → 다음 클립)에도 사용자 제스처 권한이 유지된다. */
+  _stopSrc() {
+    if (this._src) { const n = this._src; this._src = null; try { n.onended = null; n.stop(); } catch (e) { } }
+  },
+  /* 내장 클립 재생 — 1순위 Web Audio API(decodeAudioData → AudioBufferSourceNode, playbackRate 배속).
+     안드로이드 태블릿 크롬은 HTMLAudioElement(data:audio/mpeg) 재생이 무음으로 실패하는 경우가 있어
+     크롬 내장 디코더로 직접 PCM 을 내보낸다. AudioContext/decodeAudioData 가 없거나 실패할 때만
+     HTMLAudioElement 로, 그마저 실패하면 speechSynthesis 로 폴백한다. */
   _clip(id, text, rate, cb) {
     if (id !== this.seq) return;
     if (!soundOn()) { if (cb) cb(); return; }
     const src = speechClipSrc(text);
     if (!src) { if (cb) cb(); return; }   // 녹음 조각이 없는 문장은 조용히 넘어간다
-    let a = this.audioEl;
-    if (!a) {
-      try { a = new Audio(); a.preload = 'auto'; this.audioEl = a; } catch (e) { if (cb) cb(); return; }
-    }
     clearTimeout(this.clipTimer);
     const token = ++this.playToken;
     let fin = false;
@@ -2183,28 +2233,76 @@ const TTS = {
       this.busy = false;
       if (cb) cb();
     };
+    this.busy = true;
+    const r = clipRate(rate);
+    const htmlFallback = (why) => {
+      if (why) this.lastError = why;
+      if (token !== this.playToken || id !== this.seq) return;
+      this._clipHtml(src, text, r, token, id, done);
+    };
+    const ctx = actx();
+    if (ctx && typeof ctx.decodeAudioData === 'function') {
+      resumeAudio();   // 클릭 제스처 안에서 반드시 먼저 AudioContext 를 깨운다
+      decodeClipBuffer(src).then(buf => {
+        if (token !== this.playToken || id !== this.seq) return;
+        try {
+          if (ctx.state === 'suspended' && ctx.resume) { const pr = ctx.resume(); if (pr && pr.catch) pr.catch(() => { }); }
+        } catch (e) { }
+        try {
+          this._stopSrc();
+          const node = ctx.createBufferSource();
+          const gain = ctx.createGain();
+          gain.gain.value = 1;
+          node.buffer = buf;
+          node.playbackRate.value = r;
+          node.connect(gain); gain.connect(ctx.destination);
+          node.onended = () => { if (this._src === node) this._src = null; done(); };
+          this._src = node;
+          node.start(0);
+          this.lastPath = 'webaudio';
+          this.clipTimer = setTimeout(done, Math.min(16000, 1400 + (buf.duration / Math.max(r, 0.4)) * 1000 + 250));
+        } catch (e) {
+          htmlFallback('wa-start:' + (e && e.name || e));
+        }
+      }, err => htmlFallback('wa-decode:' + (err && (err.name || err.message) || err)));
+      return;
+    }
+    htmlFallback('no-webaudio');
+  },
+  /* HTMLAudioElement 폴백 — a.currentTime = 0 동기 세팅은 안드로이드에서 무음·멈춤을 일으키므로 쓰지 않는다 */
+  _clipHtml(src, text, r, token, id, done) {
+    if (token !== this.playToken || id !== this.seq) return;
+    let a = this.audioEl;
+    if (!a) {
+      try { a = new Audio(); a.preload = 'auto'; this.audioEl = a; } catch (e) { this._clipSpeech(token, id, text, r, done); return; }
+    }
+    const fail = (why) => {
+      if (token !== this.playToken || id !== this.seq) return;
+      this.lastError = why;
+      this._clipSpeech(token, id, text, r, done);
+    };
     try {
       a.onended = null; a.onerror = null;
       try { a.pause(); } catch (e) { }
       a.src = src;
-      try { a.currentTime = 0; } catch (e) { }
-      a.playbackRate = clipRate(rate);
+      a.playbackRate = r;
       try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { }
-      a.onended = done;
-      a.onerror = done;
-      this.busy = true;
+      a.onended = () => done();
+      a.onerror = () => fail('htmlaudio-error');
       let pr = null;
-      try { pr = a.play(); } catch (e) { warnNoSound(); done(); return; }
-      if (pr && pr.then) {
-        pr.then(() => { }, () => {
-          /* 끊겨서 취소된 이전 재생의 거부는 무시한다. 정말 막힌 재생이면 안내하고 다음으로 넘어간다 */
-          if (token !== this.playToken || id !== this.seq) return;
-          warnNoSound(); done();
-        });
-      }
-      this.clipTimer = setTimeout(() => { if (token === this.playToken && id === this.seq) done(); },
-        Math.min(16000, 1400 + (String(text).length + 4) * 320 / Math.max(a.playbackRate, 0.4)));
-    } catch (e) { done(); }
+      try { pr = a.play(); } catch (e) { fail('htmlaudio-throw:' + (e && e.name || e)); return; }
+      this.lastPath = 'htmlaudio';
+      if (pr && pr.then) pr.then(() => { }, () => fail('htmlaudio-blocked'));
+      clearTimeout(this.clipTimer);
+      this.clipTimer = setTimeout(done, Math.min(16000, 1400 + (String(text).length + 4) * 320 / Math.max(a.playbackRate, 0.4)));
+    } catch (e) { fail('htmlaudio-ex:' + (e && e.name || e)); }
+  },
+  /* 마지막 폴백 — speechSynthesis 로 같은 글자를 읽는다 */
+  _clipSpeech(token, id, text, r, done) {
+    if (token !== this.playToken || id !== this.seq) return;
+    if (!this.supported) { done(); return; }
+    this.lastPath = 'speech';
+    try { this._speak(id, text, 'en-US', r, done, true); } catch (e) { done(); }
   }
 };
 if (TTS.supported) {
@@ -2306,11 +2404,65 @@ function confetti() {
   }
 }
 let toastTimer = null;
-function toast(msg) {
+function toast(msg, ms) {
   toastEl.textContent = msg;
   toastEl.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toastEl.classList.remove('on'), 2000);
+  toastTimer = setTimeout(() => toastEl.classList.remove('on'), ms || 2000);
+}
+/* 듣기 버튼을 눌렀는데 소리 설정이 꺼져 있으면 조용히 무시하지 않고 자동으로 켠다 */
+const LISTEN_ACTS = ['word-say', 'word-slow', 'word-split', 'say-word', 'say-slow', 'tap-first', 'tap-second', 'trace-say', 'trace-slow', 'replay', 'replay-slow', 'chant-line', 'chant-all', 'chant-slow'];
+function ensureSoundForTap() {
+  if (soundOn()) return;
+  LS.set('set.sound', '1');
+  renderTopbar();
+  toast('소리를 켰어요 🔊');
+  resumeAudio();
+}
+/* 🔊 소리 테스트 — AudioContext 비프음(도-미-솔)과 단어 클립을 실제 재생 경로로 틀어 보고
+   어떤 경로(WebAudio / HTMLAudio / 오류)로 재생됐는지 토스트 한 줄로 알려준다 */
+async function soundTest() {
+  if (!soundOn()) { LS.set('set.sound', '1'); renderTopbar(); }
+  const a = actx();
+  if (!a) { toast('소리 점검: AudioContext 없음 · 크롬에서 열어 주세요', 5000); return; }
+  resumeAudio();
+  try { if (a.state === 'suspended' && a.resume) await a.resume(); } catch (e) { }
+  const parts = [];
+  /* 1) 짧은 도-미-솔 차임 */
+  [523.25, 659.25, 783.99].forEach((f, i) => tone(f, i * 0.16, 0.24, 'sine', 0.12));
+  parts.push('비프 ' + a.state);
+  /* 2) 단어 클립을 Web Audio 직접 디코딩으로 재생 (apple 클립이 있으면 apple, 없으면 cake) */
+  const wordName = speechClipSrc('apple') ? 'apple' : 'cake';
+  const src = speechClipSrc(wordName);
+  if (!src) { toast('소리 점검 · ' + parts.join(' · ') + ' · 클립 없음', 5000); return; }
+  try {
+    const buf = await decodeClipBuffer(src);
+    if (a.state === 'suspended' && a.resume) { try { await a.resume(); } catch (e) { } }
+    const node = a.createBufferSource();
+    node.buffer = buf;
+    node.playbackRate.value = 1;
+    node.connect(a.destination);
+    node.start(0);
+    TTS.lastPath = 'webaudio';
+    parts.push('WebAudio ' + wordName + ' OK(' + buf.duration.toFixed(2) + '초)');
+  } catch (e) {
+    const en = (e && (e.name || e.message)) || String(e);
+    parts.push('WebAudio 실패:' + en);
+    TTS.lastError = 'sound-test:' + en;
+    const htmlOk = await new Promise(resolve => {
+      try {
+        const el = new Audio(); el.preload = 'auto'; el.src = src;
+        const tm = setTimeout(() => resolve(false), 1500);
+        const pr = el.play();
+        if (pr && pr.then) pr.then(() => { clearTimeout(tm); resolve(true); }, () => { clearTimeout(tm); resolve(false); });
+        else resolve(true);
+      } catch (err) { resolve(false); }
+    });
+    parts.push(htmlOk ? 'HTMLAudio OK' : 'HTMLAudio 실패');
+  }
+  const msg = '재생 시도 완료 · ' + parts.join(' · ') + ' (소리 안 들리면 태블릿 볼륨·블루투스 확인)';
+  try { console.log('[sound-test] ' + msg + ' | ctx=' + a.state + ' path=' + TTS.lastPath + ' err=' + TTS.lastError); } catch (e) { }
+  toast(msg, 5000);
 }
 
 /* ---------------- icons ---------------- */
@@ -3387,7 +3539,9 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]');
   if (!t) return;
   const act = t.dataset.act;
+  if (LISTEN_ACTS.indexOf(act) > -1) ensureSoundForTap();
   switch (act) {
+    case 'sound-test': soundTest(); break;
     case 'sound': {
       LS.set('set.sound', soundOn() ? '0' : '1');
       if (soundOn()) chime('tap');
@@ -3959,6 +4113,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-wb]');
   if (!t) return;
   const act = t.dataset.wb;
+  if (act === 'say' || act === 'slow' || act === 'split') ensureSoundForTap();
   const task = state.wb ? wbTask() : null;
   switch (act) {
     case 'exit': go('home'); break;
