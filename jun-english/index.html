@@ -2150,7 +2150,7 @@ const TTS = {
       else { if (err === 'not-allowed') warnNoSound(); finish(); }
     };
     /* 시작조차 못 하면(엔진 없음·무응답) 2.2초 뒤 끊고 클립으로 대신한다 */
-    this.startTimer = setTimeout(() => { if (!started && !fin) { try { synth.cancel(); } catch (e) { } toClip(true); } }, 2200);
+    this.startTimer = setTimeout(() => { if (!started && !fin) { try { synth.cancel(); } catch (e) { } if (speechClipSrc(text)) toClip(true); else finish(); } }, 2200);
     watch = setTimeout(finish, Math.max(3700, Math.min(16000, 1100 + String(text).length * 240 / Math.max(u.rate, 0.4))));
     this.curUtter = u;   // 크롬이 발화 객체를 가비지 컬렉션 하지 않도록 붙잡아 둔다
     this.busy = true;
