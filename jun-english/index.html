@@ -95,6 +95,8 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .scene svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,720px);height:auto;opacity:.95}
 .app{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px calc(34px + env(safe-area-inset-bottom))}
 @media (min-width:700px){.app{padding-left:24px;padding-right:24px}}
+/* 하단 버전 배지 — 태용님이 새로고침 후 새 버전인지 바로 확인용 */
+.ver-badge{display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:3px 12px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-family:Pretendard,system-ui,sans-serif;font-size:.78rem;letter-spacing:.02em;opacity:.85;text-align:center}
 
 /* ---------- top bar ---------- */
 .topbar{display:flex;align-items:center;gap:10px;margin:2px 0 12px;min-height:60px}
@@ -487,6 +489,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 <div class="app">
   <header class="topbar" id="topbar"></header>
   <main id="view"></main>
+  <div class="ver-badge" id="verbadge" aria-label="앱 버전">v1219-2 · 소리 클립 우선</div>
 </div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2063,7 +2066,9 @@ const SPEECH_CLIPS = {
 const ONSET_TEXT_TO_KEY = (() => { const m = {}; Object.keys(ONSET_SAY).forEach(k => { if (!m[ONSET_SAY[k]]) m[ONSET_SAY[k]] = k; }); return m; })();
 
 /* ---------------- speech ---------------- */
-/* speechSynthesis 를 못 쓰는 곳(피클 인앱 웹뷰 등)에서는 미리 녹음한 클립으로 대신 읽는다 */
+/* 내장 MP3 클립(단어 61·첫소리 39·알파벳 26·챈트 19줄·안내 1)이 있는 말은 speechSynthesis 를
+   거치지 않고 클립(Audio)을 1순위로 곧바로 재생한다. 클립이 없는 한국어 칭찬 문장 등만
+   speechSynthesis 로 읽는다(안드로이드 크롬에서 음성 엔진이 무음이어도 클립은 그대로 들린다). */
 const speechClipSrc = (text) => {
   const t = String(text == null ? '' : text).trim();
   if (!t) return null;
@@ -2075,10 +2080,13 @@ const speechClipSrc = (text) => {
   if (t === 'Match the first sound with the picture.') return SPEECH_CLIPS['s:match'] || null;
   return null;
 };
+const findClip = speechClipSrc;   // 클립 찾기 별칭
+/* 클립은 1.0배속 원음이다. '천천히 듣기'(rate < 0.85)는 0.72배속으로 천천히 들려준다 */
+const clipRate = (rate) => { const r = Number(rate) || 1; return r < 0.85 ? 0.72 : Math.max(0.85, Math.min(1.5, r)); };
 const TTS = {
   supported: (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'),
-  clipMode: false,          // 브라우저 음성이 실제로 안 되면 true — 클립으로 재생
-  voices: [], seq: 0, busy: false, timer: 0, startTimer: 0, canceledAt: 0, audioEl: null, curUtter: null, lastError: '',
+  voices: [], seq: 0, busy: false, timer: 0, startTimer: 0, clipTimer: 0, canceledAt: 0,
+  audioEl: null, playToken: 0, curUtter: null, lastError: '',
   load() { if (!this.supported) return; try { this.voices = window.speechSynthesis.getVoices() || []; } catch (e) { this.voices = []; } },
   voiceFor(lang) {
     const tag = String(lang || 'en-US').toLowerCase().replace('_', '-');
@@ -2087,32 +2095,39 @@ const TTS = {
     if (!list.length) return null;
     return list.find(v => String(v.lang || '').toLowerCase().replace('_', '-') === tag) || list[0];
   },
-  /* 새 소리를 내기 전에 이전 소리를 끊는다. cancel() 직후 같은 tick 에서 부른 speak() 는
-     크롬(특히 안드로이드)이 통째로 삼키므로, 끊었으면 110ms 뒤에 읽는다. */
+  /* 새 소리를 내기 전에 이전 소리를 끊는다. 클립은 이 호출 뒤 곧바로(같은 호출 스택에서) 재생하고,
+     speechSynthesis 는 cancel() 직후 같은 tick 에 부른 speak() 를 크롬(특히 안드로이드)이
+     통째로 삼키므로, 끊었으면 110ms 뒤에 읽는다. */
   begin() {
     this.seq++;
-    clearTimeout(this.timer); clearTimeout(this.startTimer);
-    let active = this.busy;
-    if (this.supported) { try { active = active || !!window.speechSynthesis.speaking || !!window.speechSynthesis.pending; } catch (e) { } }
-    if (active) { try { window.speechSynthesis.cancel(); } catch (e) { } }
-    if (this.audioEl) { try { this.audioEl.pause(); } catch (e) { } this.audioEl = null; }
+    clearTimeout(this.timer); clearTimeout(this.startTimer); clearTimeout(this.clipTimer);
+    let speechActive = !!this.curUtter;
+    if (this.supported) { try { speechActive = speechActive || !!(window.speechSynthesis.speaking || window.speechSynthesis.pending); } catch (e) { } }
+    if (speechActive) { try { window.speechSynthesis.cancel(); } catch (e) { } }
+    if (this.audioEl) { try { this.audioEl.pause(); } catch (e) { } }
+    this.playToken++;
     this.busy = false; this.curUtter = null;
-    if (active) this.canceledAt = Date.now();
+    if (speechActive) this.canceledAt = Date.now();
     return this.seq;
   },
   stop() { this.begin(); },
   say(text, lang, rate, cb) {
     if (!soundOn()) { if (cb) cb(); return; }
-    if (!this.supported && !speechClipSrc(text)) { warnNoSound(); if (cb) cb(); return; }
+    const src = speechClipSrc(text);
+    if (!src && !this.supported) { warnNoSound(); if (cb) cb(); return; }
     const id = this.begin();
+    /* 클립이 있으면 setTimeout 없이 지금 바로(클릭 핸들러와 같은 스택에서) 재생한다 */
+    if (src) { this._clip(id, text, rate, cb); return; }
     const gap = Math.max(0, 110 - (Date.now() - this.canceledAt));
     clearTimeout(this.timer);
     this.timer = setTimeout(() => this._speak(id, text, lang, rate, cb), gap);
   },
+  /* speechSynthesis 전용 — 클립이 없는 문장(한국어 칭찬 등)만 여기로 온다 */
   _speak(id, text, lang, rate, cb) {
     if (id !== this.seq) return;
     if (!soundOn()) { if (cb) cb(); return; }
-    if (!this.supported || this.clipMode) { this._clip(id, text, rate, cb); return; }
+    if (speechClipSrc(text)) { this._clip(id, text, rate, cb); return; }
+    if (!this.supported) { if (cb) cb(); return; }
     const synth = window.speechSynthesis;
     if (!this.voices.length) this.load();
     let u;
@@ -2122,21 +2137,14 @@ const TTS = {
       u.rate = Math.max(0.4, Number(rate) || 1);
       u.pitch = 1.06; u.volume = 1;
       const v = this.voiceFor(u.lang); if (v) u.voice = v;
-    } catch (e) { this.clipMode = true; this._clip(id, text, rate, cb); return; }
+    } catch (e) { this.lastError = 'construct'; if (cb) cb(); return; }
     let fin = false, started = false, watch = 0;
     const finish = () => {
       if (fin) return; fin = true;
       clearTimeout(this.startTimer); clearTimeout(watch);
-      if (id === this.seq) { this.busy = false; if (this.curUtter === u) this.curUtter = null; }
+      if (id !== this.seq) return;
+      this.busy = false; if (this.curUtter === u) this.curUtter = null;
       if (cb) cb();
-    };
-    const toClip = (permanent) => {
-      if (fin) return; fin = true;
-      clearTimeout(this.startTimer); clearTimeout(watch);
-      if (id === this.seq) { this.busy = false; if (this.curUtter === u) this.curUtter = null; }
-      if (permanent) this.clipMode = true;
-      if (id === this.seq && speechClipSrc(text)) this._clip(id, text, rate, cb);
-      else if (cb) cb();
     };
     u.onstart = () => { started = true; clearTimeout(this.startTimer); if (id === this.seq) this.busy = true; };
     u.onend = finish;
@@ -2144,48 +2152,66 @@ const TTS = {
       const err = (ev && ev.error) || '';
       if (err === 'interrupted' || err === 'canceled') { finish(); return; }
       this.lastError = err;
-      /* 사용자 터치가 없어 막힌 것(not-allowed)은 이번만 클립으로 대신하고,
-         엔진 자체가 안 되는 오류면 앞으로는 클립으로 읽는다 */
-      if (speechClipSrc(text)) toClip(err !== 'not-allowed');
-      else { if (err === 'not-allowed') warnNoSound(); finish(); }
+      if (err === 'not-allowed') warnNoSound();
+      finish();   // 음성 실패는 이 문장만 넘기고, 다음 클립 재생에는 영향을 주지 않는다
     };
-    /* 시작조차 못 하면(엔진 없음·무응답) 2.2초 뒤 끊고 클립으로 대신한다 */
-    this.startTimer = setTimeout(() => { if (!started && !fin) { try { synth.cancel(); } catch (e) { } if (speechClipSrc(text)) toClip(true); else finish(); } }, 2200);
-    watch = setTimeout(finish, Math.max(3700, Math.min(16000, 1100 + String(text).length * 240 / Math.max(u.rate, 0.4))));
+    /* 시작조차 못 하면(엔진 없음·무응답) 2.2초 뒤 끊고 다음으로 넘어간다 */
+    this.startTimer = setTimeout(() => { if (!started && !fin) { try { synth.cancel(); } catch (e) { } finish(); } }, 2200);
+    watch = setTimeout(finish, Math.min(16000, Math.max(1800, 1100 + String(text).length * 260 / Math.max(u.rate, 0.4))));
     this.curUtter = u;   // 크롬이 발화 객체를 가비지 컬렉션 하지 않도록 붙잡아 둔다
     this.busy = true;
-    try { synth.speak(u); } catch (e) { toClip(true); }
+    try { synth.speak(u); } catch (e) { finish(); }
   },
+  /* 내장 클립을 하나의 Audio 요소(this.audioEl)로 재생한다. 같은 요소를 다시 쓰면 모바일 크롬에서
+     연속 재생(onended → 다음 클립)에도 사용자 제스처 권한이 유지된다. */
   _clip(id, text, rate, cb) {
     if (id !== this.seq) return;
     if (!soundOn()) { if (cb) cb(); return; }
     const src = speechClipSrc(text);
-    if (!src) { if (cb) cb(); return; }   // 녹음 조각이 없는 한국어 문장 등은 조용히 넘어간다
+    if (!src) { if (cb) cb(); return; }   // 녹음 조각이 없는 문장은 조용히 넘어간다
+    let a = this.audioEl;
+    if (!a) {
+      try { a = new Audio(); a.preload = 'auto'; this.audioEl = a; } catch (e) { if (cb) cb(); return; }
+    }
+    clearTimeout(this.clipTimer);
+    const token = ++this.playToken;
+    let fin = false;
+    const done = () => {
+      if (fin) return; fin = true;
+      clearTimeout(this.clipTimer);
+      if (token !== this.playToken || id !== this.seq) return;
+      this.busy = false;
+      if (cb) cb();
+    };
     try {
-      if (this.audioEl) { try { this.audioEl.pause(); } catch (e) { } }
-      const a = new Audio(src);
-      a.playbackRate = Math.max(0.5, Math.min(1.5, Number(rate) || 1));
+      a.onended = null; a.onerror = null;
+      try { a.pause(); } catch (e) { }
+      a.src = src;
+      try { a.currentTime = 0; } catch (e) { }
+      a.playbackRate = clipRate(rate);
       try { a.preservesPitch = true; a.webkitPreservesPitch = true; } catch (e) { }
-      this.audioEl = a;
-      let fin = false;
-      const done = () => {
-        if (fin) return; fin = true;
-        if (id === this.seq && this.audioEl === a) { this.audioEl = null; this.busy = false; }
-        if (cb) cb();
-      };
-      a.onended = done; a.onerror = done;
+      a.onended = done;
+      a.onerror = done;
       this.busy = true;
-      const pr = a.play();
-      if (pr && pr.catch) pr.catch(() => { warnNoSound(); done(); });
-      setTimeout(done, Math.min(16000, 1600 + (String(text).length + 4) * 320 / Math.max(a.playbackRate, 0.4)));
-    } catch (e) { if (cb) cb(); }
+      let pr = null;
+      try { pr = a.play(); } catch (e) { warnNoSound(); done(); return; }
+      if (pr && pr.then) {
+        pr.then(() => { }, () => {
+          /* 끊겨서 취소된 이전 재생의 거부는 무시한다. 정말 막힌 재생이면 안내하고 다음으로 넘어간다 */
+          if (token !== this.playToken || id !== this.seq) return;
+          warnNoSound(); done();
+        });
+      }
+      this.clipTimer = setTimeout(() => { if (token === this.playToken && id === this.seq) done(); },
+        Math.min(16000, 1400 + (String(text).length + 4) * 320 / Math.max(a.playbackRate, 0.4)));
+    } catch (e) { done(); }
   }
 };
 if (TTS.supported) {
   TTS.load();
   try { window.speechSynthesis.onvoiceschanged = () => TTS.load(); } catch (e) { }
   try { window.speechSynthesis.addEventListener('voiceschanged', () => TTS.load()); } catch (e) { }
-} else { TTS.clipMode = true; }
+}
 function saySeq(parts, cb) {
   if (!soundOn()) { if (cb) cb(); return; }
   if (!TTS.supported && !parts.some(p => speechClipSrc(p.t))) { warnNoSound(); if (cb) cb(); return; }
@@ -2195,10 +2221,17 @@ function saySeq(parts, cb) {
     if (id !== TTS.seq) return;
     if (i >= parts.length) { if (cb) cb(); return; }
     const p = parts[i++];
-    TTS._speak(id, p.t, p.l || 'en-US', p.r || 0.95, next);
+    const r = p.r || 0.95, l = p.l || 'en-US';
+    if (speechClipSrc(p.t)) {
+      /* 클립은 지금 이 호출 스택에서 곧바로 .play() — 첫 클립이 클릭 제스처를 그대로 이어받는다 */
+      TTS._clip(id, p.t, r, next);
+    } else {
+      const gap = Math.max(0, 110 - (Date.now() - TTS.canceledAt));
+      clearTimeout(TTS.timer);
+      TTS.timer = setTimeout(() => TTS._speak(id, p.t, l, r, next), gap);
+    }
   };
-  clearTimeout(TTS.timer);
-  TTS.timer = setTimeout(next, Math.max(0, 110 - (Date.now() - TTS.canceledAt)));
+  next();
 }
 const SLOW = 0.65, NORMAL = 1.0;
 let soundWarned = false;
@@ -2486,13 +2519,12 @@ function labClack() {
     setTimeout(() => stage.classList.add('flash'), 360);
   }
   chime('clack');
-  if (TTS.supported) {
-    setTimeout(() => saySeq([
-      { t: ONSET_SAY[p.first] || p.first, l: 'en-US', r: 0.7 },
-      { t: p.word, l: 'en-US', r: 0.5 },
-      { t: p.word, l: 'en-US', r: NORMAL }
-    ]), already ? 0 : 420);
-  } else toast('소리를 들을 수 없는 기기예요');
+  /* 클립은 클릭 핸들러와 같은 호출 스택에서 바로 재생한다(모바일 user activation 유지) */
+  saySeq([
+    { t: ONSET_SAY[p.first] || p.first, l: 'en-US', r: 0.7 },
+    { t: p.word, l: 'en-US', r: 0.5 },
+    { t: p.word, l: 'en-US', r: NORMAL }
+  ]);
   if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) { } }
   setTimeout(() => render(), already ? 0 : 720);
 }
@@ -3897,10 +3929,11 @@ function wbClack() {
   const stage = document.getElementById('labstage');
   if (stage && !already) { stage.classList.add('merging'); setTimeout(() => stage.classList.add('flash'), 340); }
   chime('clack');
-  if (!already) {
-    setTimeout(() => saySeq([{ t: ONSET_SAY[on] || on, l: 'en-US', r: 0.7 }, { t: word.en, l: 'en-US', r: 0.5 }, { t: word.en, l: 'en-US', r: NORMAL }]), 420);
-  } else {
+  if (already) {
     saySeq([{ t: word.en, l: 'en-US', r: NORMAL }]);
+  } else {
+    /* 클립은 클릭 핸들러와 같은 호출 스택에서 바로 재생한다(모바일 user activation 유지) */
+    saySeq([{ t: ONSET_SAY[on] || on, l: 'en-US', r: 0.7 }, { t: word.en, l: 'en-US', r: 0.5 }, { t: word.en, l: 'en-US', r: NORMAL }]);
   }
   setTimeout(() => render(), already ? 80 : 700);
 }
