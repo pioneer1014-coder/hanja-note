@@ -4536,7 +4536,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
         const strokes = (STROKE_DATA[it.c] || []).length;
         const note = seen ? '✓ 배웠어요 · 다시 보기 ›'
           : p ? '📖 배운 한자 · 원리 다시 보기 ›'
-            : (unlocked.has(it.c) ? '원리 옛 이야기 보기 ›' : '🔒 다음 급수 열면 공부해요 · 미리 보기 ›');
+            : (unlocked.has(it.c) ? '원리 옛 이야기 보기 ›' : '🔒 원리 옛 이야기 보기 ›');
         const wordsHtml = (m.words || []).map(w => `<b>${w.w}</b> ${escHtml(w.ko)} · ${escHtml(w.m)}`).join('<br>');
         return `
           <button type="button" class="dex-card ${learned ? 'learned' : ''} ${isWeak ? 'weak' : ''} ${unlocked.has(it.c) ? '' : 'locked'}" data-char="${it.c}" onclick="openOriginModal('${it.c}')">
