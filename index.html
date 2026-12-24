@@ -1035,6 +1035,321 @@
       .cert-stamp b { font-size: 13px; }
     }
 
+
+    /* ================= 2026-12 HANJA WORLD 업그레이드 ================= */
+    :root {
+      --mint: #3FB98F;
+      --mint-dark: #23795C;
+      --mint-soft: #E7F7F0;
+      --sky: #4A90D9;
+      --sky-soft: #E8F3FF;
+    }
+
+    /* --- 5탭 내비게이션 --- */
+    .nav-tabs { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .nav-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      min-height: 54px; padding: 6px 2px; font-size: 13px; line-height: 1.15; border-radius: 16px; min-width: 0;
+    }
+    .nav-tab .nav-emoji { font-size: 19px; line-height: 1; }
+    .nav-tab .nav-text { white-space: nowrap; }
+    @media (min-width: 700px) {
+      .nav-tab { flex-direction: row; gap: 6px; font-size: 16px; min-height: 48px; padding: 10px 8px; }
+    }
+
+    /* --- HANJA WORLD 헤더 스트립 --- */
+    .world-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #FFF6DC, #FFFDF6 55%, #EAF6FF);
+      border: 2px solid #F2DFAE; border-radius: 22px; padding: 10px 12px;
+      box-shadow: var(--shadow); color: #4A3A22;
+    }
+    .world-badge {
+      width: 50px; height: 50px; border-radius: 16px; flex-shrink: 0;
+      background: linear-gradient(145deg, #E5524E, #B72F2F); color: #FFF4E0;
+      display: grid; place-items: center; font-family: "Jua", sans-serif; font-size: 25px; font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .18), 0 4px 10px rgba(183, 47, 47, .25);
+    }
+    .world-main { min-width: 0; flex: 1; }
+    .world-title { font-family: "Jua", sans-serif; font-size: 18px; letter-spacing: .3px; color: #4A3A22; line-height: 1.15; }
+    .world-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: 12.5px; color: #7B6A4E; font-weight: 800; }
+    .day-pill {
+      background: linear-gradient(180deg, #FFD45C, #F5A623); color: #6B3E00; border-radius: 999px; padding: 3px 10px;
+      font-family: "Jua", sans-serif; font-size: 13px; box-shadow: 0 2px 0 rgba(0, 0, 0, .12);
+    }
+    .world-kid {
+      background: #FFFFFF; border: 2px solid #CFE3FA; border-radius: 14px; padding: 6px 10px; text-align: right;
+      font-size: 11.5px; color: #2F5E93; font-weight: 800; line-height: 1.35; flex-shrink: 0; margin-left: auto;
+    }
+    .world-kid b { display: block; font-family: "Jua", sans-serif; font-size: 14.5px; color: #1E4A7A; }
+    .world-kid .starline { color: #A96F00; font-weight: 800; white-space: nowrap; }
+
+    /* --- 오늘의 미니 미션 --- */
+    .mission-card {
+      background: #FFFDF7; border: 2px solid #F0E2C4; border-radius: 24px; padding: 14px 14px 15px;
+      box-shadow: var(--shadow); margin-bottom: 14px; color: #3A2E1E;
+    }
+    .mission-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .mission-title { font-family: "Jua", sans-serif; font-size: 21px; margin: 0; color: #3A2E1E; }
+    .mission-status {
+      border-radius: 999px; padding: 5px 12px; font-family: "Jua", sans-serif; font-size: 13.5px;
+      border: 2px solid #E9C46A; background: #FFF3C4; color: #7A5200; white-space: nowrap;
+    }
+    .mission-status.ready { background: #FFE08A; animation: pop .4s ease; }
+    .mission-status.done { background: #D9F3E4; border-color: #7AC7A0; color: #1F6B4A; }
+    .mission-sub { font-size: 13.5px; color: #7A6A52; margin: 6px 0 12px; line-height: 1.5; font-weight: 600; }
+    .mission-list { display: flex; flex-direction: column; gap: 8px; }
+    .mission-row {
+      display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; cursor: pointer;
+      background: #EFFAF4; border: 2px solid #BCE3D0; border-radius: 16px; padding: 8px 10px;
+      color: #255A44; font-family: inherit; min-height: 58px;
+    }
+    .mission-row:active { transform: scale(.99); }
+    .mission-row .m-icon {
+      width: 42px; height: 42px; border-radius: 12px; background: #FFFFFF; border: 1.5px solid #D5EDE0;
+      display: grid; place-items: center; font-size: 22px; flex-shrink: 0;
+    }
+    .mission-row .m-text { flex: 1; min-width: 0; }
+    .mission-row .m-no { display: block; font-size: 11.5px; color: #5E8E7A; font-weight: 800; }
+    .mission-row .m-name { display: block; font-family: "Jua", sans-serif; font-size: 16px; line-height: 1.25; }
+    .mission-row .m-state {
+      border-radius: 10px; padding: 6px 10px; font-family: "Jua", sans-serif; font-size: 13.5px;
+      background: #FFFFFF; color: #3C8E6B; border: 2px solid #9CD3B9; white-space: nowrap; flex-shrink: 0;
+    }
+    .mission-row.done { background: #E4F8EE; border-color: #6FC89C; }
+    .mission-row.done .m-state { background: #52BE8E; color: #FFFFFF; border-color: #2E9B6B; }
+    .stamp-box { margin-top: 12px; border: 2px dashed #A9C7E8; border-radius: 16px; background: #F5FAFF; padding: 12px; text-align: center; }
+    .stamp-btn {
+      width: 100%; min-height: 52px; border-radius: 14px; border: 2px solid #7FB3E6;
+      background: linear-gradient(180deg, #FFFFFF, #E8F3FF); color: #22598F; font-family: "Jua", sans-serif; font-size: 17px; cursor: pointer;
+    }
+    .stamp-btn:active { transform: scale(.98); }
+    .stamp-btn:disabled { opacity: .55; cursor: default; }
+    .stamp-done { display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: "Jua", sans-serif; font-size: 17px; color: #22598F; }
+    .stamp-mark {
+      display: inline-grid; place-items: center; width: 62px; height: 62px; border-radius: 50%;
+      border: 3px solid #E2554E; color: #E2554E; font-family: "Jua", sans-serif; font-size: 15px;
+      transform: rotate(-12deg); background: #FFF5F3;
+    }
+    .stamp-mark.pop { animation: stampPop .5s cubic-bezier(.2, 1.6, .4, 1); }
+    .gold-bonus {
+      margin-top: 10px; border-radius: 14px; border: 2px solid #EAD9AE; background: #FFF9EA; color: #8A7650;
+      padding: 10px 12px; font-weight: 700; font-size: 13.5px; line-height: 1.45;
+    }
+    .gold-bonus.earned { background: #FFF1C4; border-color: #E8B93A; color: #7A5200; font-weight: 800; animation: pop .5s ease; }
+    @keyframes stampPop { 0% { transform: scale(2.4) rotate(-32deg); opacity: 0; } 60% { transform: scale(.9) rotate(-12deg); opacity: 1; } 100% { transform: scale(1) rotate(-12deg); } }
+    @keyframes pop { 0% { transform: scale(.92); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
+
+    /* --- 축하 confetti / 토스트 --- */
+    .confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 140; overflow: hidden; }
+    .confetti-piece { position: absolute; top: -16px; width: 10px; height: 14px; border-radius: 3px; animation: confettiFall linear forwards; }
+    @keyframes confettiFall { to { transform: translateY(108vh) rotate(720deg); opacity: .85; } }
+    .celebrate-toast {
+      position: fixed; left: 50%; top: 14%; transform: translateX(-50%); z-index: 150; max-width: 92vw;
+      background: #FFF9E6; border: 3px solid #F3C24B; color: #6B4500; border-radius: 20px; padding: 14px 18px;
+      font-family: "Jua", sans-serif; font-size: 18px; text-align: center; box-shadow: 0 12px 30px rgba(60, 40, 0, .28);
+      animation: pop .35s ease; line-height: 1.4;
+    }
+
+    /* --- 한자 도감 원리 카드 --- */
+    .dex-tools { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
+    .filter-line { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .filter-label { font-size: 12px; font-weight: 800; color: var(--text-sub); margin-right: 2px; min-width: 30px; }
+    .dex-tools .filter-row { margin-bottom: 0; }
+    .dex-tools .filter-pill { min-height: 38px; padding: 7px 12px; font-size: 13px; }
+    .dex-search {
+      width: 100%; border: 2px solid var(--border); border-radius: 14px; padding: 11px 14px; font-size: 15px;
+      background: var(--card-soft); color: var(--text); font-family: "Pretendard", sans-serif; outline: none; min-height: 46px;
+    }
+    .dex-search:focus { border-color: var(--accent); }
+    .dex-count { font-size: 12.5px; color: var(--text-sub); margin: 4px 2px 10px; font-weight: 600; }
+    .dex-grid { grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .dex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .dex-card {
+      display: flex; align-items: stretch; gap: 12px; width: 100%; text-align: left; cursor: pointer;
+      background: #FFFDF8; border: 2px solid #EDE0C8; border-radius: 22px; padding: 12px; color: #33291B;
+      font-family: inherit; box-shadow: 0 3px 10px rgba(82, 63, 38, .06); min-height: 120px;
+    }
+    .dex-card:active { transform: scale(.99); }
+    .dex-card.learned { background: #EEFBF2; border-color: #6BBF8F; }
+    .dex-card.weak { border-color: #E05A5A; }
+    .dex-card.locked { background: #FAF6EE; }
+    .dex-tile, .origin-char, .origin-evo-box .v:not(.em):not(.parts), .origin-part .pc {
+      font-family: "Hahmlet", "Noto Serif CJK KR", "Nanum Myeongjo", "Batang", serif;
+    }
+    .dex-tile {
+      width: 90px; min-width: 90px; height: 90px; align-self: center; border-radius: 18px;
+      background: linear-gradient(160deg, #FFF8E3, #FFEFC2); border: 2.5px solid #F3CF6B;
+      display: grid; place-items: center; font-size: 56px; font-weight: 800; line-height: 1; color: #2B2118;
+    }
+    .dex-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; padding: 1px 0; }
+    .dex-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+    .dex-title { font-family: "Jua", sans-serif; font-size: 21px; line-height: 1.15; color: #33291B; }
+    .dex-check {
+      width: 30px; height: 30px; border-radius: 50%; background: #43B581; color: #FFFFFF; display: none;
+      place-items: center; font-size: 16px; font-weight: 900; flex-shrink: 0; margin-top: -2px;
+    }
+    .dex-card.learned .dex-check { display: grid; }
+    .dex-badges { display: flex; gap: 5px; flex-wrap: wrap; }
+    .dex-badge {
+      font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+      border: 1.5px solid #E6D7B6; background: #FFF8E8; color: #7A5B1E; white-space: nowrap;
+    }
+    .dex-badge.six-상형 { background: #E8F7E2; border-color: #9BD68A; color: #2E7A1D; }
+    .dex-badge.six-지사 { background: #FFF1DC; border-color: #F2BE75; color: #995B00; }
+    .dex-badge.six-회의 { background: #FFF5C9; border-color: #E8C84F; color: #7A5A00; }
+    .dex-badge.six-형성 { background: #E5F1FF; border-color: #95C2F2; color: #1E5C9E; }
+    .dex-badge.six-가차 { background: #F1E8FF; border-color: #C3A6EE; color: #5A3399; }
+    .dex-badge.red { background: #FFE5E5; border-color: #E05A5A; color: #B03030; }
+    .dex-words { font-size: 13.5px; line-height: 1.5; color: #4A3D2B; }
+    .dex-words b { color: #2B2118; font-weight: 800; }
+    .dex-open-note {
+      margin-top: 2px; display: flex; align-items: center; justify-content: center; border-radius: 12px;
+      padding: 8px 10px; background: #FFF8E8; border: 1.5px solid #E8D9B8;
+      font-family: "Jua", sans-serif; font-size: 14px; color: #7A5B1E;
+    }
+    .dex-card.learned .dex-open-note { background: #DFF6E8; border-color: #8FD0AC; color: #1F6B4A; }
+    .dex-empty { grid-column: 1 / -1; text-align: center; padding: 30px 10px; color: var(--text-sub); font-size: 15px; }
+
+    /* --- 원리 옛 이야기 모달 --- */
+    .origin-modal { align-items: flex-start; padding: 10px; }
+    .origin-sheet {
+      width: 100%; max-width: 560px; margin: 10px auto 34px; background: #FFFDF7; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 18px 50px rgba(20, 15, 5, .35); color: #33291B; border: 3px solid #FFFFFF;
+    }
+    .origin-top { background: linear-gradient(180deg, #CFE8FF, #E9F5FF 70%, #FFFDF7); padding: 12px 14px 16px; }
+    .origin-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: "Jua", sans-serif; font-size: 15px; color: #2B4A6B; }
+    .origin-close {
+      width: 44px; height: 44px; border-radius: 50%; border: none; background: #FFFFFF; color: #4A3A22;
+      font-size: 22px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); flex-shrink: 0;
+      display: grid; place-items: center;
+    }
+    .origin-charcard { display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 2.5px solid #7FB0E0; border-radius: 20px; padding: 8px 12px; margin-top: 8px; }
+    .origin-char { font-size: 82px; font-weight: 800; line-height: 1; min-width: 92px; text-align: center; }
+    .origin-chips { display: flex; flex-direction: column; gap: 8px; }
+    .origin-chip { display: flex; align-items: center; gap: 8px; font-size: 22px; font-weight: 800; }
+    .origin-chip .k { color: #FFFFFF; border-radius: 8px; padding: 2px 9px; font-family: "Jua", sans-serif; font-size: 16px; }
+    .origin-chip .k.eum { background: #E2554E; }
+    .origin-chip .k.hun { background: #4A86D8; }
+    .origin-body { padding: 14px 14px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .origin-figure { display: flex; align-items: center; gap: 10px; }
+    .origin-pic {
+      width: 96px; height: 96px; min-width: 96px; border-radius: 20px; background: #FFF7E0; border: 2.5px solid #F0C95B;
+      display: grid; place-items: center; font-size: 52px; overflow: hidden;
+    }
+    .origin-pic svg { width: 80px; height: 80px; }
+    .origin-bubble {
+      position: relative; flex: 1; min-width: 0; background: #FFFFFF; border: 2.5px solid #7FB0E0; border-radius: 18px;
+      padding: 11px 13px; font-size: 15.5px; font-weight: 800; line-height: 1.45; color: #2B4A6B;
+    }
+    .origin-bubble:before {
+      content: ""; position: absolute; left: -11px; top: 36px; width: 18px; height: 18px; background: #FFFFFF;
+      border-left: 2.5px solid #7FB0E0; border-bottom: 2.5px solid #7FB0E0; transform: rotate(45deg);
+    }
+    .origin-sec-label {
+      display: inline-flex; align-items: center; gap: 6px; background: #FFE58A; border-radius: 999px;
+      padding: 5px 12px; font-family: "Jua", sans-serif; font-size: 14.5px; color: #6B4A00;
+    }
+    .origin-evo { display: grid; grid-template-columns: 1fr 12px 1fr 12px 1fr; align-items: stretch; gap: 3px; margin-top: 8px; }
+    .origin-evo-box {
+      background: #FFFDF4; border: 2.5px solid #F0D27A; border-radius: 16px; padding: 8px 4px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+    }
+    .origin-evo-box .t { font-family: "Jua", sans-serif; font-size: 12.5px; color: #5A4620; white-space: nowrap; }
+    .origin-evo-box .s { font-size: 10.5px; color: #8A7650; line-height: 1.25; min-height: 24px; word-break: keep-all; }
+    .origin-evo-box .v { font-size: 30px; font-weight: 800; line-height: 1.15; }
+    .origin-evo-box .v.em { font-size: 34px; }
+    .origin-evo-box .v.parts { font-size: 19px; font-weight: 800; letter-spacing: -1px; white-space: nowrap; }
+    .origin-evo-box .v.parts.tiny { font-size: 15px; letter-spacing: -1.5px; }
+    .origin-evo-arrow { display: grid; place-items: center; color: #F08A3C; font-size: 15px; font-weight: 900; }
+    .origin-parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(136px, 1fr)); gap: 8px; margin-top: 8px; }
+    .origin-part { display: flex; align-items: center; gap: 9px; background: #FFFDF4; border: 2px solid #EAD9B6; border-radius: 16px; padding: 8px 9px; min-width: 0; }
+    .origin-part .pc {
+      width: 44px; height: 44px; min-width: 44px; border-radius: 12px; background: #E8F3FF; border: 2px solid #9EC5EC;
+      display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #1E4A7A;
+    }
+    .origin-part .pm { font-size: 14px; font-weight: 800; line-height: 1.25; display: block; }
+    .origin-part .pr { display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 800; border-radius: 999px; padding: 1px 8px; border: 1.5px solid; }
+    .origin-part .pr.뜻 { background: #E5F1FF; border-color: #7FB0E0; color: #1E5C9E; }
+    .origin-part .pr.소리 { background: #F1E8FF; border-color: #B79AE6; color: #5A3399; }
+    .origin-part .pr.모양 { background: #E8F7E2; border-color: #8ED07A; color: #2E7A1D; }
+    .origin-story { background: #FFF0F5; border: 2.5px solid #F3A9C4; border-radius: 18px; padding: 11px 13px; }
+    .origin-story .lbl { display: inline-block; background: #F9C7D9; color: #8E2F53; border-radius: 999px; padding: 3px 11px; font-family: "Jua", sans-serif; font-size: 13.5px; margin-bottom: 6px; }
+    .origin-story p { margin: 0; font-size: 15.5px; line-height: 1.6; font-weight: 700; color: #3A2A30; word-break: keep-all; }
+    .origin-antonym { margin-top: 8px; display: inline-block; background: #FFFFFF; border: 1.5px solid #F3A9C4; border-radius: 14px; padding: 5px 10px; font-size: 12.5px; font-weight: 800; color: #8E2F53; }
+    .origin-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .origin-tag { background: #F4EEDF; border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 800; color: #5A4620; }
+    .origin-tag b { color: #2B2118; }
+    .origin-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 2px; }
+    .origin-btn {
+      min-height: 52px; border-radius: 16px; border: none; font-family: "Jua", sans-serif; font-size: 17px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px;
+    }
+    .origin-btn.trace { background: #2A7FD4; color: #FFFFFF; box-shadow: 0 4px 0 #1D5FA5; }
+    .origin-btn.trace:active { transform: translateY(2px); box-shadow: 0 2px 0 #1D5FA5; }
+    .origin-btn.learned-toggle { background: #2E8E68; color: #FFFFFF; }
+    .origin-btn.learned-toggle.off { background: #FFF8E8; color: #6B4A00; border: 2px solid #E2C27A; }
+    .origin-btn.learned-toggle:active { transform: scale(.98); }
+
+    /* --- 한자 영상 탭 --- */
+    .video-hero { background: linear-gradient(160deg, #FFFDF6, #FFF5DE); border: 2px solid #F0DCAE; border-radius: 22px; padding: 15px; margin-bottom: 12px; color: #3A2E1E; }
+    .video-hero-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .video-hero h2 { font-family: "Jua", sans-serif; font-size: 22px; margin: 0; color: #3A2E1E; }
+    .video-count-badge {
+      background: linear-gradient(180deg, #FFD45C, #F5A623); color: #6B3E00; border-radius: 999px; padding: 5px 12px;
+      font-family: "Jua", sans-serif; font-size: 13.5px; border: 2px solid #E8B33A; white-space: nowrap;
+    }
+    .video-hero p { margin: 8px 0 0; font-size: 13.5px; line-height: 1.55; color: #7A6A52; font-weight: 600; }
+    .video-cats { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 4px; }
+    .video-cats .filter-pill { min-height: 42px; padding: 8px 13px; font-size: 14px; }
+    .video-note { font-size: 12.5px; color: var(--text-sub); margin: 6px 0 12px; line-height: 1.5; font-weight: 600; }
+    .video-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 680px) { .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .video-card { background: var(--card); border: 2px solid var(--border); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 14px rgba(82, 63, 38, .07); display: flex; flex-direction: column; }
+    .video-card.watched { border-color: #7AC7A0; }
+    .video-poster { position: relative; display: block; text-decoration: none; min-height: 152px; padding: 12px 14px 14px; color: #FFFFFF; overflow: hidden; }
+    .video-poster:before, .video-poster:after { content: ""; position: absolute; border-radius: 50%; background: rgba(255, 255, 255, .14); }
+    .video-poster:before { width: 150px; height: 150px; right: -46px; top: -56px; }
+    .video-poster:after { width: 90px; height: 90px; left: -28px; bottom: -40px; }
+    .video-em { position: absolute; right: 12px; bottom: 6px; font-size: 62px; opacity: .92; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .22)); pointer-events: none; }
+    .video-series { font-family: "Jua", sans-serif; font-size: 12.5px; background: rgba(0, 0, 0, .24); display: inline-block; border-radius: 999px; padding: 3px 9px; position: relative; z-index: 1; }
+    .video-ep { font-family: "Jua", sans-serif; font-size: 12.5px; background: rgba(255, 255, 255, .92); color: #5A3A00; display: inline-block; border-radius: 999px; padding: 2px 8px; margin-left: 4px; position: relative; z-index: 1; }
+    .video-p-title { position: relative; z-index: 1; margin-top: 8px; font-family: "Jua", sans-serif; font-size: 19px; line-height: 1.25; max-width: 76%; text-shadow: 0 2px 4px rgba(0, 0, 0, .28); word-break: keep-all; }
+    .video-card.watched .video-p-title { max-width: 64%; }
+    .video-play { position: absolute; left: 14px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .94); color: #2B2118; display: grid; place-items: center; font-size: 18px; z-index: 1; box-shadow: 0 3px 10px rgba(0, 0, 0, .25); }
+    .video-dur { position: absolute; right: 12px; bottom: 10px; background: rgba(0, 0, 0, .62); color: #FFFFFF; font-size: 12px; font-weight: 800; padding: 3px 7px; border-radius: 8px; z-index: 2; }
+    .video-watched-tag { display: none; position: absolute; right: 10px; top: 10px; z-index: 2; background: #3FB98F; color: #FFFFFF; font-size: 11.5px; font-weight: 800; border-radius: 999px; padding: 3px 8px; }
+    .video-card.watched .video-watched-tag { display: inline-block; }
+    .video-body { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .video-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--text-sub); flex-wrap: wrap; }
+    .video-ch { font-weight: 800; color: var(--text); }
+    .video-actions { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: auto; }
+    .video-btn {
+      min-height: 46px; border-radius: 13px; font-family: "Jua", sans-serif; font-size: 14px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; padding: 6px 6px;
+      text-align: center; line-height: 1.2; border: 2px solid transparent;
+    }
+    .video-btn.watch { background: #E5484D; color: #FFFFFF; border-color: #C5353A; }
+    .video-btn.done { background: #FFFFFF; color: #1F6B4A; border-color: #7AC7A0; }
+    .video-card.watched .video-btn.done { background: #3FB98F; color: #FFFFFF; border-color: #2A8F6E; }
+    .video-btn:active { transform: scale(.98); }
+
+    @media (max-width: 560px) {
+      .world-strip { padding: 10px 12px; gap: 8px; }
+      .world-main { flex: 1 1 120px; }
+      .world-kid { flex: 1 1 100%; margin-left: 0; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 6px 10px; flex-wrap: wrap; padding: 6px 10px; }
+      .world-kid b { display: inline; }
+    }
+    @media (max-width: 360px) {
+      .world-kid { font-size: 10.5px; }
+      .dex-tile { width: 78px; min-width: 78px; height: 78px; font-size: 48px; }
+    }
+
+    /* 터치 영역 44px 이상 보장 */
+    .btn, .btn-sm { min-height: 44px; }
+    .btn-sm { padding-top: 8px; padding-bottom: 8px; }
+    .kid-pill, .level-opt, .opt-btn, .parent-close, .parent-entry-btn { min-height: 44px; }
+    .theme-dot { width: 44px; height: 44px; }
   </style>
 </head>
 <body data-theme="pink">
@@ -1101,6 +1416,16 @@
         <button type="button" class="parent-entry-btn" id="parentModeBtn" onclick="openParentGate()" title="학부모 모드">🔒 학부모</button>
       </header>
 
+      <!-- HANJA WORLD 헤더 스트립 -->
+      <div class="world-strip" id="worldStrip">
+        <div class="world-badge">漢</div>
+        <div class="world-main">
+          <div class="world-title">HANJA WORLD</div>
+          <div class="world-sub">100일 보물섬 <span class="day-pill" id="worldDayPill">Day 1/100</span></div>
+        </div>
+        <div class="world-kid" id="worldKid"></div>
+      </div>
+
       <div id="unlockBanner" class="unlock-banner hidden">
         <span id="unlockText">🎉 축하해요! 다음 급수가 새로 열렸어요!</span>
         <div style="display:flex; gap:6px;">
@@ -1129,14 +1454,17 @@
       </div>
 
       <nav class="nav-tabs">
-        <button class="nav-tab active" data-tab="today" onclick="switchTab('today')">✏️ 오늘 공부</button>
-        <button class="nav-tab" data-tab="dex" onclick="switchTab('dex')">📚 한자 도감</button>
-        <button class="nav-tab" data-tab="exam" onclick="switchTab('exam')">🏆 모의평가</button>
-        <button class="nav-tab" data-tab="history" onclick="switchTab('history')">📝 기록</button>
+        <button class="nav-tab active" data-tab="today" onclick="switchTab('today')"><span class="nav-emoji">✏️</span><span class="nav-text">오늘 공부</span></button>
+        <button class="nav-tab" data-tab="dex" onclick="switchTab('dex')"><span class="nav-emoji">📚</span><span class="nav-text">한자 도감</span></button>
+        <button class="nav-tab" data-tab="video" onclick="switchTab('video')"><span class="nav-emoji">🎬</span><span class="nav-text">한자 영상</span></button>
+        <button class="nav-tab" data-tab="exam" onclick="switchTab('exam')"><span class="nav-emoji">🏆</span><span class="nav-text">모의평가</span></button>
+        <button class="nav-tab" data-tab="history" onclick="switchTab('history')"><span class="nav-emoji">📝</span><span class="nav-text">기록</span></button>
       </nav>
 
       <!-- ===== 오늘 공부 ===== -->
       <main id="tabToday" class="panel">
+        <section id="missionCard" class="mission-card" aria-label="오늘의 미니 미션"></section>
+
         <section id="learnView">
           <div class="practice-note" id="practiceNote">
             <b>🧩 누적 분습법</b>
@@ -1159,6 +1487,7 @@
               <div class="chip-row" style="justify-content:center;">
                 <button class="btn btn-secondary btn-sm" onclick="speakCurrent()">🔊 훈음 듣기</button>
                 <button class="btn btn-secondary btn-sm" onclick="speakCurrentStory()">🗣️ 설명 듣기</button>
+                <button class="btn btn-gold btn-sm" onclick="openOriginForCurrent()">🔮 원리 옛 이야기</button>
               </div>
               <div class="story-box">
                 <div class="story-title">💡 재밌게 외우기!</div>
@@ -1167,7 +1496,7 @@
               <div class="word-chips" id="heroWords"></div>
             </div>
 
-            <div class="trace-card">
+            <div class="trace-card" id="traceCard">
               <div class="trace-header">
                 <span>✍️ 따라 쓰기 <span class="stroke-badge" id="strokeCountBadge">획순</span></span>
                 <div style="display:flex; gap:6px; flex-shrink:0;">
@@ -1239,11 +1568,11 @@
         </section>
       </main>
 
-      <!-- ===== 한자 도감 + 오답 클리닉 ===== -->
+      <!-- ===== 한자 도감 · 원리 카드 ===== -->
       <section id="tabDex" class="panel hidden">
         <div style="margin-bottom: 12px;">
-          <h2 style="font-family: 'Jua', sans-serif; margin: 0 0 4px 0; font-size: 22px;">📚 한자 도감 · 오답 클리닉</h2>
-          <div style="font-size: 14px; color: var(--text-sub);">틀린 한자는 <b>🚨 빨간 딱지</b>가 붙어요. 시험 치기 전에 여기서만 모아 집중 연습해요.</div>
+          <h2 style="font-family: 'Jua', sans-serif; margin: 0 0 4px 0; font-size: 22px;">📚 한자 도감 · 원리 카드</h2>
+          <div style="font-size: 14px; color: var(--text-sub);">카드를 콕 누르면 “이 한자, 원래 어떤 그림이었을까?” 옛 이야기가 열려요! 틀린 한자는 <b>🚨 빨간 딱지</b>가 붙어요.</div>
         </div>
 
         <div id="weakBanner" class="weak-banner hidden">
@@ -1254,14 +1583,50 @@
           <button class="btn btn-sm" style="background:#E05A5A;color:#fff;" onclick="startWeakClinic()">🚨 집중 연습</button>
         </div>
 
-        <div class="filter-row" id="dexFilters">
-          <button class="filter-pill active" onclick="setDexFilter('all', this)">열린 한자</button>
-          <button class="filter-pill" onclick="setDexFilter('learned', this)">배운 한자</button>
-          <button class="filter-pill" onclick="setDexFilter('weak', this)">🚨 빨간 딱지</button>
-          <button class="filter-pill" onclick="setDexFilter('box1', this)">🌱 1단계</button>
-          <button class="filter-pill" onclick="setDexFilter('master', this)">👑 5단계</button>
+        <div class="dex-tools">
+          <div class="filter-line" id="dexLevelFilters">
+            <span class="filter-label">급수</span>
+            <button class="filter-pill active" onclick="setDexLevel('all', this)">전체</button>
+            <button class="filter-pill" onclick="setDexLevel('basic', this)">기초</button>
+            <button class="filter-pill" onclick="setDexLevel('g8', this)">8급</button>
+            <button class="filter-pill" onclick="setDexLevel('g7', this)">7급</button>
+            <button class="filter-pill" onclick="setDexLevel('g6', this)">6급</button>
+          </div>
+          <div class="filter-line" id="dexSixFilters">
+            <span class="filter-label">원리</span>
+            <button class="filter-pill active" onclick="setDexSix('all', this)">전체</button>
+            <button class="filter-pill" onclick="setDexSix('상형', this)">상형</button>
+            <button class="filter-pill" onclick="setDexSix('지사', this)">지사</button>
+            <button class="filter-pill" onclick="setDexSix('회의', this)">회의</button>
+            <button class="filter-pill" onclick="setDexSix('형성', this)">형성</button>
+          </div>
+          <div class="filter-line filter-row" id="dexFilters">
+            <span class="filter-label">상태</span>
+            <button class="filter-pill active" onclick="setDexFilter('all', this)">전체</button>
+            <button class="filter-pill" onclick="setDexFilter('unlocked', this)">열린 한자</button>
+            <button class="filter-pill" onclick="setDexFilter('learned', this)">배운 한자</button>
+            <button class="filter-pill" onclick="setDexFilter('weak', this)">🚨 빨간 딱지</button>
+            <button class="filter-pill" onclick="setDexFilter('box1', this)">🌱 1단계</button>
+            <button class="filter-pill" onclick="setDexFilter('master', this)">👑 5단계</button>
+          </div>
+          <input id="dexSearch" class="dex-search" type="search" placeholder="🔍 한자·훈음·단어 검색 (예: 기, 空氣)" oninput="onDexSearch(this.value)" />
         </div>
+        <div class="dex-count" id="dexCount"></div>
         <div class="dex-grid" id="dexGrid"></div>
+      </section>
+
+      <!-- ===== 한자 영상 ===== -->
+      <section id="tabVideo" class="panel hidden">
+        <div class="video-hero">
+          <div class="video-hero-head">
+            <h2>🔥 초3 재미용 한자 영상</h2>
+            <span class="video-count-badge" id="videoCountBadge">0개 · 검증 완료</span>
+          </div>
+          <p>마법천자문·한자왕국처럼 이야기로 재미있게 보는 한자 애니메이션만 모았어요. 모든 영상은 실제로 열어 제목·채널·길이와 공개 여부를 확인했어요.</p>
+          <div class="video-cats" id="videoCats"></div>
+        </div>
+        <div class="video-note" id="videoNote"></div>
+        <div class="video-grid" id="videoGrid"></div>
       </section>
 
       <!-- ===== 모의평가 입구 ===== -->
@@ -1435,6 +1800,13 @@
       </div>
     </div>
   </div>
+
+  <!-- 원리 옛 이야기 모달 -->
+  <div id="originModal" class="modal origin-modal hidden" onclick="if(event.target===this)closeOriginModal()">
+    <div class="origin-sheet" id="originSheet" role="dialog" aria-modal="true" aria-label="이 한자, 원래 어떤 그림이었을까?"></div>
+  </div>
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+  <div id="celebrateToast" class="celebrate-toast hidden"></div>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -2113,7 +2485,15 @@ const G7II_DECK = [{"c": "家","he": "집 가","svg": "em:#FFE8EE:🏡","story":
 const G7NEW_DECK = [{"c": "歌","he": "노래 가","svg": "em:#FFE8EE:🎵","story": "입을 벌리고 “아～” 하고 신나게 부르는 노래!","words": ["歌手(가수)","歌謠(가요)"]},{"c": "口","he": "입 구","svg": "mouth","story": "“아～” 하고 크게 벌린 네모난 입 모양!","words": ["入口(입구)","人口(인구)"]},{"c": "旗","he": "기 기","svg": "em:#FFE8EE:🚩","story": "깃대에 펄럭펄럭 매달린 깃발!","words": ["國旗(국기)","太極旗(태극기)"]},{"c": "同","he": "한가지 동","svg": "family","story": "여럿이 한 입(口)으로 뜻을 모으면 ‘같다, 함께’!","words": ["同時(동시)","共同(공동)"]},{"c": "洞","he": "골 동","svg": "em:#FFF4D6:🏘️","story": "물(氵)이 같은(同) 곳으로 모여 사는 마을과 골짜기!","words": ["洞窟(동굴)","洞네(동네)"]},{"c": "冬","he": "겨울 동","svg": "em:#E8F1FF:⛄","story": "얼음(冫)이 얼고 해가 짧은 추운 겨울!","words": ["冬至(동지)","冬眠(동면)"]},{"c": "登","he": "오를 등","svg": "mountain","story": "두 발(癶)로 산을 힘차게 올라가요!","words": ["登山(등산)","登校(등교)"]},{"c": "來","he": "올 래","svg": "em:#E3F9F6:👣","story": "밀(來)을 베러 사람들이 찾아오는 ‘오다’!","words": ["未來(미래)","來年(내년)"]},{"c": "老","he": "늙을 로","svg": "em:#E8F8DF:👴","story": "허리가 굽고 지팡이를 짚은 늙은 어른!","words": ["老人(노인)","敬老(경로)"]},{"c": "里","he": "마을 리","svg": "earth","story": "밭(田)과 흙(土)이 어우러진 고향 마을, 거리의 단위!","words": ["千里(천리)","萬里(만리)"]},{"c": "林","he": "수풀 림","svg": "tree","story": "나무(木) 두 그루가 나란히 서 있는 숲!","words": ["山林(산림)","森林(삼림)"]},{"c": "面","he": "낯 면","svg": "em:#FFE8EE:😊","story": "얼굴의 낯, 그리고 평평한 넓이를 뜻해요.","words": ["表面(표면)","四面(사면)"]},{"c": "命","he": "목숨 명","svg": "heart","story": "입(口)으로 명령을 내려 목숨을 살리는 ‘목숨’!","words": ["生命(생명)","運命(운명)"]},{"c": "文","he": "글월 문","svg": "book","story": "무늬처럼 곱게 그어진 글과 글월!","words": ["文字(문자)","文化(문화)"]},{"c": "問","he": "물을 문","svg": "mouth","story": "문(門) 안에 입(口)이 있어 “이게 뭐예요?” 묻는 것!","words": ["質問(질문)","問題(문제)"]},{"c": "百","he": "일백 백","svg": "num:100","story": "맨 위 한 획에 흰(白) 것이 백 개, 숫자 100!","words": ["百姓(백성)","百貨店(백화점)"]},{"c": "夫","he": "지아비 부","svg": "person","story": "머리에 비녀를 꽂은 어른 남자, 지아비!","words": ["夫婦(부부)","農夫(농부)"]},{"c": "算","he": "셈 산","svg": "em:#E3F9F6:🧮","story": "대나무(竹) 산가지로 숫자를 딸깍딸깍 셈해요.","words": ["計算(계산)","算數(산수)"]},{"c": "色","he": "빛 색","svg": "flower","story": "사람 얼굴에 드러나는 여러 가지 빛깔!","words": ["靑色(청색)","色깔(색깔)"]},{"c": "夕","he": "저녁 석","svg": "moon","story": "해가 질 무렵 초승달이 살짝 보이는 저녁!","words": ["夕陽(석양)","七夕(칠석)"]},{"c": "少","he": "적을 소","svg": "small","story": "작은(小) 것에서 한 삐침을 덜어 내 ‘적다’!","words": ["少女(소녀)","少量(소량)"]},{"c": "所","he": "바 소","svg": "center","story": "도끼(斤)로 문(戶)을 고치는 일이 벌어지는 곳!","words": ["場所(장소)","住所(주소)"]},{"c": "數","he": "셈 수","svg": "num:123","story": "손으로 하나씩 헤아리는 셈과 숫자!","words": ["數學(수학)","數字(숫자)"]},{"c": "植","he": "심을 식","svg": "tree","story": "나무(木)를 땅에 곧게(直) 심는 모습!","words": ["植物(식물)","植木(식목)"]},{"c": "心","he": "마음 심","svg": "heart","story": "두근두근 뛰는 따뜻한 심장, 마음!","words": ["中心(중심)","安心(안심)"]},{"c": "語","he": "말씀 어","svg": "mouth","story": "말(言)과 나(吾)가 만나 서로 주고받는 말!","words": ["英語(영어)","國語(국어)"]},{"c": "然","he": "그럴 연","svg": "em:#FFF4D6:🔥","story": "개고기(肰)를 불(灬)에 굽듯 당연히 ‘그렇다’!","words": ["自然(자연)","偶然(우연)"]},{"c": "有","he": "있을 유","svg": "star","story": "달(月)이 떠 있는 밤에도 뭔가 ‘있다’는 뜻!","words": ["所有(소유)","有名(유명)"]},{"c": "育","he": "기를 육","svg": "em:#E8F8DF:🌱","story": "아이(子)가 자라며 어른이 되도록 기르는 일!","words": ["敎育(교육)","體育(체육)"]},{"c": "邑","he": "고을 읍","svg": "em:#FFF4D6:🏘️","story": "성(口)과 사람이 모여 사는 작은 고을!","words": ["邑內(읍내)","邑(고을)"]},{"c": "入","he": "들 입","svg": "door","story": "안으로 쑥 들어가는 화살표 모양!","words": ["入口(입구)","入學(입학)"]},{"c": "字","he": "글자 자","svg": "book","story": "집(宀) 안에서 아이(子)가 하나씩 익히는 글자!","words": ["漢字(한자)","文字(문자)"]},{"c": "祖","he": "할아비 조","svg": "family","story": "제사(示)를 모시는 우리 집안의 윗대 어른!","words": ["祖父(조부)","祖國(조국)"]},{"c": "住","he": "살 주","svg": "em:#FFE8EE:🏠","story": "사람(亻)이 머물며 사는 집과 동네!","words": ["住所(주소)","居住(거주)"]},{"c": "主","he": "임금 주","svg": "em:#FFF4D6:👑","story": "촛불(丶)을 밝힌 집의 으뜸, 주인과 임금!","words": ["主人(주인)","主力(주력)"]},{"c": "重","he": "무거울 중","svg": "em:#E3F9F6:⚖️","story": "사람(人)이 무거운 짐을 진 모습, 무겁다!","words": ["重要(중요)","體重(체중)"]},{"c": "紙","he": "종이 지","svg": "em:#F2EFE9:📄","story": "실(糸)처럼 가는 것을 엮어 만든 종이!","words": ["白紙(백지)","新聞紙(신문지)"]},{"c": "地","he": "따 지","svg": "earth","story": "흙(土)과 뱀(也)이 어우러진 넓은 땅!","words": ["土地(토지)","地球(지구)"]},{"c": "千","he": "일천 천","svg": "num:1000","story": "사람(人) 위에 한 획을 그은 숫자 1000!","words": ["千圓(천원)","千里(천리)"]},{"c": "天","he": "하늘 천","svg": "sun","story": "사람(大) 머리 위로 드넓게 펼쳐진 하늘!","words": ["天才(천재)","天氣(천기)"]},{"c": "川","he": "내 천","svg": "river","story": "물줄기 세 개가 구불구불 흐르는 내!","words": ["山川(산천)","河川(하천)"]},{"c": "草","he": "풀 초","svg": "em:#E8F8DF:🌿","story": "땅 위로 풀잎이 일찍 새벽에 돋아나는 풀!","words": ["草原(초원)","花草(화초)"]},{"c": "村","he": "마을 촌","svg": "em:#E8F8DF:🏡","story": "나무(木)와 마디(寸)로 이루어진 작은 마을!","words": ["山村(산촌)","村長(촌장)"]},{"c": "秋","he": "가을 추","svg": "em:#FFF4D6:🍂","story": "벼(禾)가 황금빛으로 익는 풍성한 가을!","words": ["秋夕(추석)","秋收(추수)"]},{"c": "春","he": "봄 춘","svg": "em:#FFE8EE:🌸","story": "따스한 해(日) 아래 풀이 돋고 싹이 트는 봄!","words": ["春川(춘천)","靑春(청춘)"]},{"c": "出","he": "날 출","svg": "up","story": "산(山) 위로 새싹이 쑥 밖으로 나오는 모습!","words": ["出入(출입)","出發(출발)"]},{"c": "便","he": "편할 편","svg": "em:#FFF4D6:✉️","story": "사람(亻)이 또박또박(更) 편하게 하는 것, 편지!","words": ["便紙(편지)","便利(편리)"]},{"c": "夏","he": "여름 하","svg": "em:#E3F9F6:🌻","story": "머리(頁)에 큰 모자를 쓰고 걷는 더운 여름!","words": ["夏季(하계)","初夏(초하)"]},{"c": "花","he": "꽃 화","svg": "flower","story": "풀(艹) 아래에서 사람(化)들처럼 피어난 꽃!","words": ["花盆(화분)","無窮花(무궁화)"]},{"c": "休","he": "쉴 휴","svg": "tree","story": "사람(亻)이 나무(木) 아래 기대어 쉬는 모습!","words": ["休日(휴일)","休息(휴식)"]}];
 const G6II_DECK = [{"c": "各","he": "각각 각","svg": "star","story": "집(夂)에 들어온 입(口)마다 하나씩, 저마다 ‘각각’!","words": ["各國(각국)","各各(각각)"]},{"c": "角","he": "뿔 각","svg": "center","story": "짐승의 뾰족한 뿔, 그리고 모가 난 모서리!","words": ["三角(삼각)","角度(각도)"]},{"c": "界","he": "지경 계","svg": "earth","story": "밭(田) 사이를 긋는 선, 나뉜 지경과 세계!","words": ["世界(세계)","境界(경계)"]},{"c": "計","he": "셀 계","svg": "em:#E3F9F6:🧮","story": "말(言)로 하나씩 헤아리는 셈, 시계의 계!","words": ["計算(계산)","時計(시계)"]},{"c": "高","he": "높을 고","svg": "mountain","story": "높다란 누각이 우뚝 솟은 모습!","words": ["高等(고등)","最高(최고)"]},{"c": "公","he": "공평할 공","svg": "em:#E8F8DF:🏞️","story": "여럿(八)이 함께 나누는 사사로움이 없는 ‘공평’!","words": ["公園(공원)","公共(공공)"]},{"c": "共","he": "한가지 공","svg": "family","story": "두 손으로 함께 받들어 올리는 ‘함께’!","words": ["共同(공동)","共感(공감)"]},{"c": "功","he": "공 공","svg": "star","story": "힘(力)을 들여 일을 이루어 낸 공적!","words": ["成功(성공)","功勞(공로)"]},{"c": "果","he": "실과 과","svg": "em:#FFE8EE:🍎","story": "나무(木)에 열린 둥글둥글 맺힌 열매!","words": ["結果(결과)","果實(과실)"]},{"c": "科","he": "과목 과","svg": "book","story": "곡식(禾)을 되로 나누어 세는 과목과 분야!","words": ["科學(과학)","科目(과목)"]},{"c": "光","he": "빛 광","svg": "sun","story": "불(火) 위로 빛이 반짝반짝 뻗어 나가요.","words": ["光線(광선)","觀光(관광)"]},{"c": "球","he": "공 구","svg": "em:#E3F9F6:⚽","story": "둥글게 구르는 공, 그리고 둥근 지구!","words": ["野球(야구)","地球(지구)"]},{"c": "今","he": "이제 금","svg": "em:#FFF4D6:📅","story": "지붕 아래 방울이 딸랑, 바로 지금 이때!","words": ["今年(금년)","今日(금일)"]},{"c": "急","he": "급할 급","svg": "em:#FFE8EE:💨","story": "마음(心)이 조여들 만큼 몹시 급한 모습!","words": ["急行(급행)","緊急(긴급)"]},{"c": "短","he": "짧을 단","svg": "em:#E3F9F6:📏","story": "화살(矢) 하나만큼 콩(豆)이 짧다는 ‘짧다’!","words": ["短點(단점)","長短(장단)"]},{"c": "堂","he": "집 당","svg": "school","story": "흙(土) 위에 높이 지은 넓은 집, 당!","words": ["食堂(식당)","講堂(강당)"]},{"c": "代","he": "대신할 대","svg": "family","story": "사람(亻)이 다른 사람을 대신해 나서요.","words": ["代表(대표)","時代(시대)"]},{"c": "對","he": "대할 대","svg": "center","story": "손에 도구를 들고 마주 대하여 답해요.","words": ["對答(대답)","反對(반대)"]},{"c": "圖","he": "그림 도","svg": "em:#FFF4D6:🗺️","story": "울타리 안에 그림과 지도가 펼쳐져 있어요.","words": ["地圖(지도)","圖書館(도서관)"]},{"c": "讀","he": "읽을 독","svg": "book","story": "말(言)을 소리 내어 하나씩 읽는 모습!","words": ["讀書(독서)","音讀(음독)"]},{"c": "童","he": "아이 동","svg": "em:#E8F8DF:🧒","story": "마을(里)에서 뛰어노는 아이, 동심!","words": ["兒童(아동)","童心(동심)"]},{"c": "等","he": "무리 등","svg": "center","story": "대나무(竹) 같은 것끼리 가지런히 모인 무리와 등급!","words": ["平等(평등)","等級(등급)"]},{"c": "樂","he": "즐길 락","svg": "em:#E3F9F6:🎶","story": "나무와 북으로 신나게 연주하며 즐겨요.","words": ["音樂(음악)","樂園(낙원)"]},{"c": "利","he": "이할 리","svg": "gold","story": "벼(禾)를 베어 칼(刂)로 다듬어 이롭게 해요.","words": ["利用(이용)","利益(이익)"]},{"c": "理","he": "다스릴 리","svg": "center","story": "옥(玉)의 결을 따라 다스리고 정리하는 이치!","words": ["理由(이유)","整理(정리)"]},{"c": "明","he": "밝을 명","svg": "sun","story": "해(日)와 달(月)이 나란히 떠서 환하게 밝아요.","words": ["說明(설명)","明朗(명랑)"]},{"c": "聞","he": "들을 문","svg": "ear","story": "문(門) 밖에서 귀를 기울여 소식을 들어요.","words": ["新聞(신문)","見聞(견문)"]},{"c": "半","he": "반 반","svg": "center","story": "소(牛)를 둘로 딱 나눈 절반!","words": ["半島(반도)","半分(반분)"]},{"c": "反","he": "돌이킬 반","svg": "down","story": "언덕(厂)을 손으로 다시 돌이키는 모습!","words": ["反對(반대)","反省(반성)"]},{"c": "班","he": "나눌 반","svg": "family","story": "옥(玉)을 칼로 나누듯 반으로 나눈 우리 반!","words": ["班長(반장)","班(반)"]},{"c": "發","he": "필 발","svg": "up","story": "활(弓)을 힘껏 쏘아 멀리 내보내는 발!","words": ["出發(출발)","開發(개발)"]},{"c": "放","he": "놓을 방","svg": "em:#E3F9F6:🕊️","story": "모(攵)를 들어 가둔 것을 풀어 놓아요.","words": ["放學(방학)","開放(개방)"]},{"c": "部","he": "떼 부","svg": "family","story": "제사(咅)를 함께 올리는 마을(邑)의 한 떼!","words": ["部分(부분)","全部(전부)"]},{"c": "分","he": "나눌 분","svg": "center","story": "칼(刀)로 여덟(八)을 가르듯 나누는 것!","words": ["部分(부분)","三分(삼분)"]},{"c": "社","he": "모일 사","svg": "family","story": "제사(示)를 지내려 흙(土)에 모이는 사람들!","words": ["社會(사회)","會社(회사)"]},{"c": "書","he": "글 서","svg": "book","story": "붓(聿)을 잡고 종이에 글을 쓰는 모습!","words": ["圖書(도서)","書店(서점)"]},{"c": "線","he": "줄 선","svg": "em:#E3F9F6:🧵","story": "실(糸)을 길게 늘어놓은 가는 줄!","words": ["路線(노선)","光線(광선)"]},{"c": "雪","he": "눈 설","svg": "em:#E8F1FF:❄️","story": "비(雨)가 추워져 하얗게 핀 눈송이!","words": ["白雪(백설)","大雪(대설)"]},{"c": "成","he": "이룰 성","svg": "star","story": "도끼(戊)로 땅을 찍어 마침내 일을 이루어요.","words": ["成功(성공)","完成(완성)"]},{"c": "省","he": "살필 성","svg": "eye","story": "눈(目)을 가늘게 뜨고 살펴보는 ‘살피다’!","words": ["反省(반성)","省略(생략)"]},{"c": "消","he": "사라질 소","svg": "water","story": "물(氵)이 불을 끄면 연기처럼 사라져요.","words": ["消火(소화)","消失(소실)"]},{"c": "術","he": "재주 술","svg": "em:#FFF4D6:🎨","story": "길(朮)을 걸으며 익힌 솜씨와 재주!","words": ["技術(기술)","美術(미술)"]},{"c": "始","he": "비로소 시","svg": "star","story": "여자(女)가 아이를 낳듯 무엇이 비로소 시작!","words": ["始作(시작)","開始(개시)"]},{"c": "身","he": "몸 신","svg": "person","story": "몸과 팔을 그린 사람의 몸!","words": ["自身(자신)","身體(신체)"]},{"c": "神","he": "귀신 신","svg": "star","story": "제단(示) 앞에 나타나는 보이지 않는 신!","words": ["精神(정신)","神話(신화)"]},{"c": "信","he": "믿을 신","svg": "heart","story": "사람(亻)이 말(言)을 지키면 믿을 수 있어요.","words": ["信用(신용)","確信(확신)"]},{"c": "新","he": "새 신","svg": "star","story": "도끼로 새로 베어 낸 나무처럼 새롭다!","words": ["新年(신년)","最新(최신)"]},{"c": "弱","he": "약할 약","svg": "em:#FFE8EE:🍃","story": "활(弓) 두 개에 깃이 약하게 걸린 모양, 약하다!","words": ["弱點(약점)","强弱(강약)"]},{"c": "藥","he": "약 약","svg": "em:#E8F8DF:💊","story": "풀(艹)을 달여 즐겁게(樂) 낫게 하는 약!","words": ["藥局(약국)","藥品(약품)"]},{"c": "業","he": "업 업","svg": "book","story": "나무를 받침대에 세워 힘껏 일하는 업!","words": ["事業(사업)","作業(작업)"]},{"c": "勇","he": "날랠 용","svg": "em:#FFE8EE:🦁","story": "힘(力)을 모아 앞으로 나아가는 씩씩함!","words": ["勇氣(용기)","勇敢(용감)"]},{"c": "用","he": "쓸 용","svg": "hand","story": "울타리에 뚫린 구멍으로 무엇을 ‘쓴다’!","words": ["使用(사용)","用品(용품)"]},{"c": "運","he": "옮길 운","svg": "person","story": "군사(軍)가 수레를 옮기며 움직이는 운!","words": ["運動(운동)","運命(운명)"]},{"c": "音","he": "소리 음","svg": "em:#FFE8EE:🎵","story": "입에서 나는 말과 악기 소리가 모인 소리!","words": ["音樂(음악)","發音(발음)"]},{"c": "飮","he": "마실 음","svg": "water","story": "입을 벌려 국물을 꿀꺽 마셔요.","words": ["飮食(음식)","飮料(음료)"]},{"c": "意","he": "뜻 의","svg": "heart","story": "소리(音)와 마음(心)이 모여 마음속 뜻이 돼요.","words": ["意見(의견)","意味(의미)"]},{"c": "作","he": "지을 작","svg": "hand","story": "사람(亻)이 톱질하듯 무언가를 지어요.","words": ["作業(작업)","作文(작문)"]},{"c": "昨","he": "어제 작","svg": "moon","story": "해(日)가 지나간 바로 어제!","words": ["昨日(작일)","昨年(작년)"]},{"c": "才","he": "재주 재","svg": "star","story": "새싹이 땅을 뚫고 나오는 솜씨, 재주!","words": ["才能(재능)","天才(천재)"]},{"c": "戰","he": "싸움 전","svg": "em:#FFE8EE:⚔️","story": "창(戈)을 들고 맞서 싸우는 전쟁!","words": ["戰爭(전쟁)","挑戰(도전)"]},{"c": "庭","he": "뜰 정","svg": "em:#E8F8DF:🌳","story": "집(广) 앞 넓은 뜰에서 가족이 쉬어요.","words": ["家庭(가정)","庭園(정원)"]},{"c": "第","he": "차례 제","svg": "num:1","story": "대나무(竹) 순서대로 매긴 등수와 차례!","words": ["第一(제일)","第三(제삼)"]},{"c": "題","he": "제목 제","svg": "book","story": "머리(頁)에 붙여 놓은 이(是) 문제의 제목!","words": ["問題(문제)","題目(제목)"]},{"c": "注","he": "부을 주","svg": "water","story": "물(氵)이 주인(主)을 향해 쏟아져요.","words": ["注目(주목)","注文(주문)"]},{"c": "集","he": "모을 집","svg": "book","story": "나무(木) 위에 새들이 모여 앉은 ‘모이다’!","words": ["集合(집합)","收集(수집)"]},{"c": "窓","he": "창 창","svg": "em:#E3F9F6:🪟","story": "굴뚝(囱)과 구멍(穴)으로 빛이 들어오는 창!","words": ["窓門(창문)","窓가(창가)"]},{"c": "淸","he": "맑을 청","svg": "water","story": "물(氵)과 푸른(靑) 빛이 만나 맑아요.","words": ["淸掃(청소)","淸水(청수)"]},{"c": "體","he": "몸 체","svg": "person","story": "뼈(骨)가 풍성히(豊) 갖춰진 우리 몸!","words": ["身體(신체)","體育(체육)"]},{"c": "表","he": "겉 표","svg": "book","story": "옷(衣) 위로 겉을 덮어 드러내는 표!","words": ["發表(발표)","表面(표면)"]},{"c": "風","he": "바람 풍","svg": "em:#E3F9F6:🌬️","story": "벌레(虫)처럼 살랑살랑 부는 바람!","words": ["風船(풍선)","颱風(태풍)"]},{"c": "幸","he": "다행 행","svg": "star","story": "큰(大) 복을 받아 기쁜 다행과 행복!","words": ["幸福(행복)","幸運(행운)"]},{"c": "現","he": "나타날 현","svg": "sun","story": "임금(王)이 걸어 나와 눈앞에 나타나요.","words": ["現在(현재)","表現(표현)"]},{"c": "形","he": "모양 형","svg": "center","story": "세 줄(彡)로 그려 낸 겉모양과 형체!","words": ["形成(형성)","圖形(도형)"]},{"c": "和","he": "화할 화","svg": "heart","story": "곡식(禾)과 입(口)이 어울려 사이좋게 화해!","words": ["平和(평화)","和氣(화기)"]},{"c": "會","he": "모일 회","svg": "family","story": "사람(人)과 구름(雲)처럼 여럿이 모이는 회!","words": ["會社(회사)","運動會(운동회)"]}];
 const G6NEW_DECK = [{"c": "感","he": "느낄 감","svg": "heart","story": "마음(心)이 다 함께(咸) 움직여 느껴지는 감정!","words": ["感氣(감기)","感謝(감사)"]},{"c": "強","he": "강할 강","svg": "em:#FFE8EE:💪","story": "활(弓)을 힘껏 당겨 벌레(虫)도 튕겨 낼 만큼 강해요.","words": ["強國(강국)","最強(최강)"]},{"c": "開","he": "열 개","svg": "door","story": "문(門) 빗장을 두 손으로 밀어 활짝 열어요.","words": ["公開(공개)","開發(개발)"]},{"c": "京","he": "서울 경","svg": "em:#FFF4D6:🏯","story": "높은 누각이 우뚝 솟은 임금님의 서울!","words": ["京畿(경기)","京城(경성)"]},{"c": "古","he": "예 고","svg": "book","story": "열(十) 세대의 입(口)을 거쳐 내려온 옛날!","words": ["古代(고대)","古今(고금)"]},{"c": "苦","he": "쓸 고","svg": "em:#FFE8EE:😖","story": "풀(艹)처럼 쓴 나물 맛, 힘들고 쓴 고생!","words": ["苦痛(고통)","辛苦(신고)"]},{"c": "交","he": "사귈 교","svg": "family","story": "다리를 꼰 두 다리처럼 서로 사귀고 오가는 것!","words": ["交通(교통)","交換(교환)"]},{"c": "區","he": "구분할 구","svg": "center","story": "상자(匸) 안에 세 개의 입(品)을 나눠 담은 구역!","words": ["區域(구역)","區分(구분)"]},{"c": "郡","he": "고을 군","svg": "earth","story": "임금(君)의 땅(邑)을 나눈 고을!","words": ["郡守(군수)","郡民(군민)"]},{"c": "根","he": "뿌리 근","svg": "tree","story": "나무(木)의 아래로 뻗은 질긴 뿌리!","words": ["根本(근본)","根源(근원)"]},{"c": "近","he": "가까울 근","svg": "up","story": "길(辵)을 따라 금방 도착하는 가까운 거리!","words": ["近處(근처)","最近(최근)"]},{"c": "級","he": "등급 급","svg": "num:1","story": "실(糸)로 이어 붙인 계단 같은 등급!","words": ["等級(등급)","高級(고급)"]},{"c": "多","he": "많을 다","svg": "star","story": "저녁(夕)이 두 번 겹칠 만큼 많다는 뜻!","words": ["多數(다수)","多樣(다양)"]},{"c": "待","he": "기다릴 대","svg": "em:#FFF4D6:⏳","story": "길(彳)에 서서 절(寺)까지 기다리고 기다려요.","words": ["待機(대기)","期待(기대)"]},{"c": "度","he": "법도 도","svg": "em:#E3F9F6:📏","story": "집(广) 아래 손(又)으로 한 뼘씩 재는 법도!","words": ["溫度(온도)","年度(연도)"]},{"c": "頭","he": "머리 두","svg": "person","story": "머리(頁)와 콩(豆)처럼 둥근 머리!","words": ["頭痛(두통)","頭腦(두뇌)"]},{"c": "例","he": "법식 례","svg": "book","story": "사람(亻)이 지켜 온 차례(列)대로 하는 법식!","words": ["例題(예제)","例外(예외)"]},{"c": "禮","he": "예도 례","svg": "heart","story": "제단(示) 앞에서 곡식(豊)을 올리며 예를 갖춰요.","words": ["禮節(예절)","謝禮(사례)"]},{"c": "路","he": "길 로","svg": "up","story": "발(足)이 각(各)자로 걷는 저마다의 길!","words": ["道路(도로)","路線(노선)"]},{"c": "綠","he": "푸를 록","svg": "tree","story": "실(糸)처럼 새록새록 돋는 푸른 빛!","words": ["綠色(녹색)","綠地(녹지)"]},{"c": "李","he": "오얏 리","svg": "tree","story": "나무(木)에 열린 달콤한 오얏 열매!","words": ["李氏(이씨)","桃李(도리)"]},{"c": "目","he": "눈 목","svg": "eye","story": "반짝이는 눈을 옆으로 눕혀 그린 모양!","words": ["目錄(목록)","注目(주목)"]},{"c": "美","he": "아름다울 미","svg": "flower","story": "큰 양(羊)처럼 풍성하고 아름답다!","words": ["美術(미술)","美貌(미모)"]},{"c": "米","he": "쌀 미","svg": "em:#FFE8EE:🍚","story": "가운데 십자가 그어진 쌀알 모양!","words": ["米穀(미곡)","米(쌀)"]},{"c": "朴","he": "성 박","svg": "tree","story": "나무(木) 껍질처럼 소박하고 순박한 성씨!","words": ["朴氏(박씨)","朴素(박소)"]},{"c": "番","he": "차례 번","svg": "num:1","story": "밭(田)에서 곡식을 차례로 거두는 차례!","words": ["番號(번호)","順番(순번)"]},{"c": "別","he": "다를 별","svg": "down","story": "칼(刀)로 나누듯 서로 다른 것, 그리고 이별!","words": ["特別(특별)","別離(별리)"]},{"c": "病","he": "병 병","svg": "em:#FFE8EE:🤒","story": "아파서 침대(疒)에 누운 사람의 병!","words": ["病院(병원)","疾病(질병)"]},{"c": "服","he": "옷 복","svg": "em:#E3F9F6:👕","story": "배(月)를 감싸고 순종하며 입는 옷!","words": ["衣服(의복)","制服(제복)"]},{"c": "本","he": "근본 본","svg": "tree","story": "나무(木) 아래 뿌리에 한 줄 그은 근본!","words": ["基本(기본)","日本(일본)"]},{"c": "使","he": "하여금 사","svg": "person","story": "사람(亻)이 관리(吏)에게 일을 시키는 ‘하여금’!","words": ["使用(사용)","大使(대사)"]},{"c": "死","he": "죽을 사","svg": "moon","story": "해(歹)가 지고 사람(匕)이 누운 죽음!","words": ["死亡(사망)","生死(생사)"]},{"c": "席","he": "자리 석","svg": "em:#FFF4D6:🪑","story": "집(广) 안에 수건(巾)을 펴 놓은 앉을 자리!","words": ["出席(출석)","座席(좌석)"]},{"c": "石","he": "돌 석","svg": "mountain","story": "언덕(厂) 아래 굴러다니는 단단한 돌!","words": ["化石(화석)","石(돌)"]},{"c": "速","he": "빠를 속","svg": "em:#FFF4D6:💨","story": "길(辵)을 묶어(束) 재빠르게 달려요.","words": ["速度(속도)","高速(고속)"]},{"c": "孫","he": "손자 손","svg": "em:#E8F8DF:👦","story": "아들(子)의 아들, 이어지는 손자!","words": ["孫子(손자)","子孫(자손)"]},{"c": "樹","he": "나무 수","svg": "tree","story": "나무(木)를 심고 가꾸어 큰 나무가 되었어요.","words": ["樹木(수목)","大樹(대수)"]},{"c": "習","he": "익힐 습","svg": "book","story": "어린 새(羽)가 날개를 퍼덕이며 날기를 익혀요.","words": ["練習(연습)","學習(학습)"]},{"c": "勝","he": "이길 승","svg": "em:#FFF4D6:🏆","story": "힘(力)과 배(月)로 끝까지 버텨 이기는 승리!","words": ["勝利(승리)","必勝(필승)"]},{"c": "式","he": "법 식","svg": "book","story": "나무못(弋)을 박아 정한 법과 의식!","words": ["方式(방식)","入學式(입학식)"]},{"c": "失","he": "잃을 실","svg": "down","story": "손에서 물건이 쏙 빠져 나가 잃어버려요.","words": ["失望(실망)","失手(실수)"]},{"c": "愛","he": "사랑 애","svg": "heart","story": "마음(心)을 꼭 품고 아끼는 사랑!","words": ["愛情(애정)","愛好(애호)"]},{"c": "夜","he": "밤 야","svg": "moon","story": "해가 지고 달이 뜨는 어두운 밤!","words": ["夜間(야간)","夜食(야식)"]},{"c": "野","he": "들 야","svg": "em:#E8F8DF:🌾","story": "마을(里) 옆으로 넓게 펼쳐진 들판!","words": ["野球(야구)","野外(야외)"]},{"c": "陽","he": "볕 양","svg": "sun","story": "언덕(阝) 위로 해(日)가 환하게 비치는 볕!","words": ["太陽(태양)","陽曆(양력)"]},{"c": "洋","he": "큰바다 양","svg": "water","story": "물(氵)이 양(羊)처럼 잔잔히 넘실대는 큰바다!","words": ["海洋(해양)","西洋(서양)"]},{"c": "言","he": "말씀 언","svg": "mouth","story": "입에서 나오는 소리를 줄로 그은 말씀!","words": ["言語(언어)","方言(방언)"]},{"c": "英","he": "꽃부리 영","svg": "flower","story": "풀(艹) 가운데 피어난 꽃처럼 빼어난 영웅!","words": ["英語(영어)","英雄(영웅)"]},{"c": "永","he": "길 영","svg": "river","story": "물(水)이 길게 흘러 끝없이 이어져요.","words": ["永遠(영원)","永住(영주)"]},{"c": "溫","he": "따뜻할 온","svg": "em:#FFE8EE:♨️","story": "물(氵) 위로 해(日)가 비쳐 따뜻해요.","words": ["溫度(온도)","溫泉(온천)"]},{"c": "園","he": "동산 원","svg": "flower","story": "울타리(囗) 안에 나무와 꽃이 있는 동산!","words": ["公園(공원)","庭園(정원)"]},{"c": "遠","he": "멀 원","svg": "up","story": "길(辵)을 따라 옷자락이 멀리 가는 거리!","words": ["遠方(원방)","望遠(망원)"]},{"c": "由","he": "말미암을 유","svg": "earth","story": "밭(田)에서 새싹이 나온 까닭, 말미암을 유!","words": ["理由(이유)","自由(자유)"]},{"c": "油","he": "기름 유","svg": "water","story": "물(氵)처럼 흐르는 미끌미끌한 기름!","words": ["石油(석유)","油田(유전)"]},{"c": "銀","he": "은 은","svg": "gold","story": "쇠(金)처럼 반짝이는 하얀 은!","words": ["銀行(은행)","銀(은)"]},{"c": "醫","he": "의원 의","svg": "em:#E3F9F6:🏥","story": "술(酉)로 약을 담그고 화살(矢)을 뽑는 의원!","words": ["醫院(의원)","醫師(의사)"]},{"c": "衣","he": "옷 의","svg": "em:#FFE8EE:👕","story": "사람이 몸에 걸친 옷의 모양!","words": ["衣服(의복)","上衣(상의)"]},{"c": "者","he": "놈 자","svg": "person","story": "늙은이(老)가 해(日)를 말하는 ‘~하는 사람’!","words": ["學者(학자)","者(놈)"]},{"c": "章","he": "글 장","svg": "book","story": "음악(音)과 열(十)이 어우러진 멋진 글월!","words": ["文章(문장)","章(글)"]},{"c": "在","he": "있을 재","svg": "earth","story": "흙(土) 위에 터를 잡고 있는 ‘있다’!","words": ["存在(존재)","現在(현재)"]},{"c": "定","he": "정할 정","svg": "center","story": "지붕(宀) 아래 바르게(正) 정해요.","words": ["規定(규정)","定石(정석)"]},{"c": "朝","he": "아침 조","svg": "sun","story": "해(日)가 뜨고 달(月)이 지는 아침!","words": ["朝鮮(조선)","朝食(조식)"]},{"c": "族","he": "겨레 족","svg": "family","story": "깃발(方) 아래 화살(矢)을 모아 한겨레!","words": ["民族(민족)","家族(가족)"]},{"c": "晝","he": "낮 주","svg": "sun","story": "붓(聿)으로 해(日)를 그어 밝은 낮!","words": ["晝夜(주야)","晝(낮)"]},{"c": "親","he": "친할 친","svg": "family","story": "나무(木) 위로 올라가 서로 보며 친해요.","words": ["親舊(친구)","親切(친절)"]},{"c": "太","he": "클 태","svg": "big","story": "큰(大) 것보다 한 점 더 크다, 태!","words": ["太極(태극)","太陽(태양)"]},{"c": "通","he": "통할 통","svg": "up","story": "길(辵)이 송곳(甬)처럼 뻥 뚫려 통해요.","words": ["交通(교통)","通學(통학)"]},{"c": "特","he": "특별할 특","svg": "star","story": "소(牛)를 절(寺)에 바치는 특별한 일!","words": ["特別(특별)","特級(특급)"]},{"c": "合","he": "합할 합","svg": "center","story": "뚜껑(人)과 입(口)이 딱 맞물려 합쳐져요.","words": ["合唱(합창)","合計(합계)"]},{"c": "行","he": "다닐 행","svg": "person","story": "사거리 길을 따라 걸어가는 모습!","words": ["旅行(여행)","行事(행사)"]},{"c": "向","he": "향할 향","svg": "up","story": "지붕(冂) 아래 입(口)이 한쪽을 가리켜요.","words": ["方向(방향)","向上(향상)"]},{"c": "號","he": "이름 호","svg": "em:#FFF4D6:🔢","story": "호랑이(虍)처럼 우렁차게 부르는 이름과 번호!","words": ["記號(기호)","番號(번호)"]},{"c": "畫","he": "그림 화","svg": "flower","story": "붓(聿)으로 밭(田) 같은 종이에 그린 그림!","words": ["漫畫(만화)","圖畫(도화)"]},{"c": "黃","he": "누를 황","svg": "sun","story": "흙빛처럼 누르스름한 황금색!","words": ["黃色(황색)","黃金(황금)"]},{"c": "訓","he": "가르칠 훈","svg": "book","story": "말(言)로 천천히 가르쳐 주는 훈!","words": ["敎訓(교훈)","訓育(훈육)"]}];
+const HANJA_META = {"一":{"bushu":"一","six":"지사","pic":"☝️","old":"손가락 하나","parts":[{"c":"一","m":"하나","r":"모양"}],"bubble":"손가락 하나를 옆으로 쭉 뻗은 모양이에요!","story":"한 획으로 ‘하나’를 나타내는 글자예요. 옛날에는 손가락 하나를 옆으로 뻗은 모습이었어요.","words":[{"w":"一等","ko":"일등","m":"가장 으뜸인 등수"},{"w":"一日","ko":"일일","m":"하루"}]},"二":{"bushu":"二","six":"지사","pic":"✌️","old":"막대기 두 개","parts":[{"c":"二","m":"둘","r":"모양"}],"bubble":"막대기 두 개가 나란히 누워 있어요!","story":"가로획 두 개를 나란히 그어 ‘둘’을 나타내요.","words":[{"w":"二層","ko":"이층","m":"건물의 두 번째 층"},{"w":"十二","ko":"십이","m":"열둘"}]},"三":{"bushu":"一","six":"지사","pic":"3️⃣","old":"막대기 세 개","parts":[{"c":"三","m":"셋","r":"모양"}],"bubble":"막대기 세 개가 하나, 둘, 셋! 쌓여 있어요!","story":"가로획 세 개를 나란히 그어 ‘셋’을 나타내요.","words":[{"w":"三角","ko":"삼각","m":"세 개의 모서리로 된 모양"},{"w":"三月","ko":"삼월","m":"한 해의 세 번째 달"}]},"四":{"bushu":"囗","six":"지사","pic":"4️⃣","old":"네 방향을 에워싼 창","parts":[{"c":"四","m":"넷","r":"모양"}],"bubble":"네모 창 안에 네 방향이 쏙 들어 있어요!","story":"네 방향(동서남북)을 에워싼 모습에서 ‘넷’이 되었어요.","words":[{"w":"四季","ko":"사계","m":"봄·여름·가을·겨울 네 계절"},{"w":"四月","ko":"사월","m":"한 해의 네 번째 달"}]},"五":{"bushu":"二","six":"지사","pic":"🖐️","old":"위아래 막대 사이의 엇갈린 선","parts":[{"c":"五","m":"다섯","r":"모양"}],"bubble":"하늘과 땅 사이에 X자가 끼어 ‘다섯’이 됐어요!","story":"위아래 가로획 사이에 두 선이 엇갈려 ‘다섯’을 나타내요.","words":[{"w":"五角形","ko":"오각형","m":"다섯 개의 각이 있는 모양"},{"w":"五月","ko":"오월","m":"한 해의 다섯 번째 달"}]},"六":{"bushu":"八","six":"지사","pic":"6️⃣","old":"지붕 아래 두 다리","parts":[{"c":"六","m":"여섯","r":"모양"}],"bubble":"지붕 아래에 두 다리가 튼튼하게 서 있는 숫자 6!","story":"집 지붕 아래 두 다리를 벌린 모습에서 ‘여섯’이 되었어요.","words":[{"w":"六角形","ko":"육각형","m":"여섯 개의 각이 있는 모양"},{"w":"六月","ko":"유월","m":"한 해의 여섯 번째 달"}]},"七":{"bushu":"一","six":"지사","pic":"7️⃣","old":"싹둑 잘린 막대기","parts":[{"c":"七","m":"일곱","r":"모양"}],"bubble":"막대기를 싹둑 잘라 ‘일곱’을 나타내요!","story":"가로획을 세로획으로 자른 모양에서 ‘일곱’이 되었어요.","words":[{"w":"七月","ko":"칠월","m":"한 해의 일곱 번째 달"},{"w":"七夕","ko":"칠석","m":"음력 칠월 칠일 밤"}]},"八":{"bushu":"八","six":"지사","pic":"8️⃣","old":"양쪽으로 갈라진 모양","parts":[{"c":"八","m":"여덟","r":"모양"}],"bubble":"양쪽으로 사이좋게 쫙 갈라진 모양이에요!","story":"무언가를 둘로 갈라놓은 모습에서 ‘여덟’을 나타내요.","words":[{"w":"八道","ko":"팔도","m":"우리나라 여덟 개의 도"},{"w":"八月","ko":"팔월","m":"한 해의 여덟 번째 달"}]},"九":{"bushu":"乙","six":"지사","pic":"9️⃣","old":"팔을 구부린 모습","parts":[{"c":"九","m":"아홉","r":"모양"}],"bubble":"팔을 구부리고 힘주는 모습을 닮았어요!","story":"팔을 구부린 모습을 본떠 ‘아홉’을 나타냈어요.","words":[{"w":"九月","ko":"구월","m":"한 해의 아홉 번째 달"},{"w":"九九","ko":"구구","m":"곱셈을 외우는 표"}]},"十":{"bushu":"十","six":"지사","pic":"🔟","old":"가로와 세로가 만난 십자","parts":[{"c":"十","m":"열","r":"모양"}],"bubble":"가로와 세로가 만나 십자가(+)가 되었어요!","story":"가로획과 세로획이 십자로 만나 ‘열’을 나타내요.","words":[{"w":"十月","ko":"시월","m":"한 해의 열 번째 달"},{"w":"十圓","ko":"십원","m":"동전 한 닢의 값"}]},"日":{"bushu":"日","six":"상형","pic":"☀️","old":"동그란 해","parts":[{"c":"日","m":"해","r":"모양"}],"bubble":"동그란 해님이 네모 창문 안에 반짝반짝 떠 있어요!","story":"해의 모양을 본떠 만들었어요. 가운데 점은 해 안의 빛을 뜻해요.","words":[{"w":"日曜日","ko":"일요일","m":"한 주의 첫째 날"},{"w":"生日","ko":"생일","m":"태어난 날"}]},"月":{"bushu":"月","six":"상형","pic":"🌙","old":"초승달","parts":[{"c":"月","m":"달","r":"모양"}],"bubble":"밤하늘에 뜬 초승달을 쏙 닮았어요!","story":"초승달의 모양을 본떠 만들었어요. ‘달’과 ‘월’에 쓰여요.","words":[{"w":"月曜日","ko":"월요일","m":"한 주의 둘째 날"},{"w":"滿月","ko":"만월","m":"둥글게 꽉 찬 달"}]},"火":{"bushu":"火","six":"상형","pic":"🔥","old":"불꽃과 불똥","parts":[{"c":"火","m":"불","r":"모양"}],"bubble":"활활 타오르는 불꽃 양옆으로 불똥이 탁탁 튀어요!","story":"타오르는 불꽃과 튀는 불똥의 모습을 그렸어요.","words":[{"w":"火曜日","ko":"화요일","m":"한 주의 셋째 날"},{"w":"火力","ko":"화력","m":"불의 힘"}]},"水":{"bushu":"水","six":"상형","pic":"💧","old":"흐르는 시내","parts":[{"c":"水","m":"물","r":"모양"}],"bubble":"시원한 시냇물이 졸졸졸 흘러가는 물줄기 모양이에요!","story":"가운데 물줄기와 양옆의 물결을 그려 ‘물’을 나타냈어요.","words":[{"w":"水曜日","ko":"수요일","m":"한 주의 넷째 날"},{"w":"海水","ko":"해수","m":"바닷물"}]},"木":{"bushu":"木","six":"상형","pic":"🌳","old":"가지와 뿌리가 있는 나무","parts":[{"c":"木","m":"나무","r":"모양"}],"bubble":"큰 나무 기둥 위로 가지가 뻗고 아래로 뿌리가 내렸어요!","story":"줄기와 가지, 뿌리를 함께 그린 나무의 모습이에요.","words":[{"w":"木曜日","ko":"목요일","m":"한 주의 다섯째 날"},{"w":"樹木","ko":"수목","m":"나무"}]},"金":{"bushu":"金","six":"상형","pic":"🪙","old":"땅속의 반짝이는 금덩이","parts":[{"c":"金","m":"쇠·금","r":"모양"}],"bubble":"땅속에 반짝이는 황금 보물이 숨어 있는 모습이에요!","story":"땅(土) 속에 박힌 쇠와 금 알갱이의 모습에서 ‘쇠·금·돈’을 뜻해요.","words":[{"w":"金曜日","ko":"금요일","m":"한 주의 여섯째 날"},{"w":"黃金","ko":"황금","m":"누런빛이 나는 귀한 쇠"}]},"土":{"bushu":"土","six":"상형","pic":"🏜️","old":"흙더미","parts":[{"c":"土","m":"흙","r":"모양"}],"bubble":"흙더미 위에 작은 싹이 뾰족! 올라온 모습이에요!","story":"땅 위에 흙을 두둑하게 쌓아 올린 모습을 그렸어요.","words":[{"w":"土地","ko":"토지","m":"땅"},{"w":"泥土","ko":"이토","m":"진흙"}]},"山":{"bushu":"山","six":"상형","pic":"🏔️","old":"세 봉우리","parts":[{"c":"山","m":"산","r":"모양"}],"bubble":"높은 산봉우리 세 개가 나란히 솟아 있어요!","story":"뾰족한 산봉우리 세 개가 나란히 솟은 모습이에요.","words":[{"w":"登山","ko":"등산","m":"산에 오름"},{"w":"山水","ko":"산수","m":"산과 물"}]},"川":{"bushu":"巛","six":"상형","pic":"🏞️","old":"구불구불한 물줄기","parts":[{"c":"川","m":"내","r":"모양"}],"bubble":"물줄기 세 개가 구불구불 강으로 흘러가요!","story":"양쪽 기슭 사이로 물이 흐르는 모습을 세 줄로 그렸어요.","words":[{"w":"河川","ko":"하천","m":"강과 시내"},{"w":"山川","ko":"산천","m":"산과 내"}]},"人":{"bushu":"人","six":"상형","pic":"🧍","old":"걸어가는 사람 옆모습","parts":[{"c":"人","m":"사람","r":"모양"}],"bubble":"두 다리로 씩씩하게 걸어가는 사람 옆모습이에요!","story":"옆으로 서서 걸어가는 사람의 모습을 본떴어요.","words":[{"w":"人間","ko":"인간","m":"사람"},{"w":"人口","ko":"인구","m":"사는 사람의 수"}]},"口":{"bushu":"口","six":"상형","pic":"👄","old":"크게 벌린 입","parts":[{"c":"口","m":"입","r":"모양"}],"bubble":"아~ 하고 크게 벌린 네모난 입 모양이에요!","story":"벌린 입의 모양을 본떠 만들었어요.","words":[{"w":"入口","ko":"입구","m":"들어가는 곳"},{"w":"出口","ko":"출구","m":"나가는 곳"}]},"目":{"bushu":"目","six":"상형","pic":"👁️","old":"세워 놓은 눈","parts":[{"c":"目","m":"눈","r":"모양"}],"bubble":"반짝반짝 뜨고 있는 우리 눈을 세워 놓은 모양이에요!","story":"눈의 모양을 옆으로 세워 그렸어요. 가운데 두 줄은 눈동자와 눈꺼풀이에요.","words":[{"w":"目標","ko":"목표","m":"이루려는 것"},{"w":"注目","ko":"주목","m":"한곳을 집중해서 봄"}]},"耳":{"bushu":"耳","six":"상형","pic":"👂","old":"예쁜 귀","parts":[{"c":"耳","m":"귀","r":"모양"}],"bubble":"소리 잘 듣는 예쁜 귀 모양이 그대로 그려졌어요!","story":"귀의 가장자리와 안쪽 구멍을 본떠 그렸어요.","words":[{"w":"耳目","ko":"이목","m":"사람들의 귀와 눈"},{"w":"中耳","ko":"중이","m":"귀의 가운데 부분"}]},"手":{"bushu":"手","six":"상형","pic":"✋","old":"손가락을 편 손","parts":[{"c":"手","m":"손","r":"모양"}],"bubble":"손가락을 쫙 편 손바닥을 닮았어요! 짝짝짝!","story":"다섯 손가락을 벌린 손의 모습을 그렸어요.","words":[{"w":"拍手","ko":"박수","m":"손뼉을 침"},{"w":"歌手","ko":"가수","m":"노래하는 사람"}]},"足":{"bushu":"足","six":"회의","pic":"🦶","old":"무릎 아래 다리와 발","parts":[{"c":"口","m":"발목","r":"뜻"},{"c":"止","m":"발","r":"뜻"}],"bubble":"무릎 아래로 튼튼한 다리와 발이 딛고 서 있어요!","story":"발목(口)과 발(止)을 합친 글자예요. ‘발’ 그리고 ‘충분하다’는 뜻도 있어요.","words":[{"w":"手足","ko":"수족","m":"손과 발"},{"w":"滿足","ko":"만족","m":"필요한 것이 다 채워져 기쁨"}]},"大":{"bushu":"大","six":"상형","pic":"🙌","old":"팔다리를 벌린 사람","parts":[{"c":"大","m":"큰 사람","r":"모양"}],"bubble":"사람이 팔다리를 크게 벌리고 “이만큼 크다!” 해요!","story":"사람이 팔과 다리를 크게 벌린 모습에서 ‘크다’를 나타냈어요.","words":[{"w":"大王","ko":"대왕","m":"큰 임금"},{"w":"大門","ko":"대문","m":"집의 큰 문"}]},"小":{"bushu":"小","six":"지사","pic":"🤏","old":"작은 물방울 셋","parts":[{"c":"小","m":"작은 물방울","r":"모양"}],"bubble":"작은 물방울 세 개가 오밀조밀 모여 있어요!","story":"작은 점 세 개로 ‘작다’를 나타내요. 큰(大) 것과 반대예요.","words":[{"w":"大小","ko":"대소","m":"큰 것과 작은 것"},{"w":"小型","ko":"소형","m":"작은 모양·크기"}]},"上":{"bushu":"一","six":"지사","pic":"⬆️","old":"선 위로 올라간 깃발","parts":[{"c":"上","m":"위","r":"모양"}],"bubble":"바닥 선 위로 깃발이 위로 쑥 올라가 있어요!","story":"긴 선 위에 짧은 선을 얹어 ‘위’를 나타내요.","words":[{"w":"屋上","ko":"옥상","m":"집의 맨 위"},{"w":"以上","ko":"이상","m":"그보다 더 위 또는 넘음"}]},"下":{"bushu":"一","six":"지사","pic":"⬇️","old":"선 아래로 내려간 모양","parts":[{"c":"下","m":"아래","r":"모양"}],"bubble":"천장 선 아래로 쭉 내려가 있어요!","story":"긴 선 아래에 짧은 선을 두어 ‘아래’를 나타내요.","words":[{"w":"地下","ko":"지하","m":"땅속"},{"w":"以下","ko":"이하","m":"그보다 더 아래 또는 아래 포함"}]},"中":{"bushu":"丨","six":"지사","pic":"🎯","old":"과녁 한가운데","parts":[{"c":"中","m":"가운데","r":"모양"}],"bubble":"네모 과녁 한가운데에 화살이 딱 꽂혔어요!","story":"네모난 깃발 한가운데를 세로 선으로 뚫어 ‘가운데’를 나타내요.","words":[{"w":"中心","ko":"중심","m":"가운데"},{"w":"中間","ko":"중간","m":"사이"}]},"犬":{"bushu":"犬","six":"상형","pic":"🐶","old":"꼬리를 흔드는 강아지","parts":[{"c":"犬","m":"개","r":"모양"}],"bubble":"꼬리를 흔들며 반겨주는 귀여운 강아지!","story":"귀를 쫑긋 세우고 꼬리를 올린 개의 모습을 그렸어요.","words":[{"w":"愛犬","ko":"애견","m":"사랑하는 개"},{"w":"犬齒","ko":"견치","m":"개의 이처럼 뾰족한 이"}]},"牛":{"bushu":"牛","six":"상형","pic":"🐮","old":"뿔 난 소","parts":[{"c":"牛","m":"소","r":"모양"}],"bubble":"머리에 뿔이 두 개 뾰족 난 음메~ 소예요!","story":"머리 위로 뿔이 뾰족 솟은 소의 모습이에요.","words":[{"w":"牛乳","ko":"우유","m":"소의 젖"},{"w":"韓牛","ko":"한우","m":"우리나라 소"}]},"馬":{"bushu":"馬","six":"상형","pic":"🐴","old":"갈기 휘날리는 말","parts":[{"c":"馬","m":"말","r":"모양"}],"bubble":"갈기를 휘날리며 다그닥다그닥 달리는 말!","story":"갈기와 꼬리, 네 다리를 함께 그린 말의 모습이에요.","words":[{"w":"白馬","ko":"백마","m":"흰 말"},{"w":"馬車","ko":"마차","m":"말이 끄는 수레"}]},"羊":{"bushu":"羊","six":"상형","pic":"🐑","old":"뿔 난 양","parts":[{"c":"羊","m":"양","r":"모양"}],"bubble":"복슬복슬 하얀 털과 예쁜 뿔이 달린 양!","story":"머리 위로 뿔이 굽어 올라간 양의 얼굴을 그렸어요.","words":[{"w":"羊毛","ko":"양모","m":"양의 털"},{"w":"山羊","ko":"산양","m":"산에 사는 양"}]},"魚":{"bushu":"魚","six":"상형","pic":"🐟","old":"헤엄치는 물고기","parts":[{"c":"魚","m":"물고기","r":"모양"}],"bubble":"물속에서 꼬리를 살랑살랑 헤엄치는 물고기!","story":"머리와 비늘, 꼬리와 지느러미를 그린 물고기의 모습이에요.","words":[{"w":"人魚","ko":"인어","m":"사람과 물고기를 합친 모습"},{"w":"魚類","ko":"어류","m":"물고기의 종류"}]},"鳥":{"bushu":"鳥","six":"상형","pic":"🐦","old":"나뭇가지에 앉은 새","parts":[{"c":"鳥","m":"새","r":"모양"}],"bubble":"눈을 동그랗게 뜨고 나뭇가지에 앉은 새!","story":"부리와 눈, 꼬리 깃을 그린 새의 모습을 본떴어요.","words":[{"w":"白鳥","ko":"백조","m":"흰 새"},{"w":"鳥類","ko":"조류","m":"새의 종류"}]},"花":{"bushu":"艸","six":"형성","pic":"🌸","old":"풀 아래 활짝 핀 꽃","parts":[{"c":"艹","m":"풀","r":"뜻"},{"c":"化","m":"될 화","r":"소리"}],"bubble":"풀 아래에 알록달록 예쁜 꽃이 활짝 피었어요!","story":"풀(艹)을 뜻하고 ‘化(될 화)’가 소리를 내요. 꽃이 피는 모습을 나타낸 형성자예요.","words":[{"w":"花盆","ko":"화분","m":"꽃을 심는 그릇"},{"w":"花草","ko":"화초","m":"심어 기르는 꽃과 풀"}]},"雨":{"bushu":"雨","six":"상형","pic":"🌧️","old":"하늘에서 떨어지는 빗방울","parts":[{"c":"雨","m":"비","r":"모양"}],"bubble":"창문 밖으로 빗방울이 똑똑똑 떨어지는 모습!","story":"하늘에서 빗방울이 뚝뚝 떨어지는 모습을 그렸어요.","words":[{"w":"雨傘","ko":"우산","m":"비를 막는 물건"},{"w":"雨水","ko":"우수","m":"비가 내리는 물"}]},"心":{"bushu":"心","six":"상형","pic":"❤️","old":"두근거리는 심장","parts":[{"c":"心","m":"마음·심장","r":"모양"}],"bubble":"두근두근 뛰는 따뜻한 심장(마음)을 그렸어요!","story":"심장의 모양을 본떠 ‘마음’과 ‘심장’을 뜻하게 되었어요.","words":[{"w":"安心","ko":"안심","m":"마음 놓음"},{"w":"中心","ko":"중심","m":"가운데"}]},"門":{"bushu":"門","six":"상형","pic":"🚪","old":"두 짝 대문","parts":[{"c":"門","m":"문","r":"모양"}],"bubble":"양쪽으로 활짝 열리는 대문 두 짝을 그렸어요!","story":"양쪽으로 열고 닫는 두 짝 문의 모습이에요.","words":[{"w":"大門","ko":"대문","m":"집의 큰 문"},{"w":"門牌","ko":"문패","m":"문에 붙인 이름표"}]},"校":{"bushu":"木","six":"형성","pic":"🏫","old":"나무 울타리 안 배움터","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"交","m":"사귈 교","r":"소리"}],"bubble":"나무(木) 울타리 안에서 친구들과 함께 배우는 곳이에요!","story":"나무(木)가 뜻을 나타내고 ‘交(사귈 교)’가 소리를 내요. 나무 울타리 안에서 배우는 곳이 학교예요.","words":[{"w":"學校","ko":"학교","m":"선생님과 학생이 배우는 곳"},{"w":"校門","ko":"교문","m":"학교의 문"}]},"敎":{"bushu":"攵","six":"회의","pic":"👩‍🏫","old":"아이를 손으로 이끄는 스승","parts":[{"c":"爻","m":"가르칠 내용","r":"뜻"},{"c":"子","m":"아이","r":"뜻"},{"c":"攵","m":"손으로 이끌다","r":"뜻"}],"bubble":"어른이 아이에게 글과 예절을 차근차근 가르쳐 주는 모습!","story":"아이(子)에게 점괘(爻)를 손으로 이끌며(攵) 가르치는 모습이에요.","words":[{"w":"敎育","ko":"교육","m":"사람을 가르치고 기름"},{"w":"敎師","ko":"교사","m":"가르치는 스승"}]},"國":{"bushu":"囗","six":"형성","pic":"🇰🇷","old":"울타리로 지킨 나라","parts":[{"c":"囗","m":"울타리","r":"뜻"},{"c":"或","m":"지켜 낸 땅","r":"소리"}],"bubble":"울타리(囗) 안에 백성과 보물을 지키는 나라!","story":"빽빽한 울타리(囗)로 경계를 지은 땅, 그리고 그 안을 지키는 ‘或’이 소리를 내요.","words":[{"w":"國家","ko":"국가","m":"하나의 나라"},{"w":"韓國","ko":"한국","m":"우리나라"}]},"軍":{"bushu":"車","six":"회의","pic":"🛡️","old":"수레를 빙 둘러 세운 진영","parts":[{"c":"冖","m":"둘러친 막사","r":"뜻"},{"c":"車","m":"수레","r":"뜻"}],"bubble":"수레(車)를 빙 둘러 세워 진영을 지키는 군사들!","story":"수레(車)를 막사(冖)로 빙 둘러 세워 진을 친 모습에서 ‘군사’가 되었어요.","words":[{"w":"軍人","ko":"군인","m":"군대에 속한 사람"},{"w":"空軍","ko":"공군","m":"하늘을 지키는 군대"}]},"南":{"bushu":"十","six":"상형","pic":"🌴","old":"따뜻한 남쪽 바람","parts":[{"c":"南","m":"남쪽","r":"모양"}],"bubble":"따뜻한 바람이 불어와 풀이 자라는 남쪽 방향!","story":"따뜻한 남쪽에서 풀밭이 우거지는 모습을 본떴다는 설과, 남쪽 악기 모양이라는 설이 있어요.","words":[{"w":"南方","ko":"남방","m":"남쪽 지방"},{"w":"南極","ko":"남극","m":"지구의 맨 남쪽"}]},"女":{"bushu":"女","six":"상형","pic":"👩","old":"단정히 앉은 여자","parts":[{"c":"女","m":"여자","r":"모양"}],"bubble":"단정하게 앉아 있는 여자의 모습을 그렸어요.","story":"팔을 모으고 단정히 앉아 있는 여자의 옆모습을 본떴어요.","words":[{"w":"女子","ko":"여자","m":"여성"},{"w":"男女","ko":"남녀","m":"남자와 여자"}]},"年":{"bushu":"干","six":"회의","pic":"📅","old":"곡식을 지고 돌아오는 사람","parts":[{"c":"禾","m":"곡식","r":"뜻"},{"c":"千","m":"사람","r":"뜻"}],"bubble":"곡식을 한 번 거두면 한 해가 지나가요.","story":"사람(千)이 벼(禾)를 지고 돌아오는 모습에서 ‘한 해’를 뜻하게 되었어요.","words":[{"w":"今年","ko":"금년","m":"올해"},{"w":"來年","ko":"내년","m":"다음 해"}]},"東":{"bushu":"木","six":"회의","pic":"🌅","old":"나무 사이로 떠오르는 해","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"日","m":"해","r":"뜻"}],"bubble":"나무(木) 사이로 아침 해(日)가 떠오르는 동쪽!","story":"해(日)가 나무(木) 사이로 떠오르는 방향이 동쪽이에요.","words":[{"w":"東方","ko":"동방","m":"동쪽 지방"},{"w":"東海","ko":"동해","m":"우리나라 동쪽 바다"}]},"萬":{"bushu":"艸","six":"상형","pic":"🦂","old":"새끼 많은 전갈","parts":[{"c":"萬","m":"전갈","r":"모양"}],"bubble":"새끼를 아주 많이 낳는 전갈에서 ‘만’이라는 큰 수가 되었어요!","story":"원래 새끼를 많이 낳는 전갈의 모습이었어요. 셀 수 없이 많다는 ‘일만’을 뜻하게 되었어요.","words":[{"w":"萬歲","ko":"만세","m":"만 살까지 사세요(기쁨의 외침)"},{"w":"萬圓","ko":"만원","m":"만 원"}]},"母":{"bushu":"毋","six":"상형","pic":"👩","old":"아이를 품은 엄마","parts":[{"c":"母","m":"어미","r":"모양"}],"bubble":"아이를 따뜻하게 품에 안은 엄마예요.","story":"젖을 먹이는 어머니의 모습을 본뜬 글자예요. 점 두 개는 젖을 나타내요.","words":[{"w":"父母","ko":"부모","m":"아버지와 어머니"},{"w":"母親","ko":"모친","m":"어머니"}]},"民":{"bushu":"氏","six":"상형","pic":"👥","old":"농사짓는 백성","parts":[{"c":"民","m":"백성","r":"모양"}],"bubble":"나라를 함께 이루고 살아가는 사람들!","story":"옛날 쟁기를 든 백성의 모습이라는 설이 있어요. 나라를 이루는 사람들을 뜻해요.","words":[{"w":"國民","ko":"국민","m":"한 나라의 백성"},{"w":"市民","ko":"시민","m":"도시에 사는 사람"}]},"白":{"bushu":"白","six":"상형","pic":"🤍","old":"하얗게 빛나는 모습","parts":[{"c":"白","m":"흰빛","r":"모양"}],"bubble":"눈처럼 하얗고 밝다는 뜻이에요.","story":"해가 빛나거나 쌀알이 하얗게 빛나는 모습에서 ‘희다·밝다’를 나타냈어요.","words":[{"w":"白色","ko":"백색","m":"하얀 빛깔"},{"w":"白雪","ko":"백설","m":"하얀 눈"}]},"父":{"bushu":"父","six":"상형","pic":"👨","old":"손에 도구를 든 아빠","parts":[{"c":"父","m":"아비","r":"모양"}],"bubble":"손에 도구를 들고 가족을 지키는 아빠!","story":"손에 도끼 같은 도구를 들어 일하던 아버지의 모습을 본떴어요.","words":[{"w":"父母","ko":"부모","m":"아버지와 어머니"},{"w":"父親","ko":"부친","m":"아버지"}]},"北":{"bushu":"匕","six":"회의","pic":"❄️","old":"등을 맞대고 선 두 사람","parts":[{"c":"匕","m":"등 돌린 사람","r":"뜻"},{"c":"匕","m":"등 돌린 사람","r":"뜻"}],"bubble":"둘이 등을 맞대고 선 모양, 추운 북쪽 방향!","story":"두 사람이 등을 맞대고 서 있는 모습이에요. 해가 지는 곳을 등지고 앉는 추운 쪽이 북쪽이 되었어요.","words":[{"w":"北方","ko":"북방","m":"북쪽 지방"},{"w":"北極","ko":"북극","m":"지구의 맨 북쪽"}]},"生":{"bushu":"生","six":"상형","pic":"🌱","old":"땅에서 돋는 새싹","parts":[{"c":"生","m":"새싹","r":"모양"}],"bubble":"땅에서 새싹이 힘차게 태어나는 모습!","story":"흙 위로 풀이 싹트는 모습을 본떠 ‘나다·살다·낳다’를 뜻해요.","words":[{"w":"學生","ko":"학생","m":"배우는 아이"},{"w":"生日","ko":"생일","m":"태어난 날"}]},"西":{"bushu":"襾","six":"상형","pic":"🌇","old":"둥지로 돌아가는 새","parts":[{"c":"西","m":"서녘","r":"모양"}],"bubble":"해가 지고 새가 둥지로 돌아가는 서쪽!","story":"새가 저녁에 둥지로 돌아가는 모습에서 해가 지는 서쪽을 뜻하게 되었어요.","words":[{"w":"西方","ko":"서방","m":"서쪽 지방"},{"w":"西海","ko":"서해","m":"우리나라 서쪽 바다"}]},"先":{"bushu":"儿","six":"회의","pic":"🥇","old":"앞서 나가는 사람의 발","parts":[{"c":"止","m":"발","r":"뜻"},{"c":"儿","m":"사람","r":"뜻"}],"bubble":"다른 사람보다 한 발 앞서 나가는 모습!","story":"발(止)이 사람(儿)보다 앞에 있는 모습에서 ‘먼저’를 뜻해요.","words":[{"w":"先生","ko":"선생","m":"먼저 태어난 어른, 스승"},{"w":"優先","ko":"우선","m":"다른 것보다 먼저"}]},"室":{"bushu":"宀","six":"형성","pic":"🏠","old":"지붕 아래 아늑한 방","parts":[{"c":"宀","m":"지붕","r":"뜻"},{"c":"至","m":"이를 지","r":"소리"}],"bubble":"지붕(宀) 아래 아늑한 방, 집을 뜻해요.","story":"지붕(宀)이 뜻을 나타내고 ‘至(이를 지)’가 소리를 내요.","words":[{"w":"敎室","ko":"교실","m":"수업하는 방"},{"w":"居室","ko":"거실","m":"가족이 함께 있는 방"}]},"王":{"bushu":"玉","six":"지사","pic":"👑","old":"하늘땅사람을 잇는 임금","parts":[{"c":"王","m":"임금","r":"모양"}],"bubble":"하늘과 땅과 사람을 잇는 임금님!","story":"가로 세 줄은 하늘·땅·사람을, 세로 한 줄은 그것을 꿰뚫는 임금을 뜻해요.","words":[{"w":"王子","ko":"왕자","m":"임금의 아들"},{"w":"國王","ko":"국왕","m":"한 나라의 임금"}]},"外":{"bushu":"夕","six":"회의","pic":"🌳","old":"저녁에 문 밖으로 나가기","parts":[{"c":"夕","m":"저녁","r":"뜻"},{"c":"卜","m":"점치다","r":"뜻"}],"bubble":"저녁(夕)에 문 밖으로 나가는 바깥쪽!","story":"저녁(夕)에 점(卜)을 쳐서 바깥 출입을 알아보던 모습에서 ‘바깥’을 뜻해요.","words":[{"w":"外國","ko":"외국","m":"다른 나라"},{"w":"海外","ko":"해외","m":"바다 건너 다른 나라"}]},"長":{"bushu":"長","six":"상형","pic":"📏","old":"길게 늘어뜨린 머리카락","parts":[{"c":"長","m":"긴 머리","r":"모양"}],"bubble":"긴 머리카락처럼 길다, 그리고 어른이라는 뜻!","story":"머리카락을 길게 늘어뜨린 노인의 모습을 본떠 ‘길다·어른’을 뜻해요.","words":[{"w":"校長","ko":"교장","m":"학교의 우두머리 선생님"},{"w":"成長","ko":"성장","m":"자라서 큼"}]},"弟":{"bushu":"弓","six":"상형","pic":"👶","old":"형 뒤를 졸졸 따라오는 동생","parts":[{"c":"弟","m":"동생","r":"모양"}],"bubble":"형 뒤를 졸졸 따라오는 귀여운 동생!","story":"형을 줄줄 따라오는 아우의 모습이었어요. 차례대로 실을 감는 모양에서 ‘아우·순서’를 뜻하게 되었어요.","words":[{"w":"兄弟","ko":"형제","m":"형과 아우"},{"w":"弟子","ko":"제자","m":"스승을 따르는 사람"}]},"靑":{"bushu":"靑","six":"회의","pic":"🩵","old":"싹이 돋을 때의 푸른빛","parts":[{"c":"生","m":"싹","r":"뜻"},{"c":"丹","m":"붉은 흙·빛깔","r":"뜻"}],"bubble":"푸른 하늘과 파란 풀의 빛깔이에요.","story":"싹(生)이 돋을 때의 푸른빛과 우물(丹)의 맑은 빛을 합쳐 ‘푸르다’를 나타냈다는 설이 있어요.","words":[{"w":"靑年","ko":"청년","m":"젊은 사람"},{"w":"靑色","ko":"청색","m":"푸른 빛깔"}]},"寸":{"bushu":"寸","six":"지사","pic":"👆","old":"손목에서 맥이 뛰는 곳","parts":[{"c":"寸","m":"손목 마디","r":"모양"}],"bubble":"손목에서 한 마디 길이를 재는 자예요.","story":"손목(又) 아래 점을 찍어 맥이 뛰는 한 마디 길이를 나타냈어요. ‘작은 길이·마디’를 뜻해요.","words":[{"w":"三寸","ko":"삼촌","m":"아버지의 형제"},{"w":"四寸","ko":"사촌","m":"아버지 형제의 자녀"}]},"學":{"bushu":"子","six":"회의","pic":"📚","old":"지붕 아래 책 받든 아이","parts":[{"c":"冖","m":"지붕","r":"뜻"},{"c":"爻","m":"배울 내용","r":"뜻"},{"c":"子","m":"아이","r":"뜻"}],"bubble":"지붕 아래 아이(子)가 두 손으로 책을 받들고 공부해요.","story":"아이(子)가 양손으로 점괘(爻)를 받들어 배우는 모습이에요.","words":[{"w":"學校","ko":"학교","m":"배우는 곳"},{"w":"學生","ko":"학생","m":"배우는 아이"}]},"韓":{"bushu":"韋","six":"형성","pic":"🇰🇷","old":"아침 햇살 비치는 나라","parts":[{"c":"韋","m":"가죽신","r":"뜻"},{"c":"倝","m":"아침 햇살","r":"소리"}],"bubble":"우리나라 대한민국을 뜻하는 한자예요.","story":"원래 중국 주나라의 ‘한(韓)’이라는 나라 이름이었어요. 지금은 우리나라를 뜻하는 ‘한’으로 쓰여요.","words":[{"w":"韓國","ko":"한국","m":"우리나라"},{"w":"大韓","ko":"대한","m":"크고 위대한 한국"}]},"兄":{"bushu":"儿","six":"회의","pic":"👦","old":"말하며 이끄는 형","parts":[{"c":"口","m":"입","r":"뜻"},{"c":"儿","m":"사람","r":"뜻"}],"bubble":"입(口)으로 동생에게 말해 주는 든든한 형!","story":"입(口)으로 말해 주며 사람(儿)들을 이끄는 형의 모습이에요.","words":[{"w":"兄弟","ko":"형제","m":"형과 아우"},{"w":"長兄","ko":"장형","m":"맏형"}]},"家":{"bushu":"宀","six":"회의","pic":"🏡","old":"지붕 아래 가족이 사는 집","parts":[{"c":"宀","m":"지붕","r":"뜻"},{"c":"豕","m":"돼지","r":"뜻"}],"bubble":"지붕(宀) 아래 온 가족이 모여 사는 집이에요.","story":"지붕 아래에 돼지(豕)를 기르며 살던 집의 모습에서 ‘집’이 되었어요.","words":[{"w":"家族","ko":"가족","m":"한 집안 사람들"},{"w":"國家","ko":"국가","m":"하나의 나라"}]},"間":{"bushu":"門","six":"회의","pic":"🚪","old":"문틈으로 비치는 햇살","parts":[{"c":"門","m":"대문","r":"뜻"},{"c":"日","m":"해","r":"뜻"}],"bubble":"문(門) 틈으로 해(日)가 비치는 사이 공간!","story":"문(門) 사이로 해(日)가 비치는 틈에서 ‘사이’를 뜻해요.","words":[{"w":"時間","ko":"시간","m":"때의 흐름"},{"w":"中間","ko":"중간","m":"사이"}]},"江":{"bushu":"水","six":"형성","pic":"🌊","old":"넓게 흐르는 강물","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"工","m":"장인 공","r":"소리"}],"bubble":"물(氵)이 넓게 모여 힘차게 흐르는 강!","story":"물(氵)이 뜻을 나타내고 ‘工(장인 공)’이 소리를 내요. 큰 물줄기, 강이에요.","words":[{"w":"漢江","ko":"한강","m":"서울을 가로지르는 강"},{"w":"江水","ko":"강수","m":"강물"}]},"車":{"bushu":"車","six":"상형","pic":"🚗","old":"바퀴 달린 수레","parts":[{"c":"車","m":"수레","r":"모양"}],"bubble":"바퀴 두 개가 위아래로 달린 수레!","story":"바퀴와 수레칸, 축을 위에서 본 모습이에요.","words":[{"w":"自動車","ko":"자동차","m":"스스로 움직이는 차"},{"w":"汽車","ko":"기차","m":"증기로 움직이는 차"}]},"工":{"bushu":"工","six":"상형","pic":"🔨","old":"곡자를 든 장인","parts":[{"c":"工","m":"곡자","r":"모양"}],"bubble":"자와 곡자를 들고 물건을 뚝딱 만드는 장인!","story":"곡자(ㄱ자 모양 자)와 자를 들고 물건을 만들던 장인의 도구예요.","words":[{"w":"工場","ko":"공장","m":"물건을 만드는 곳"},{"w":"工夫","ko":"공부","m":"학문과 기술을 닦음"}]},"空":{"bushu":"穴","six":"형성","pic":"🌌","old":"굴을 파서 뚫린 구멍","parts":[{"c":"穴","m":"구멍","r":"뜻"},{"c":"工","m":"장인 공","r":"소리"}],"bubble":"굴을 파서 속이 텅 빈 것, 하늘과 빈 공간!","story":"구멍(穴)이 뜻을 나타내고 ‘工’이 소리를 내요. 속이 비어 있다는 뜻이에요.","words":[{"w":"空氣","ko":"공기","m":"우리가 숨 쉬는 기체"},{"w":"空中","ko":"공중","m":"하늘 위"}]},"氣":{"bushu":"气","six":"형성","pic":"🌬️","old":"밥 지을 때 오르는 김","parts":[{"c":"气","m":"김이 오르는 모양","r":"뜻"},{"c":"米","m":"쌀·밥","r":"뜻"}],"bubble":"밥(米)을 지으면 김이 모락모락, 눈에 안 보이는 기운!","story":"밥을 지을 때 김이 모락모락 오르는 모습에서 눈에 보이지 않는 ‘기운’을 뜻하게 되었어요.","words":[{"w":"空氣","ko":"공기","m":"우리가 숨 쉬는 기체"},{"w":"日氣","ko":"일기","m":"그날그날의 날씨"}]},"記":{"bushu":"言","six":"형성","pic":"📝","old":"말을 적어 두는 붓","parts":[{"c":"言","m":"말","r":"뜻"},{"c":"己","m":"몸 기","r":"소리"}],"bubble":"잊지 않도록 말(言)을 적어 두는 기록!","story":"말(言)이 뜻을 나타내고 ‘己(몸 기)’가 소리를 내요.","words":[{"w":"日記","ko":"일기","m":"날마다 적는 기록"},{"w":"記憶","ko":"기억","m":"마음에 새겨 잊지 않음"}]},"男":{"bushu":"田","six":"회의","pic":"👨‍🌾","old":"밭에서 일하는 사람","parts":[{"c":"田","m":"밭","r":"뜻"},{"c":"力","m":"힘","r":"뜻"}],"bubble":"밭(田)에서 힘(力)을 써서 일하는 사내!","story":"밭(田)에서 힘(力)을 쓰는 사람의 모습이에요.","words":[{"w":"男子","ko":"남자","m":"사내"},{"w":"男妹","ko":"남매","m":"남자와 여자 형제"}]},"內":{"bushu":"入","six":"회의","pic":"🏠","old":"문 안쪽으로 들어간 사람","parts":[{"c":"入","m":"들 입","r":"뜻"},{"c":"冂","m":"울타리","r":"뜻"}],"bubble":"문 안쪽으로 사람이 쏙 들어간 안쪽이에요.","story":"울타리(冂) 안으로 들어가는(入) 모습에서 ‘안’을 나타내요.","words":[{"w":"室內","ko":"실내","m":"방 안"},{"w":"案內","ko":"안내","m":"사정을 알려 이끎"}]},"農":{"bushu":"辰","six":"회의","pic":"🌾","old":"때에 맞춰 곡식 짓기","parts":[{"c":"曲","m":"밭두둑","r":"뜻"},{"c":"辰","m":"때를 알리는 별","r":"뜻"}],"bubble":"곡식(辰)을 심고 가꾸는 농사일!","story":"때(辰)에 맞추어 밭(曲)을 갈고 곡식을 짓는 일을 나타냈어요.","words":[{"w":"農事","ko":"농사","m":"곡식을 짓는 일"},{"w":"農夫","ko":"농부","m":"농사짓는 사람"}]},"答":{"bushu":"竹","six":"형성","pic":"💬","old":"대나무 붓으로 쓴 답","parts":[{"c":"竹","m":"대나무","r":"뜻"},{"c":"合","m":"합할 합","r":"소리"}],"bubble":"대나무(竹)로 만든 붓으로 또박또박 답을 써요.","story":"대나무쪽(竹)에 적어 답했던 데서 ‘대답’을 뜻해요. ‘合’이 소리를 내요.","words":[{"w":"對答","ko":"대답","m":"물음에 답함"},{"w":"正答","ko":"정답","m":"바른 답"}]},"道":{"bushu":"辵","six":"형성","pic":"🛣️","old":"머리를 들고 걷는 큰길","parts":[{"c":"辵","m":"길·가다","r":"뜻"},{"c":"首","m":"머리·우두머리","r":"소리"}],"bubble":"머리(首)를 들고 앞으로 걸어가는 큰길!","story":"사람이 머리를 들고 걷는 오솔길(辵) 모습에서 ‘길’이 되었어요.","words":[{"w":"道路","ko":"도로","m":"사람과 차가 다니는 길"},{"w":"水道","ko":"수도","m":"물이 흐르는 길"}]},"動":{"bushu":"力","six":"형성","pic":"🏃","old":"무거운 것을 힘으로 움직임","parts":[{"c":"重","m":"무거울 중","r":"소리"},{"c":"力","m":"힘","r":"뜻"}],"bubble":"무거운(重) 것을 힘(力)으로 움직여요.","story":"무거운(重) 것이 힘(力)에 밀려 움직인다는 데서 ‘움직이다’가 되었어요.","words":[{"w":"動物","ko":"동물","m":"스스로 움직이며 사는 생물"},{"w":"運動","ko":"운동","m":"몸을 움직여 힘을 기름"}]},"力":{"bushu":"力","six":"상형","pic":"💪","old":"힘센 팔","parts":[{"c":"力","m":"힘","r":"모양"}],"bubble":"팔에 불끈 힘을 주는 모습을 그렸어요.","story":"손에 힘을 준 농기구 모양에서 ‘힘’을 나타냈다는 설이 있어요.","words":[{"w":"努力","ko":"노력","m":"힘써 애씀"},{"w":"體力","ko":"체력","m":"몸의 힘"}]},"立":{"bushu":"立","six":"상형","pic":"🧍","old":"땅 위에 똑바로 선 사람","parts":[{"c":"立","m":"땅 위에 선 사람","r":"모양"}],"bubble":"땅 위에 두 발로 똑바로 서 있는 모습!","story":"사람이 땅 위에 두 발을 딛고 선 모습을 본떴어요.","words":[{"w":"獨立","ko":"독립","m":"스스로 서게 됨"},{"w":"起立","ko":"기립","m":"일어서는 것"}]},"每":{"bushu":"毋","six":"형성","pic":"📅","old":"풀이 무성히 자라는 모습","parts":[{"c":"屮","m":"풀","r":"뜻"},{"c":"母","m":"어머니","r":"소리"}],"bubble":"어머니(母)가 늘 곁에 있듯이 ‘매번, 늘’이라는 뜻!","story":"풀(屮)이 날마다 돋아나고 ‘母(어머니)’가 소리를 내요. ‘날마다, 늘’이라는 뜻이에요.","words":[{"w":"每日","ko":"매일","m":"날마다"},{"w":"每週","ko":"매주","m":"주마다"}]},"名":{"bushu":"口","six":"회의","pic":"🏷️","old":"어둠 속에서 불러 찾는 이름","parts":[{"c":"夕","m":"저녁","r":"뜻"},{"c":"口","m":"입","r":"뜻"}],"bubble":"저녁(夕)에 입(口)으로 불러 주는 이름!","story":"어두운 저녁(夕)에 입(口)으로 서로 이름을 불러 알았던 데서 ‘이름’이 되었어요.","words":[{"w":"名札","ko":"명찰","m":"이름을 적은 패"},{"w":"姓名","ko":"성명","m":"성과 이름"}]},"物":{"bushu":"牛","six":"형성","pic":"📦","old":"소 같은 많은 재산","parts":[{"c":"牛","m":"소","r":"뜻"},{"c":"勿","m":"말 물","r":"소리"}],"bubble":"소(牛) 같은 재산, 세상의 온갖 물건!","story":"사람에게 가장 큰 재산이던 소(牛)에서 여러 가지 ‘물건’을 뜻하게 되었어요. ‘勿’이 소리를 내요.","words":[{"w":"物件","ko":"물건","m":"쓸 만한 물체"},{"w":"動物","ko":"동물","m":"스스로 움직이는 생물"}]},"方":{"bushu":"方","six":"상형","pic":"🧭","old":"바람에 펄럭이는 깃발","parts":[{"c":"方","m":"모서리·방향","r":"모양"}],"bubble":"네모난 깃발이 바람에 펄럭이는 방향과 모서리!","story":"양쪽 끝에 깃대가 달린 깃발 모양에서 ‘방향·모서리’를 나타냈어요.","words":[{"w":"方法","ko":"방법","m":"일을 해내는 길"},{"w":"四方","ko":"사방","m":"동서남북 네 방향"}]},"不":{"bushu":"一","six":"상형","pic":"❌","old":"날아가는 새가 ‘아니야’","parts":[{"c":"不","m":"아니","r":"모양"}],"bubble":"새가 하늘 위로 날아가며 “아니야!” 하는 모양!","story":"꽃이 지고 씨앗이 날아가는 모습에서 ‘아니다’를 뜻하게 되었다는 설이 있어요.","words":[{"w":"不足","ko":"부족","m":"모자람"},{"w":"不安","ko":"불안","m":"마음이 놓이지 않음"}]},"事":{"bushu":"亅","six":"회의","pic":"📋","old":"손에 붓을 들고 적는 일","parts":[{"c":"事","m":"일","r":"모양"}],"bubble":"손에 붓을 들고 벌어지는 온갖 일을 적어요.","story":"손에 붓을 들어 관청일을 기록하던 관리의 모습에서 ‘일’을 뜻해요.","words":[{"w":"事業","ko":"사업","m":"목적을 세워 하는 일"},{"w":"事故","ko":"사고","m":"뜻밖에 생긴 탈"}]},"姓":{"bushu":"女","six":"형성","pic":"🪪","old":"한 집안에서 태어난 사람들","parts":[{"c":"女","m":"여자","r":"뜻"},{"c":"生","m":"날 생","r":"소리"}],"bubble":"여자(女)가 살아온 집안의 혈통, 성씨!","story":"옛날에는 어머니(女)를 따라 집안이 이어졌어요. ‘生(날 생)’이 소리를 내요.","words":[{"w":"姓名","ko":"성명","m":"성과 이름"},{"w":"同姓","ko":"동성","m":"같은 성씨"}]},"世":{"bushu":"一","six":"지사","pic":"🌍","old":"서른 해를 이어 놓은 글자","parts":[{"c":"世","m":"서른 해","r":"모양"}],"bubble":"서른 해 동안 이어지는 사람들의 세상!","story":"‘서른 해(三十年)’를 하나로 묶어 나타냈어요. 거기서 ‘세대·세상’을 뜻하게 되었어요.","words":[{"w":"世界","ko":"세계","m":"온 세상"},{"w":"世上","ko":"세상","m":"사람이 사는 곳"}]},"時":{"bushu":"日","six":"형성","pic":"⏰","old":"해가 움직이는 때","parts":[{"c":"日","m":"해","r":"뜻"},{"c":"寺","m":"절 사","r":"소리"}],"bubble":"해(日)의 움직임으로 재는 때와 시간!","story":"해(日)가 뜻을 나타내고 ‘寺(절 사)’가 소리를 내요. 해의 움직임으로 ‘때’를 잽니다.","words":[{"w":"時間","ko":"시간","m":"때의 흐름"},{"w":"時計","ko":"시계","m":"시간을 재는 기계"}]},"市":{"bushu":"巾","six":"형성","pic":"🏪","old":"천막 아래 물건 파는 저잣거리","parts":[{"c":"亠","m":"지붕·천막","r":"뜻"},{"c":"巾","m":"수건·천","r":"뜻"}],"bubble":"수건(巾)을 걸어 두고 물건을 사고파는 시장!","story":"저잣거리에 천막(亠)을 치고 수건(巾) 같은 물건을 걸어 두던 곳이 ‘시장’이에요.","words":[{"w":"市場","ko":"시장","m":"물건을 사고파는 곳"},{"w":"都市","ko":"도시","m":"사람이 많이 모여 사는 곳"}]},"食":{"bushu":"食","six":"상형","pic":"🍚","old":"뚜껑 덮인 밥그릇","parts":[{"c":"食","m":"밥그릇","r":"모양"}],"bubble":"뚜껑 덮인 밥그릇에 담긴 맛있는 밥!","story":"뚜껑을 덮은 밥그릇의 모습을 본떠 ‘밥·먹다’를 뜻해요.","words":[{"w":"飮食","ko":"음식","m":"먹고 마시는 것"},{"w":"食事","ko":"식사","m":"끼니로 먹음"}]},"安":{"bushu":"宀","six":"회의","pic":"🏡","old":"지붕 아래 편히 앉은 사람","parts":[{"c":"宀","m":"지붕","r":"뜻"},{"c":"女","m":"여자","r":"뜻"}],"bubble":"지붕(宀) 아래 여인(女)이 있어 마음이 편안해요.","story":"지붕 아래에 여인(女)이 편히 앉아 있는 모습에서 ‘편안하다’를 뜻해요.","words":[{"w":"安全","ko":"안전","m":"위험하지 않음"},{"w":"安心","ko":"안심","m":"마음 놓음"}]},"午":{"bushu":"十","six":"상형","pic":"☀️","old":"절구통에 세운 절굿공이","parts":[{"c":"午","m":"절굿공이","r":"모양"}],"bubble":"절구통에 절굿공이를 세운 모양, 해가 한가운데 온 낮!","story":"절굿공이 모양에서 ‘낮 열두 시’를 뜻하게 되었어요. 해가 가장 높이 뜬 때예요.","words":[{"w":"午前","ko":"오전","m":"낮 열두 시 전"},{"w":"午後","ko":"오후","m":"낮 열두 시 뒤"}]},"右":{"bushu":"口","six":"회의","pic":"➡️","old":"오른손으로 입에 음식을 넣는 모습","parts":[{"c":"又","m":"오른손","r":"뜻"},{"c":"口","m":"입","r":"뜻"}],"bubble":"오른손(又)으로 입(口)에 음식을 넣어 주는 오른쪽!","story":"오른손(又)을 입(口) 가까이 대는 모습에서 ‘오른쪽’을 나타냈어요.","words":[{"w":"右側","ko":"우측","m":"오른쪽"},{"w":"右回轉","ko":"우회전","m":"오른쪽으로 돎"}]},"子":{"bushu":"子","six":"상형","pic":"👶","old":"팔을 벌린 아기","parts":[{"c":"子","m":"아기","r":"모양"}],"bubble":"팔을 벌린 아기 모양, 아들과 아이를 뜻해요.","story":"포대기에 싸여 팔을 벌린 아기의 모습을 본떴어요.","words":[{"w":"子孫","ko":"자손","m":"이어지는 자식과 손자"},{"w":"男子","ko":"남자","m":"사내"}]},"自":{"bushu":"自","six":"상형","pic":"👃","old":"내 코","parts":[{"c":"自","m":"코","r":"모양"}],"bubble":"내 코(自)를 가리키며 “나, 스스로!”","story":"사람의 코 모양을 그렸어요. 코를 가리키며 ‘나’를 말하던 데서 ‘스스로’를 뜻해요.","words":[{"w":"自身","ko":"자신","m":"제 몸"},{"w":"自動","ko":"자동","m":"스스로 움직임"}]},"場":{"bushu":"土","six":"형성","pic":"🏟️","old":"햇볕 잘 드는 흙 마당","parts":[{"c":"土","m":"흙","r":"뜻"},{"c":"昜","m":"햇볕 양","r":"소리"}],"bubble":"흙(土)을 펴서 햇볕(昜)이 잘 드는 넓은 마당!","story":"흙(土)을 평평하게 편 터에 ‘昜(햇볕 양)’이 소리를 내요.","words":[{"w":"運動場","ko":"운동장","m":"운동하는 넓은 마당"},{"w":"市場","ko":"시장","m":"물건을 사고파는 곳"}]},"電":{"bushu":"雨","six":"회의","pic":"⚡","old":"비 오는 날 번쩍이는 번개","parts":[{"c":"雨","m":"비","r":"뜻"},{"c":"电","m":"번개","r":"뜻"}],"bubble":"비(雨) 오는 날 번쩍! 번개와 전기!","story":"비(雨)가 오는 날 하늘에서 번쩍이는 번개(电)의 모습이에요.","words":[{"w":"電氣","ko":"전기","m":"빛과 힘을 내는 에너지"},{"w":"電話","ko":"전화","m":"소리를 멀리 보내는 기계"}]},"前":{"bushu":"刀","six":"회의","pic":"🚢","old":"앞으로 나아가는 배","parts":[{"c":"止","m":"발","r":"뜻"},{"c":"月","m":"배","r":"뜻"},{"c":"刂","m":"칼","r":"뜻"}],"bubble":"배가 물 위를 앞으로 쭉 나아가는 앞쪽!","story":"발(止)과 배(舟→月)가 앞으로 나아가는 모습에 칼(刂)을 더했어요. ‘앞’을 뜻해요.","words":[{"w":"午前","ko":"오전","m":"낮 열두 시 전"},{"w":"前進","ko":"전진","m":"앞으로 나아감"}]},"全":{"bushu":"入","six":"회의","pic":"💯","old":"지붕 아래 온전한 옥","parts":[{"c":"人","m":"사람·지붕","r":"뜻"},{"c":"王","m":"임금·옥","r":"뜻"}],"bubble":"지붕(人) 아래 임금(王)처럼 빠짐없이 온전해요.","story":"사람(人) 아래에 옥(玉→王)을 잘 감춰 둔 데서 ‘빠짐없이 온전하다’를 뜻해요.","words":[{"w":"全體","ko":"전체","m":"있는 것 모두"},{"w":"安全","ko":"안전","m":"위험하지 않음"}]},"正":{"bushu":"止","six":"지사","pic":"✅","old":"목표를 향해 바르게 선 발","parts":[{"c":"一","m":"한 줄","r":"뜻"},{"c":"止","m":"발","r":"뜻"}],"bubble":"한(一) 줄 위에 바르게 멈춰 선 모습, 바르다!","story":"성(城)을 향해 곧게 걸어가 멈춘 발(止)의 모습에서 ‘바르다’를 나타냈어요.","words":[{"w":"正答","ko":"정답","m":"바른 답"},{"w":"正門","ko":"정문","m":"한가운데의 큰 문"}]},"左":{"bushu":"工","six":"회의","pic":"⬅️","old":"왼손으로 곡자를 쥔 모습","parts":[{"c":"左","m":"왼쪽","r":"모양"}],"bubble":"왼손으로 일을 도우며 왼쪽을 가리켜요.","story":"왼손(𠂇)으로 곡자(工)를 쥔 모습에서 ‘왼쪽’을 나타냈어요.","words":[{"w":"左側","ko":"좌측","m":"왼쪽"},{"w":"左右","ko":"좌우","m":"왼쪽과 오른쪽"}]},"直":{"bushu":"目","six":"회의","pic":"📐","old":"눈으로 똑바로 보는 모습","parts":[{"c":"十","m":"곧은 선","r":"뜻"},{"c":"目","m":"눈","r":"뜻"},{"c":"一","m":"바닥 선","r":"뜻"}],"bubble":"눈(目)으로 똑바로 보고 곧게 서 있는 모습!","story":"눈(目)으로 똑바로 바라보며 선을 긋는 모습에서 ‘곧다’를 뜻해요.","words":[{"w":"正直","ko":"정직","m":"거짓 없이 바름"},{"w":"直立","ko":"직립","m":"똑바로 섬"}]},"平":{"bushu":"干","six":"지사","pic":"⚖️","old":"고르게 퍼지는 숨","parts":[{"c":"干","m":"막대","r":"뜻"},{"c":"丷","m":"양쪽","r":"뜻"}],"bubble":"숨(呼)이 고르게 나가듯 평평하고 고른 상태!","story":"숨을 고르게 내쉴 때 공기가 양쪽으로 고르게 퍼지는 모습에서 ‘평평하다’를 나타냈다는 설이 있어요.","words":[{"w":"平和","ko":"평화","m":"다툼 없이 화목함"},{"w":"水平","ko":"수평","m":"물처럼 평평한 상태"}]},"漢":{"bushu":"水","six":"형성","pic":"🌊","old":"큰 강물","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"艹","m":"풀","r":"뜻"},{"c":"口","m":"입","r":"뜻"},{"c":"夫","m":"어른","r":"뜻"}],"bubble":"큰 물(氵)과 한나라, 우리 한자와 한강의 ‘한’!","story":"옛날 중국의 큰 강 ‘한수(漢水)’에서 나온 이름이에요. 우리나라에서는 한국·한강·한자처럼 ‘한’을 뜻해요.","words":[{"w":"漢江","ko":"한강","m":"서울을 가로지르는 강"},{"w":"漢字","ko":"한자","m":"중국에서 온 글자"}]},"海":{"bushu":"水","six":"형성","pic":"🌊","old":"어미처럼 넓게 품은 바다","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"每","m":"매양 매","r":"소리"}],"bubble":"물(氵)이 어미(母)처럼 넓게 품은 바다!","story":"물(氵)이 뜻을 나타내고 ‘每’가 소리를 내요. 어머니처럼 모든 물을 품은 넓은 물이라는 뜻이에요.","words":[{"w":"海水浴","ko":"해수욕","m":"바닷물에서 하는 목욕"},{"w":"海外","ko":"해외","m":"바다 건너 다른 나라"}]},"話":{"bushu":"言","six":"형성","pic":"💬","old":"혀로 주고받는 이야기","parts":[{"c":"言","m":"말","r":"뜻"},{"c":"舌","m":"혀","r":"소리"}],"bubble":"혀(舌)로 주고받는 다정한 이야기!","story":"말(言)이 뜻을 나타내고 ‘舌(혀 설)’이 소리를 내요.","words":[{"w":"對話","ko":"대화","m":"서로 이야기를 주고받음"},{"w":"電話","ko":"전화","m":"소리를 멀리 보내는 기계"}]},"活":{"bushu":"水","six":"형성","pic":"💧","old":"물을 마시며 살아 숨 쉬는 모습","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"舌","m":"혀","r":"소리"}],"bubble":"물(氵)을 마시고 혀(舌)로 맛보며 힘차게 살아요.","story":"물(氵)이 흐르듯 생기가 도는 데서 ‘살다’를 뜻해요. ‘舌’이 소리를 내요.","words":[{"w":"生活","ko":"생활","m":"살아가는 모습"},{"w":"活動","ko":"활동","m":"힘차게 움직임"}]},"孝":{"bushu":"子","six":"회의","pic":"🙇","old":"어른을 업어 모시는 아이","parts":[{"c":"老","m":"늙은 어른","r":"뜻"},{"c":"子","m":"아이","r":"뜻"}],"bubble":"늙은 어른(老)을 아이(子)가 받들어 모시는 효도!","story":"늙은이(老)를 아이(子)가 업어 모시는 모습에서 ‘효도’를 나타냈어요.","words":[{"w":"孝道","ko":"효도","m":"부모를 섬김"},{"w":"孝子","ko":"효자","m":"효도하는 아들"}]},"後":{"bushu":"彳","six":"회의","pic":"👣","old":"뒤따라가는 발","parts":[{"c":"彳","m":"걸어가는 사람","r":"뜻"},{"c":"幺","m":"이어지는 끈","r":"뜻"},{"c":"夂","m":"뒤따라오는 발","r":"뜻"}],"bubble":"발이 뒤따라가는 모습이에요!","story":"사람이 걸어가면 발이 뒤따라가는 모습이에요. 반대인 ‘앞 전(前)’과 짝을 이루는 글자랍니다.","words":[{"w":"午後","ko":"오후","m":"낮 열두 시 뒤"},{"w":"前後","ko":"전후","m":"앞과 뒤"}]},"歌":{"bushu":"欠","six":"형성","pic":"🎵","old":"입 벌려 노래 부르는 모습","parts":[{"c":"哥","m":"노래 가","r":"소리"},{"c":"欠","m":"입을 벌린 모양","r":"뜻"}],"bubble":"입을 벌리고 “아~” 하고 신나게 부르는 노래!","story":"‘哥(가)’가 소리를 내고, 입을 크게 벌린 ‘欠’이 뜻을 나타내요.","words":[{"w":"歌手","ko":"가수","m":"노래하는 사람"},{"w":"歌謠","ko":"가요","m":"널리 불리는 노래"}]},"旗":{"bushu":"方","six":"형성","pic":"🚩","old":"깃대에 펄럭이는 깃발","parts":[{"c":"方","m":"깃발","r":"뜻"},{"c":"其","m":"그 기","r":"소리"}],"bubble":"깃대에 펄럭펄럭 매달린 깃발!","story":"깃발(方)이 뜻을 나타내고 ‘其’가 소리를 내요.","words":[{"w":"國旗","ko":"국기","m":"나라를 나타내는 깃발"},{"w":"太極旗","ko":"태극기","m":"우리나라 국기"}]},"同":{"bushu":"口","six":"회의","pic":"🤝","old":"여럿이 한 입으로 모인 모습","parts":[{"c":"冂","m":"한데 모으는 울타리","r":"뜻"},{"c":"一","m":"한마음","r":"뜻"},{"c":"口","m":"입","r":"뜻"}],"bubble":"여럿이 한 입(口)으로 뜻을 모으면 ‘같다, 함께’!","story":"여럿이 한 울타리(冂) 안에서 입(口)을 모아 같은 뜻을 말하는 모습이에요.","words":[{"w":"同時","ko":"동시","m":"같은 때"},{"w":"共同","ko":"공동","m":"여럿이 함께 함"}]},"洞":{"bushu":"水","six":"형성","pic":"🏘️","old":"물이 모여 흐르는 골짜기","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"同","m":"한가지 동","r":"소리"}],"bubble":"물(氵)이 같은(同) 곳으로 모여 사는 마을과 골짜기!","story":"흐르는 물(氵)이 모이는 골짜기에서 ‘골·마을’을 뜻해요. ‘同’이 소리를 내요.","words":[{"w":"洞窟","ko":"동굴","m":"땅속 깊은 굴"},{"w":"洞네","ko":"동네","m":"사람이 모여 사는 마을"}]},"冬":{"bushu":"冫","six":"회의","pic":"⛄","old":"실 끝을 매듭지은 얼음","parts":[{"c":"夂","m":"실 끝·매듭","r":"뜻"},{"c":"冫","m":"얼음","r":"뜻"}],"bubble":"얼음(冫)이 얼고 해가 짧은 추운 겨울!","story":"실의 끝(夂)을 매듭지어 한 해가 끝나는 계절, 얼음(冫)이 어는 ‘겨울’을 나타냈어요.","words":[{"w":"冬至","ko":"동지","m":"해가 가장 짧은 날"},{"w":"冬眠","ko":"동면","m":"겨울 동안 자며 지냄"}]},"登":{"bushu":"癶","six":"형성","pic":"⛰️","old":"두 발로 높은 곳을 오르는 모습","parts":[{"c":"癶","m":"두 발","r":"뜻"},{"c":"豆","m":"제기·콩","r":"소리"}],"bubble":"두 발(癶)로 산을 힘차게 올라가요!","story":"양발(癶)이 뜻을 나타내고 ‘豆’가 소리를 내요. 제단에 올라가는 데서 ‘오르다’가 되었어요.","words":[{"w":"登山","ko":"등산","m":"산에 오름"},{"w":"登校","ko":"등교","m":"학교에 감"}]},"來":{"bushu":"人","six":"상형","pic":"👣","old":"밀을 베러 찾아오는 사람들","parts":[{"c":"來","m":"밀","r":"모양"}],"bubble":"밀(來)을 베러 사람들이 찾아오는 ‘오다’!","story":"원래 ‘밀’의 모습이었어요. 사람들이 밀을 보러 찾아오는 데서 ‘오다’를 뜻하게 되었어요.","words":[{"w":"未來","ko":"미래","m":"앞으로 올 때"},{"w":"來年","ko":"내년","m":"다음 해"}]},"老":{"bushu":"老","six":"상형","pic":"👴","old":"허리 굽고 지팡이 짚은 어른","parts":[{"c":"老","m":"늙은이","r":"모양"}],"bubble":"허리가 굽고 지팡이를 짚은 늙은 어른!","story":"머리카락이 길게 빠진 노인의 모습을 본떴어요.","words":[{"w":"老人","ko":"노인","m":"늙은 사람"},{"w":"敬老","ko":"경로","m":"어른을 공경함"}]},"里":{"bushu":"里","six":"회의","pic":"🏘️","old":"밭과 흙이 있는 마을","parts":[{"c":"田","m":"밭","r":"뜻"},{"c":"土","m":"흙","r":"뜻"}],"bubble":"밭(田)과 흙(土)이 어우러진 고향 마을, 거리의 단위!","story":"밭(田)과 흙(土)이 있는 사람들이 사는 곳에서 ‘마을’과 ‘거리’를 뜻해요.","words":[{"w":"千里","ko":"천리","m":"아주 먼 거리"},{"w":"萬里","ko":"만리","m":"아주 먼 길"}]},"林":{"bushu":"木","six":"회의","pic":"🌲","old":"나무 두 그루","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"木","m":"나무","r":"뜻"}],"bubble":"나무(木) 두 그루가 나란히 서 있는 숲!","story":"나무(木) 두 그루가 나란히 선 모습이에요. 나무가 세 그루면 森(수풀 삼)이 돼요.","words":[{"w":"山林","ko":"산림","m":"산에 있는 숲"},{"w":"森林","ko":"삼림","m":"나무가 빽빽한 숲"}]},"面":{"bushu":"面","six":"상형","pic":"😊","old":"얼굴과 낯","parts":[{"c":"面","m":"얼굴","r":"모양"}],"bubble":"얼굴의 낯, 그리고 평평한 넓이를 뜻해요.","story":"얼굴 전체의 모습을 본뜬 글자예요. ‘낯’과 ‘평평한 넓이’를 뜻해요.","words":[{"w":"表面","ko":"표면","m":"겉으로 드러난 면"},{"w":"四面","ko":"사면","m":"네 방향의 면"}]},"命":{"bushu":"口","six":"형성","pic":"💗","old":"입으로 명을 내려 살리는 목숨","parts":[{"c":"亼","m":"모아","r":"뜻"},{"c":"口","m":"입","r":"뜻"},{"c":"卩","m":"사람","r":"뜻"}],"bubble":"입(口)으로 명령을 내려 목숨을 살리는 ‘목숨’!","story":"입(口)으로 명령을 내리면 새 목숨이 시작된다는 데서 ‘목숨·명령’을 뜻해요. ‘令’이 소리를 냈어요.","words":[{"w":"生命","ko":"생명","m":"살아 있는 목숨"},{"w":"運命","ko":"운명","m":"타고난 운과 목숨"}]},"文":{"bushu":"文","six":"상형","pic":"📖","old":"가슴에 새긴 무늬","parts":[{"c":"文","m":"무늬","r":"모양"}],"bubble":"무늬처럼 곱게 그어진 글과 글월!","story":"사람 가슴에 무늬를 그린 모습에서 ‘무늬·글’을 뜻하게 되었어요.","words":[{"w":"文字","ko":"문자","m":"글자"},{"w":"文化","ko":"문화","m":"사람들이 이룬 생활과 예술"}]},"問":{"bushu":"口","six":"형성","pic":"❓","old":"문 사이로 입을 대고 묻기","parts":[{"c":"門","m":"문","r":"소리"},{"c":"口","m":"입","r":"뜻"}],"bubble":"문(門) 안에 입(口)이 있어 “이게 뭐예요?” 묻는 것!","story":"문(門)이 소리를 내고 입(口)이 뜻을 나타내요. 문 안에서 묻는 모습이에요.","words":[{"w":"質問","ko":"질문","m":"모르는 것을 물음"},{"w":"問題","ko":"문제","m":"풀어야 할 일"}]},"百":{"bushu":"白","six":"형성","pic":"💯","old":"흰 것에 하나를 더한 백","parts":[{"c":"一","m":"하나","r":"뜻"},{"c":"白","m":"흰 백","r":"소리"}],"bubble":"맨 위 한 획에 흰(白) 것이 백 개, 숫자 100!","story":"‘白(흰 백)’이 소리를 내고, 맨 위 한 획(一)이 ‘하나’를 더해 ‘백’이 되었어요.","words":[{"w":"百姓","ko":"백성","m":"나라의 사람들"},{"w":"百貨店","ko":"백화점","m":"온갖 물건을 파는 큰 가게"}]},"夫":{"bushu":"大","six":"상형","pic":"👨","old":"머리에 비녀를 꽂은 어른","parts":[{"c":"大","m":"사람","r":"뜻"},{"c":"一","m":"비녀","r":"뜻"}],"bubble":"머리에 비녀를 꽂은 어른 남자, 지아비!","story":"사람(大)의 머리에 비녀(一)를 꽂아 어른이 된 남자를 나타냈어요.","words":[{"w":"夫婦","ko":"부부","m":"남편과 아내"},{"w":"工夫","ko":"공부","m":"학문과 기술을 닦음"}]},"算":{"bushu":"竹","six":"회의","pic":"🧮","old":"대나무 산가지로 수를 헤아림","parts":[{"c":"竹","m":"대나무","r":"뜻"},{"c":"目","m":"눈","r":"뜻"},{"c":"廾","m":"두 손","r":"뜻"}],"bubble":"대나무(竹) 산가지로 숫자를 딸깍딸깍 셈해요.","story":"대나무(竹)로 만든 산가지로 눈(目)으로 보며 셈하던 데서 ‘셈하다’가 되었어요.","words":[{"w":"計算","ko":"계산","m":"수를 셈함"},{"w":"算數","ko":"산수","m":"셈하는 수학"}]},"色":{"bushu":"色","six":"회의","pic":"🎨","old":"얼굴에 드러난 빛깔","parts":[{"c":"色","m":"빛깔","r":"모양"}],"bubble":"사람 얼굴에 드러나는 여러 가지 빛깔!","story":"한 사람이 다른 사람의 얼굴빛을 살피는 모습에서 ‘빛깔’을 뜻하게 되었어요.","words":[{"w":"靑色","ko":"청색","m":"푸른 빛깔"},{"w":"色깔","ko":"색깔","m":"겉으로 드러난 빛"}]},"夕":{"bushu":"夕","six":"상형","pic":"🌇","old":"초승달이 보이는 저녁","parts":[{"c":"夕","m":"저녁","r":"모양"}],"bubble":"해가 질 무렵 초승달이 살짝 보이는 저녁!","story":"저녁 하늘에 뜬 반쯤 보이는 초승달의 모습이에요.","words":[{"w":"夕陽","ko":"석양","m":"저녁 해"},{"w":"七夕","ko":"칠석","m":"음력 칠월 칠일 밤"}]},"少":{"bushu":"小","six":"지사","pic":"🤏","old":"작은 것에서 한 획 덜어 냄","parts":[{"c":"小","m":"작을 소","r":"뜻"},{"c":"丿","m":"덜어 낸 한 획","r":"뜻"}],"bubble":"작은(小) 것에서 한 삐침을 덜어 내 ‘적다’!","story":"작다(小)는 글자에서 한 획을 덜어 내어 ‘적다’를 나타냈어요.","words":[{"w":"少女","ko":"소녀","m":"어린 여자아이"},{"w":"少量","ko":"소량","m":"적은 양"}]},"所":{"bushu":"戶","six":"형성","pic":"📍","old":"도끼로 문을 고치는 곳","parts":[{"c":"戶","m":"문","r":"뜻"},{"c":"斤","m":"도끼","r":"소리"}],"bubble":"도끼(斤)로 문(戶)을 고치는 일이 벌어지는 곳!","story":"문(戶)에서 도끼(斤)로 일하는 곳이라는 데서 ‘곳·바’를 뜻해요. ‘斤’이 소리를 냈어요.","words":[{"w":"場所","ko":"장소","m":"어떤 곳"},{"w":"住所","ko":"주소","m":"사는 곳"}]},"數":{"bushu":"攴","six":"형성","pic":"🔢","old":"손으로 하나씩 헤아리는 모습","parts":[{"c":"婁","m":"수를 세는 모양","r":"소리"},{"c":"攵","m":"손으로 침","r":"뜻"}],"bubble":"손으로 하나씩 헤아리는 셈과 숫자!","story":"‘婁’가 소리를 내고 손으로 치는 ‘攵’이 뜻을 나타내요. 하나씩 헤아린다는 뜻이에요.","words":[{"w":"數學","ko":"수학","m":"수를 다루는 학문"},{"w":"數字","ko":"숫자","m":"수를 나타내는 기호"}]},"植":{"bushu":"木","six":"형성","pic":"🌱","old":"나무를 땅에 곧게 심는 모습","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"直","m":"곧을 직","r":"소리"}],"bubble":"나무(木)를 땅에 곧게(直) 심는 모습!","story":"나무(木)가 뜻을 나타내고 ‘直’이 소리를 내요.","words":[{"w":"植物","ko":"식물","m":"풀과 나무"},{"w":"植木","ko":"식목","m":"나무를 심음"}]},"語":{"bushu":"言","six":"형성","pic":"🗣️","old":"말과 나를 합친 말","parts":[{"c":"言","m":"말","r":"뜻"},{"c":"吾","m":"나 오","r":"소리"}],"bubble":"말(言)과 나(吾)가 만나 서로 주고받는 말!","story":"말(言)이 뜻을 나타내고 ‘吾(나 오)’가 소리를 내요.","words":[{"w":"英語","ko":"영어","m":"영국의 말"},{"w":"國語","ko":"국어","m":"우리나라 말"}]},"然":{"bushu":"火","six":"형성","pic":"🔥","old":"불에 고기를 굽는 모습","parts":[{"c":"肰","m":"고기 굽는 모습","r":"소리"},{"c":"灬","m":"불","r":"뜻"}],"bubble":"개고기(肰)를 불(灬)에 굽듯 당연히 ‘그렇다’!","story":"불(灬)에 고기(肰)를 구워 먹는 모습과 소리에서 ‘그러하다’를 뜻하게 되었어요.","words":[{"w":"自然","ko":"자연","m":"사람 손이 닿지 않은 것"},{"w":"偶然","ko":"우연","m":"뜻하지 않게 일어남"}]},"有":{"bushu":"月","six":"회의","pic":"✋","old":"손에 고기를 쥔 모습","parts":[{"c":"又","m":"손","r":"뜻"},{"c":"月","m":"고기","r":"뜻"}],"bubble":"달(月)이 떠 있는 밤에도 뭔가 ‘있다’는 뜻!","story":"손(又)에 고기(月)를 쥔 모습에서 ‘있다’를 뜻하게 되었어요.","words":[{"w":"所有","ko":"소유","m":"가지고 있음"},{"w":"有名","ko":"유명","m":"이름이 널리 알려짐"}]},"育":{"bushu":"肉","six":"회의","pic":"🌱","old":"아이가 몸속에서 자라 기름","parts":[{"c":"月","m":"몸","r":"뜻"},{"c":"亠","m":"아이 머리","r":"뜻"}],"bubble":"아이(子)가 자라며 어른이 되도록 기르는 일!","story":"어머니 몸(月) 속에서 아이가 자라는 모습에서 ‘기르다·낳다’를 뜻해요.","words":[{"w":"敎育","ko":"교육","m":"가르치고 기름"},{"w":"體育","ko":"체육","m":"몸을 건강하게 기름"}]},"邑":{"bushu":"邑","six":"회의","pic":"🏘️","old":"성과 사람들이 모인 고을","parts":[{"c":"口","m":"성","r":"뜻"},{"c":"巴","m":"사람","r":"뜻"}],"bubble":"성(口)과 사람이 모여 사는 작은 고을!","story":"성(口)과 그 주변에 사람(巴)이 모여 사는 데서 ‘고을’을 뜻해요.","words":[{"w":"邑內","ko":"읍내","m":"고을 안"},{"w":"邑民","ko":"읍민","m":"고을에 사는 사람들"}]},"入":{"bushu":"入","six":"상형","pic":"➡️","old":"안으로 들어가는 화살 모양","parts":[{"c":"入","m":"들","r":"모양"}],"bubble":"안으로 쑥 들어가는 화살표 모양!","story":"뾰족한 쐐기가 안으로 들어가는 모습을 본떴어요.","words":[{"w":"入口","ko":"입구","m":"들어가는 곳"},{"w":"入學","ko":"입학","m":"학교에 들어감"}]},"字":{"bushu":"子","six":"회의","pic":"🔤","old":"지붕 아래 아이가 글자를 익힘","parts":[{"c":"宀","m":"지붕","r":"뜻"},{"c":"子","m":"아이","r":"뜻"}],"bubble":"집(宀) 안에서 아이(子)가 하나씩 익히는 글자!","story":"지붕(宀) 아래 아이(子)가 자라듯 글자가 늘어난다는 데서 ‘글자’를 뜻해요.","words":[{"w":"漢字","ko":"한자","m":"중국에서 온 글자"},{"w":"文字","ko":"문자","m":"글자"}]},"祖":{"bushu":"示","six":"형성","pic":"👴","old":"제사상 차리고 모시는 윗대 어른","parts":[{"c":"示","m":"제사","r":"뜻"},{"c":"且","m":"제사상","r":"소리"}],"bubble":"제사(示)를 모시는 우리 집안의 윗대 어른!","story":"제사(示)가 뜻을 나타내고 ‘且’가 소리를 내요. 제사를 모시는 윗대 어른이에요.","words":[{"w":"祖父","ko":"조부","m":"할아버지"},{"w":"祖國","ko":"조국","m":"내가 태어난 나라"}]},"住":{"bushu":"人","six":"형성","pic":"🏠","old":"사람이 머물며 사는 집","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"主","m":"임금 주","r":"소리"}],"bubble":"사람(亻)이 머물며 사는 집과 동네!","story":"사람(亻)이 뜻을 나타내고 ‘主’가 소리를 내요.","words":[{"w":"住所","ko":"주소","m":"사는 곳"},{"w":"居住","ko":"거주","m":"머물러 삶"}]},"主":{"bushu":"丶","six":"지사","pic":"👑","old":"촛불 밝힌 집의 으뜸","parts":[{"c":"主","m":"촛불","r":"모양"}],"bubble":"촛불(丶)을 밝힌 집의 으뜸, 주인과 임금!","story":"촛대 위에 촛불을 밝힌 모습에서 집의 으뜸인 ‘주인’을 뜻해요.","words":[{"w":"主人","ko":"주인","m":"집이나 물건의 임자"},{"w":"主力","ko":"주력","m":"가장 중요한 힘"}]},"重":{"bushu":"里","six":"회의","pic":"⚖️","old":"사람이 무거운 짐을 진 모습","parts":[{"c":"千","m":"사람","r":"뜻"},{"c":"里","m":"땅","r":"뜻"}],"bubble":"사람(人)이 무거운 짐을 진 모습, 무겁다!","story":"사람이 짐을 지고 땅(里)을 짊어진 모습에서 ‘무겁다’를 뜻해요.","words":[{"w":"重要","ko":"중요","m":"꼭 필요하고 소중함"},{"w":"體重","ko":"체중","m":"몸의 무게"}]},"紙":{"bushu":"糸","six":"형성","pic":"📄","old":"실처럼 가는 것을 엮어 만든 종이","parts":[{"c":"糸","m":"실","r":"뜻"},{"c":"氏","m":"성 씨","r":"소리"}],"bubble":"실(糸)처럼 가는 것을 엮어 만든 종이!","story":"실(糸)이 뜻을 나타내고 ‘氏’가 소리를 내요. 물에 풀어 엮어 말린 ‘종이’예요.","words":[{"w":"白紙","ko":"백지","m":"하얀 종이"},{"w":"新聞紙","ko":"신문지","m":"신문을 찍는 종이"}]},"地":{"bushu":"土","six":"형성","pic":"🌍","old":"흙과 뱀이 어우러진 넓은 땅","parts":[{"c":"土","m":"흙","r":"뜻"},{"c":"也","m":"땅 이","r":"소리"}],"bubble":"흙(土)과 뱀(也)이 어우러진 넓은 땅!","story":"흙(土)이 뜻을 나타내고 ‘也’가 소리를 내요. 만물이 자라는 넓은 ‘따’예요.","words":[{"w":"土地","ko":"토지","m":"땅"},{"w":"地球","ko":"지구","m":"사람이 사는 푸른 별"}]},"千":{"bushu":"十","six":"지사","pic":"🔢","old":"사람 위에 한 획","parts":[{"c":"千","m":"사람과 한 획","r":"모양"}],"bubble":"사람(人) 위에 한 획을 그은 숫자 1000!","story":"사람(人)에 가로획 하나를 더해 ‘천’을 나타내요.","words":[{"w":"千圓","ko":"천원","m":"천 원"},{"w":"千里","ko":"천리","m":"아주 먼 거리"}]},"天":{"bushu":"大","six":"지사","pic":"☁️","old":"사람 머리 위 하늘","parts":[{"c":"大","m":"사람","r":"뜻"},{"c":"一","m":"하늘","r":"뜻"}],"bubble":"사람(大) 머리 위로 드넓게 펼쳐진 하늘!","story":"사람(大)의 머리 위에 선(一)을 그어 ‘하늘’을 나타내요.","words":[{"w":"天才","ko":"천재","m":"타고난 재주가 뛰어난 사람"},{"w":"天氣","ko":"천기","m":"날씨"}]},"草":{"bushu":"艸","six":"형성","pic":"🌿","old":"새벽에 돋아나는 풀","parts":[{"c":"艹","m":"풀","r":"뜻"},{"c":"早","m":"이를 조","r":"소리"}],"bubble":"땅 위로 풀잎이 일찍 새벽에 돋아나는 풀!","story":"풀(艹)이 뜻을 나타내고 ‘早(이를 조)’가 소리를 내요.","words":[{"w":"草原","ko":"초원","m":"풀이 무성한 넓은 땅"},{"w":"花草","ko":"화초","m":"심어 기르는 꽃과 풀"}]},"村":{"bushu":"木","six":"형성","pic":"🏡","old":"나무와 마디가 있는 작은 마을","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"寸","m":"마디 촌","r":"소리"}],"bubble":"나무(木)와 마디(寸)로 이루어진 작은 마을!","story":"나무(木)가 뜻을 나타내고 ‘寸’이 소리를 내요.","words":[{"w":"山村","ko":"산촌","m":"산속 마을"},{"w":"村長","ko":"촌장","m":"마을의 우두머리"}]},"秋":{"bushu":"禾","six":"회의","pic":"🍂","old":"벼가 붉어지는 가을","parts":[{"c":"禾","m":"벼","r":"뜻"},{"c":"火","m":"불·붉음","r":"뜻"}],"bubble":"벼(禾)가 황금빛으로 익는 풍성한 가을!","story":"벼(禾)가 불처럼 붉게 익는 계절이라는 데서 ‘가을’이 되었어요.","words":[{"w":"秋夕","ko":"추석","m":"음력 팔월 보름 명절"},{"w":"秋收","ko":"추수","m":"가을에 곡식을 거둠"}]},"春":{"bushu":"日","six":"형성","pic":"🌸","old":"햇볕 아래 풀이 돋는 봄","parts":[{"c":"艹","m":"풀","r":"뜻"},{"c":"日","m":"해","r":"뜻"},{"c":"屯","m":"싹 트는 모양","r":"소리"}],"bubble":"따스한 해(日) 아래 풀이 돋고 싹이 트는 봄!","story":"풀(艹)과 해(日)가 뜻을 나타내고 ‘屯(싹)’이 소리를 내요.","words":[{"w":"春川","ko":"춘천","m":"강원도의 도시"},{"w":"靑春","ko":"청춘","m":"젊은 시절"}]},"出":{"bushu":"凵","six":"상형","pic":"🚪","old":"움푹한 곳에서 나오는 새싹","parts":[{"c":"出","m":"싹이 나오는 모양","r":"모양"}],"bubble":"산(山) 위로 새싹이 쑥 밖으로 나오는 모습!","story":"움푹한 곳(凵)에서 싹이 위로 쏙 나오는 모습에서 ‘나가다’를 뜻해요.","words":[{"w":"出入","ko":"출입","m":"나가고 들어감"},{"w":"出發","ko":"출발","m":"떠나기 시작함"}]},"便":{"bushu":"人","six":"회의","pic":"✉️","old":"사람이 편히 쉬며 바뀌는 일","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"更","m":"고칠 경","r":"뜻"}],"bubble":"사람(亻)이 또박또박(更) 편하게 하는 것, 편지!","story":"사람(亻)이 자리를 고쳐(更) 편히 앉는 데서 ‘편하다’를 뜻해요. ‘편지(便紙)’에도 쓰여요.","words":[{"w":"便紙","ko":"편지","m":"안부를 적어 보내는 글"},{"w":"便利","ko":"편리","m":"편하고 이로움"}]},"夏":{"bushu":"夊","six":"회의","pic":"🌻","old":"모자 쓰고 걷는 더운 여름","parts":[{"c":"自","m":"얼굴","r":"뜻"},{"c":"夊","m":"걷는 발","r":"뜻"}],"bubble":"머리(頁)에 큰 모자를 쓰고 걷는 더운 여름!","story":"머리에 큰 모자를 쓰고 걷는 모습에서 덥고 긴 ‘여름’을 뜻하게 되었어요.","words":[{"w":"夏季","ko":"하계","m":"여름철"},{"w":"初夏","ko":"초하","m":"이른 여름"}]},"休":{"bushu":"人","six":"회의","pic":"🌳","old":"나무 아래 기대어 쉬는 사람","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"木","m":"나무","r":"뜻"}],"bubble":"사람(亻)이 나무(木) 아래 기대어 쉬는 모습!","story":"사람이 나무 그늘 아래에 기대어 쉬는 모습이에요.","words":[{"w":"休日","ko":"휴일","m":"쉬는 날"},{"w":"休息","ko":"휴식","m":"잠시 쉼"}]},"各":{"bushu":"口","six":"회의","pic":"🚪","old":"집에 들어온 입마다","parts":[{"c":"夂","m":"뒤따라 옴","r":"뜻"},{"c":"口","m":"입","r":"뜻"}],"bubble":"집(夂)에 들어온 입(口)마다 하나씩, 저마다 ‘각각’!","story":"발(夂)이 집으로 들어와 입(口)으로 말하는 모습에서 ‘저마다’를 뜻해요.","words":[{"w":"各國","ko":"각국","m":"각 나라"},{"w":"各各","ko":"각각","m":"하나하나"}]},"角":{"bushu":"角","six":"상형","pic":"🦌","old":"뾰족한 짐승의 뿔","parts":[{"c":"角","m":"뿔","r":"모양"}],"bubble":"짐승의 뾰족한 뿔, 그리고 모가 난 모서리!","story":"짐승의 뿔과 그 위의 무늬를 본떠 ‘뿔·모서리’를 뜻해요.","words":[{"w":"三角","ko":"삼각","m":"세 개의 각"},{"w":"角度","ko":"각도","m":"각의 크기"}]},"界":{"bushu":"田","six":"형성","pic":"🌍","old":"밭 사이를 긋는 경계선","parts":[{"c":"田","m":"밭","r":"뜻"},{"c":"介","m":"끼일 개","r":"소리"}],"bubble":"밭(田) 사이를 긋는 선, 나뉜 지경과 세계!","story":"밭(田)이 뜻을 나타내고 ‘介’가 소리를 내요. 밭과 밭 사이를 가르는 경계예요.","words":[{"w":"世界","ko":"세계","m":"온 세상"},{"w":"境界","ko":"경계","m":"가르는 선"}]},"計":{"bushu":"言","six":"형성","pic":"🧮","old":"말로 하나씩 헤아리는 셈","parts":[{"c":"言","m":"말","r":"뜻"},{"c":"十","m":"열 십","r":"소리"}],"bubble":"말(言)로 하나씩 헤아리는 셈, 시계의 계!","story":"말(言)이 뜻을 나타내고 ‘十’이 소리를 내요. 입으로 세는 ‘셈’이에요.","words":[{"w":"計算","ko":"계산","m":"수를 셈함"},{"w":"時計","ko":"시계","m":"시간을 재는 기계"}]},"高":{"bushu":"高","six":"상형","pic":"🏯","old":"우뚝 솟은 높은 누각","parts":[{"c":"高","m":"높은 누각","r":"모양"}],"bubble":"높다란 누각이 우뚝 솟은 모습!","story":"지붕이 높고 큰 누각의 모습을 본떴어요.","words":[{"w":"高等","ko":"고등","m":"높은 등급"},{"w":"最高","ko":"최고","m":"가장 높음"}]},"公":{"bushu":"八","six":"회의","pic":"🏞️","old":"여럿이 함께 나누는 것","parts":[{"c":"八","m":"여럿·나눔","r":"뜻"},{"c":"厶","m":"사사로움","r":"뜻"}],"bubble":"여럿(八)이 함께 나누는 사사로움이 없는 ‘공평’!","story":"여럿(八)이 사사로운 것(厶)을 나누어 버리는 데서 ‘공평하다·함께’를 뜻해요.","words":[{"w":"公園","ko":"공원","m":"사람들이 쉬는 곳"},{"w":"公共","ko":"공공","m":"여럿이 함께 하는 것"}]},"共":{"bushu":"八","six":"회의","pic":"🤲","old":"두 손으로 함께 받들어 올림","parts":[{"c":"廿","m":"두 손으로 받든","r":"뜻"},{"c":"八","m":"여럿","r":"뜻"}],"bubble":"두 손으로 함께 받들어 올리는 ‘함께’!","story":"두 손(廿)으로 여럿(八)의 물건을 함께 받드는 모습이에요.","words":[{"w":"共同","ko":"공동","m":"여럿이 함께 함"},{"w":"共感","ko":"공감","m":"서로 같은 느낌"}]},"功":{"bushu":"力","six":"형성","pic":"🏅","old":"힘들여 일을 이룬 공적","parts":[{"c":"工","m":"장인 공","r":"소리"},{"c":"力","m":"힘","r":"뜻"}],"bubble":"힘(力)을 들여 일을 이루어 낸 공적!","story":"‘工(장인 공)’이 소리를 내고, 힘(力)이 뜻을 나타내요.","words":[{"w":"成功","ko":"성공","m":"일을 이루어 냄"},{"w":"功勞","ko":"공로","m":"힘쓴 공적"}]},"果":{"bushu":"木","six":"상형","pic":"🍎","old":"나무에 열린 둥근 열매","parts":[{"c":"田","m":"둥근 열매","r":"뜻"},{"c":"木","m":"나무","r":"뜻"}],"bubble":"나무(木)에 열린 둥글둥글 맺힌 열매!","story":"나무(木) 위에 둥근 열매(田 모양)가 맺힌 모습이에요.","words":[{"w":"結果","ko":"결과","m":"되어 나온 것"},{"w":"果實","ko":"과실","m":"나무에 열린 열매"}]},"科":{"bushu":"禾","six":"회의","pic":"📚","old":"곡식을 되로 나누어 세는 일","parts":[{"c":"禾","m":"곡식","r":"뜻"},{"c":"斗","m":"되","r":"뜻"}],"bubble":"곡식(禾)을 되로 나누어 세는 과목과 분야!","story":"곡식(禾)을 되(斗)로 나누어 세던 데서 ‘나누다·과목’을 뜻해요.","words":[{"w":"科學","ko":"과학","m":"자연과 세계를 연구하는 학문"},{"w":"科目","ko":"과목","m":"나누어 배우는 학문 분야"}]},"光":{"bushu":"儿","six":"회의","pic":"✨","old":"불 위로 빛이 뻗어 나감","parts":[{"c":"火","m":"불","r":"뜻"},{"c":"儿","m":"사람","r":"뜻"}],"bubble":"불(火) 위로 빛이 반짝반짝 뻗어 나가요.","story":"사람(儿)이 불(火)을 들고 빛을 비추는 모습에서 ‘빛’을 뜻해요.","words":[{"w":"光線","ko":"광선","m":"빛의 줄기"},{"w":"觀光","ko":"관광","m":"즐기러 돌아다님"}]},"球":{"bushu":"玉","six":"형성","pic":"⚽","old":"둥글게 구르는 옥구슬","parts":[{"c":"王","m":"옥","r":"뜻"},{"c":"求","m":"구할 구","r":"소리"}],"bubble":"둥글게 구르는 공, 그리고 둥근 지구!","story":"옥(玉)이 뜻을 나타내고 ‘求’가 소리를 내요. 둥글둥글 굴러가는 공이에요.","words":[{"w":"野球","ko":"야구","m":"공을 배트로 치는 운동"},{"w":"地球","ko":"지구","m":"사람이 사는 푸른 별"}]},"今":{"bushu":"人","six":"지사","pic":"📅","old":"지붕 아래 딸랑 방울","parts":[{"c":"今","m":"지붕 아래 방울","r":"모양"}],"bubble":"지붕 아래 방울이 딸랑, 바로 지금 이때!","story":"지붕(亼) 아래에 방울 같은 표시를 두어 바로 ‘이제’를 나타내요.","words":[{"w":"今年","ko":"금년","m":"올해"},{"w":"今日","ko":"금일","m":"오늘"}]},"急":{"bushu":"心","six":"형성","pic":"💨","old":"마음이 조여들 만큼 급함","parts":[{"c":"及","m":"미칠 급","r":"소리"},{"c":"心","m":"마음","r":"뜻"}],"bubble":"마음(心)이 조여들 만큼 몹시 급한 모습!","story":"‘及’이 소리를 내고 마음(心)이 뜻을 나타내요.","words":[{"w":"急行","ko":"급행","m":"빨리 감"},{"w":"緊急","ko":"긴급","m":"매우 다급함"}]},"短":{"bushu":"矢","six":"형성","pic":"📏","old":"짧은 화살 하나만큼 작은 콩","parts":[{"c":"矢","m":"화살","r":"뜻"},{"c":"豆","m":"콩·자","r":"소리"}],"bubble":"화살(矢) 하나만큼 콩(豆)이 짧다는 ‘짧다’!","story":"화살(矢)이 뜻을 나타내고 ‘豆’가 소리를 내요. 화살 하나 길이보다 짧다는 데서 ‘짧다’가 되었어요.","words":[{"w":"短點","ko":"단점","m":"모자란 점"},{"w":"長短","ko":"장단","m":"길고 짧음"}]},"堂":{"bushu":"土","six":"형성","pic":"🏛️","old":"흙 위에 높이 지은 집","parts":[{"c":"尚","m":"높을 상","r":"소리"},{"c":"土","m":"흙","r":"뜻"}],"bubble":"흙(土) 위에 높이 지은 넓은 집, 당!","story":"흙(土)이 뜻을 나타내고 ‘尚’이 소리를 내요. 높고 넓은 큰 집이에요.","words":[{"w":"食堂","ko":"식당","m":"밥을 파는 집"},{"w":"講堂","ko":"강당","m":"여럿이 모이는 큰 방"}]},"代":{"bushu":"人","six":"형성","pic":"🔁","old":"사람이 다른 사람을 대신함","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"弋","m":"주살 익","r":"소리"}],"bubble":"사람(亻)이 다른 사람을 대신해 나서요.","story":"사람(亻)이 뜻을 나타내고 ‘弋’가 소리를 내요.","words":[{"w":"代表","ko":"대표","m":"여럿을 대신하는 사람"},{"w":"時代","ko":"시대","m":"어떤 시기"}]},"對":{"bushu":"寸","six":"회의","pic":"🤝","old":"손에 도구를 들고 마주 대함","parts":[{"c":"丵","m":"길게 뻗은 가지","r":"뜻"},{"c":"寸","m":"손","r":"뜻"}],"bubble":"손에 도구를 들고 마주 대하여 답해요.","story":"손(寸)에 도구를 들고 상대와 마주 서는 모습에서 ‘대하다·마주하다’를 뜻해요.","words":[{"w":"對答","ko":"대답","m":"물음에 답함"},{"w":"反對","ko":"반대","m":"맞서거나 거스름"}]},"圖":{"bushu":"囗","six":"회의","pic":"🗺️","old":"울타리 안에 펼쳐 놓은 지도","parts":[{"c":"囗","m":"울타리","r":"뜻"},{"c":"啚","m":"지도·도읍","r":"뜻"}],"bubble":"울타리 안에 그림과 지도가 펼쳐져 있어요.","story":"울타리(囗) 안에 국경과 마을(啚)을 그려 넣은 ‘지도·그림’이에요.","words":[{"w":"地圖","ko":"지도","m":"땅을 그린 그림"},{"w":"圖書館","ko":"도서관","m":"책을 모아 둔 곳"}]},"讀":{"bushu":"言","six":"형성","pic":"📖","old":"말을 소리 내어 읽는 모습","parts":[{"c":"言","m":"말","r":"뜻"},{"c":"賣","m":"팔 매","r":"소리"}],"bubble":"말(言)을 소리 내어 하나씩 읽는 모습!","story":"말(言)이 뜻을 나타내고 ‘賣’가 소리를 내요.","words":[{"w":"讀書","ko":"독서","m":"책을 읽음"},{"w":"音讀","ko":"음독","m":"소리 내어 읽음"}]},"童":{"bushu":"立","six":"형성","pic":"🧒","old":"마을에서 뛰어노는 아이","parts":[{"c":"立","m":"서다","r":"뜻"},{"c":"里","m":"마을","r":"소리"}],"bubble":"마을(里)에서 뛰어노는 아이, 동심!","story":"마을(里)이 소리를 내고, 머리에 표시를 한 아이(立)가 뜻을 나타내요.","words":[{"w":"兒童","ko":"아동","m":"어린아이"},{"w":"童心","ko":"동심","m":"어린아이 같은 마음"}]},"等":{"bushu":"竹","six":"형성","pic":"📊","old":"대나무쪽을 가지런히 모은 무리","parts":[{"c":"竹","m":"대나무","r":"뜻"},{"c":"寺","m":"절 사","r":"소리"}],"bubble":"대나무(竹) 같은 것끼리 가지런히 모인 무리와 등급!","story":"대나무(竹)가 뜻을 나타내고 ‘寺’가 소리를 내요. 가지런히 같은 것끼리 모은 무리예요.","words":[{"w":"平等","ko":"평등","m":"차별 없이 같음"},{"w":"等級","ko":"등급","m":"높고 낮은 차례"}]},"樂":{"bushu":"木","six":"회의","pic":"🎶","old":"나무 받침 위의 북과 줄","parts":[{"c":"木","m":"나무 받침","r":"뜻"},{"c":"白","m":"북","r":"뜻"},{"c":"幺","m":"줄","r":"뜻"}],"bubble":"나무와 북으로 신나게 연주하며 즐겨요.","story":"나무 받침(木) 위에 북(白)과 줄(幺)을 올려 음악을 연주하는 모습에서 ‘음악·즐겁다’를 뜻해요.","words":[{"w":"音樂","ko":"음악","m":"소리로 만든 예술"},{"w":"樂園","ko":"낙원","m":"즐겁고 편안한 곳"}]},"利":{"bushu":"刀","six":"회의","pic":"🌾","old":"벼를 베는 칼","parts":[{"c":"禾","m":"벼","r":"뜻"},{"c":"刂","m":"칼","r":"뜻"}],"bubble":"벼(禾)를 베어 칼(刂)로 다듬어 이롭게 해요.","story":"벼(禾)를 칼(刂)로 깔끔하게 베는 데서 ‘이롭다·날카롭다’를 뜻해요.","words":[{"w":"利用","ko":"이용","m":"쓸모 있게 씀"},{"w":"利益","ko":"이익","m":"얻는 이로움"}]},"理":{"bushu":"玉","six":"형성","pic":"🧭","old":"옥의 결을 따라 다스림","parts":[{"c":"王","m":"옥","r":"뜻"},{"c":"里","m":"마을 리","r":"소리"}],"bubble":"옥(玉)의 결을 따라 다스리고 정리하는 이치!","story":"옥(玉)이 뜻을 나타내고 ‘里’가 소리를 내요. 옥의 결을 따라 정리한다는 뜻이에요.","words":[{"w":"理由","ko":"이유","m":"까닭"},{"w":"整理","ko":"정리","m":"가지런하게 함"}]},"明":{"bushu":"日","six":"회의","pic":"🌞","old":"해와 달이 함께 떠서 밝음","parts":[{"c":"日","m":"해","r":"뜻"},{"c":"月","m":"달","r":"뜻"}],"bubble":"해(日)와 달(月)이 나란히 떠서 환하게 밝아요.","story":"해(日)와 달(月)이 함께 빛나는 모습에서 ‘밝다’를 뜻해요.","words":[{"w":"說明","ko":"설명","m":"알기 쉽게 풀어 말함"},{"w":"明朗","ko":"명랑","m":"밝고 환함"}]},"聞":{"bushu":"耳","six":"형성","pic":"👂","old":"문 밖에서 귀를 기울여 들음","parts":[{"c":"門","m":"문","r":"소리"},{"c":"耳","m":"귀","r":"뜻"}],"bubble":"문(門) 밖에서 귀(耳)를 기울여 소식을 들어요.","story":"문(門)이 소리를 내고 귀(耳)가 뜻을 나타내요.","words":[{"w":"新聞","ko":"신문","m":"날마다 새 소식을 찍는 글"},{"w":"見聞","ko":"견문","m":"보고 들은 것"}]},"半":{"bushu":"十","six":"회의","pic":"✂️","old":"소를 둘로 딱 나눈 모습","parts":[{"c":"八","m":"나눔","r":"뜻"},{"c":"牛","m":"소","r":"뜻"}],"bubble":"소(牛)를 둘로 딱 나눈 절반!","story":"소(牛)를 가운데에서 둘(八)로 나눈 모습에서 ‘절반’을 뜻해요.","words":[{"w":"半島","ko":"반도","m":"바다로 둘러싸인 땅"},{"w":"半分","ko":"반분","m":"반으로 나눔"}]},"反":{"bushu":"又","six":"회의","pic":"↩️","old":"언덕을 손으로 다시 돌이킴","parts":[{"c":"厂","m":"언덕","r":"뜻"},{"c":"又","m":"손","r":"뜻"}],"bubble":"언덕(厂)을 손(又)으로 다시 돌이키는 모습!","story":"언덕(厂)을 손(又)으로 뒤집는 모습에서 ‘돌이키다·반대’를 뜻해요.","words":[{"w":"反對","ko":"반대","m":"맞서거나 거스름"},{"w":"反省","ko":"반성","m":"자기 행동을 돌아봄"}]},"班":{"bushu":"玉","six":"회의","pic":"🏫","old":"옥을 칼로 나눈 두 무리","parts":[{"c":"王","m":"옥","r":"뜻"},{"c":"刂","m":"칼","r":"뜻"},{"c":"王","m":"옥","r":"뜻"}],"bubble":"옥(玉)을 칼로 나누듯 반으로 나눈 우리 반!","story":"옥 두 개(玨)를 칼(刀)로 가른 데서 ‘나누다·반’을 뜻해요.","words":[{"w":"班長","ko":"반장","m":"반을 이끄는 사람"},{"w":"班別","ko":"반별","m":"반마다"}]},"發":{"bushu":"癶","six":"회의","pic":"🏹","old":"활을 힘껏 쏘아 내보냄","parts":[{"c":"癶","m":"두 발","r":"뜻"},{"c":"弓","m":"활","r":"뜻"},{"c":"殳","m":"창","r":"뜻"}],"bubble":"활(弓)을 힘껏 쏘아 멀리 내보내는 발!","story":"두 발(癶)을 벌리고 활(弓)을 힘껏 쏘는 모습에서 ‘쏘다·출발하다’를 뜻해요.","words":[{"w":"出發","ko":"출발","m":"떠나기 시작함"},{"w":"開發","ko":"개발","m":"새로운 것을 만들어 냄"}]},"放":{"bushu":"攴","six":"형성","pic":"🕊️","old":"가둔 것을 손으로 풀어 놓음","parts":[{"c":"方","m":"방향·모","r":"소리"},{"c":"攵","m":"손으로 침","r":"뜻"}],"bubble":"모(攵)를 들어 가둔 것을 풀어 놓아요.","story":"‘方’이 소리를 내고 손으로 치는 ‘攵’이 뜻을 나타내요. 손을 놓아 자유롭게 한다는 뜻이에요.","words":[{"w":"放學","ko":"방학","m":"학교를 쉬는 기간"},{"w":"開放","ko":"개방","m":"열어 놓음"}]},"部":{"bushu":"邑","six":"형성","pic":"🧩","old":"제사를 함께 올리는 마을의 한 떼","parts":[{"c":"咅","m":"소리 내는 모양","r":"소리"},{"c":"阝","m":"마을","r":"뜻"}],"bubble":"제사(咅)를 함께 올리는 마을(邑)의 한 떼!","story":"‘咅’이 소리를 내고 마을(阝)이 뜻을 나타내요. 마을을 나눈 한 ‘떼·부분’이에요.","words":[{"w":"部分","ko":"부분","m":"전체 중의 한 부분"},{"w":"全部","ko":"전부","m":"있는 것 모두"}]},"分":{"bushu":"刀","six":"회의","pic":"➗","old":"칼로 여덟 조각으로 나눔","parts":[{"c":"八","m":"여덟·나눔","r":"뜻"},{"c":"刀","m":"칼","r":"뜻"}],"bubble":"칼(刀)로 여덟(八)을 가르듯 나누는 것!","story":"칼(刀)로 물건을 둘(八)로 가르는 모습에서 ‘나누다’를 뜻해요.","words":[{"w":"部分","ko":"부분","m":"전체 중의 한 부분"},{"w":"三分","ko":"삼분","m":"셋으로 나눔"}]},"社":{"bushu":"示","six":"형성","pic":"🏛️","old":"제사를 지내려 흙에 모이는 사람들","parts":[{"c":"示","m":"제사","r":"뜻"},{"c":"土","m":"흙","r":"소리"}],"bubble":"제사(示)를 지내려 흙(土)에 모이는 사람들!","story":"제사(示)가 뜻을 나타내고 ‘土’가 소리를 내요. 제사 지내는 터에서 ‘모임·사회’가 되었어요.","words":[{"w":"社會","ko":"사회","m":"사람들이 함께 이루는 세상"},{"w":"會社","ko":"회사","m":"사업을 하는 곳"}]},"書":{"bushu":"曰","six":"형성","pic":"📖","old":"붓을 잡고 글을 씀","parts":[{"c":"聿","m":"붓","r":"뜻"},{"c":"者","m":"사람 자","r":"소리"}],"bubble":"붓(聿)을 잡고 종이에 글을 쓰는 모습!","story":"붓(聿)이 뜻을 나타내고 ‘者’가 소리를 내요.","words":[{"w":"圖書","ko":"도서","m":"책"},{"w":"書店","ko":"서점","m":"책을 파는 가게"}]},"線":{"bushu":"糸","six":"형성","pic":"🧵","old":"실을 길게 늘어놓은 줄","parts":[{"c":"糸","m":"실","r":"뜻"},{"c":"泉","m":"샘 천","r":"소리"}],"bubble":"실(糸)을 길게 늘어놓은 가는 줄!","story":"실(糸)이 뜻을 나타내고 ‘泉’이 소리를 내요.","words":[{"w":"路線","ko":"노선","m":"다니는 길"},{"w":"光線","ko":"광선","m":"빛의 줄기"}]},"雪":{"bushu":"雨","six":"회의","pic":"❄️","old":"비가 추워져 내리는 눈","parts":[{"c":"雨","m":"비","r":"뜻"},{"c":"彐","m":"빗자루","r":"뜻"}],"bubble":"비(雨)가 추워져 하얗게 핀 눈송이!","story":"하늘(雨)에서 비가 빗자루(彐)로 쓸어 내리듯 하얗게 내리는 ‘눈’이에요.","words":[{"w":"白雪","ko":"백설","m":"하얀 눈"},{"w":"大雪","ko":"대설","m":"많이 내린 눈"}]},"成":{"bushu":"戈","six":"형성","pic":"✅","old":"도끼로 땅을 찍어 일을 이룸","parts":[{"c":"戊","m":"창","r":"뜻"},{"c":"丁","m":"고을 정","r":"소리"}],"bubble":"도끼(戊)로 땅을 찍어 마침내 일을 이루어요.","story":"‘丁’이 소리를 내고 창(戈)이 뜻을 나타내요. 무기로 땅을 다스려 일을 이룬다는 뜻이에요.","words":[{"w":"成功","ko":"성공","m":"일을 이루어 냄"},{"w":"完成","ko":"완성","m":"다 이루어 냄"}]},"省":{"bushu":"目","six":"회의","pic":"👀","old":"눈을 가늘게 뜨고 살핌","parts":[{"c":"少","m":"적게","r":"뜻"},{"c":"目","m":"눈","r":"뜻"}],"bubble":"눈(目)을 가늘게 뜨고 살펴보는 ‘살피다’!","story":"작은(少) 눈(目)으로 가늘게 뜨고 들여다보는 모습에서 ‘살피다’를 뜻해요.","words":[{"w":"反省","ko":"반성","m":"자기 행동을 돌아봄"},{"w":"省略","ko":"생략","m":"줄여 빠뜨림"}]},"消":{"bushu":"水","six":"형성","pic":"🫧","old":"물이 불을 끄면 연기처럼 사라짐","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"肖","m":"닮을 초","r":"소리"}],"bubble":"물(氵)이 불을 끄면 연기처럼 사라져요.","story":"물(氵)이 뜻을 나타내고 ‘肖’가 소리를 내요. 물에 스며 없어진다는 뜻이에요.","words":[{"w":"消火","ko":"소화","m":"불을 끔"},{"w":"消失","ko":"소실","m":"사라져 없어짐"}]},"術":{"bushu":"行","six":"형성","pic":"🎨","old":"길을 걸으며 익힌 솜씨","parts":[{"c":"行","m":"길","r":"뜻"},{"c":"朮","m":"길 몰","r":"소리"}],"bubble":"길(行)을 걸으며 익힌 솜씨와 재주!","story":"‘朮’이 소리를 내고 길(行)이 뜻을 나타내요. 길을 가며 익힌 ‘재주·기술’이에요.","words":[{"w":"技術","ko":"기술","m":"익힌 솜씨"},{"w":"美術","ko":"미술","m":"아름다움을 표현하는 예술"}]},"始":{"bushu":"女","six":"형성","pic":"🌱","old":"여자가 아이를 낳듯 시작","parts":[{"c":"女","m":"여자","r":"뜻"},{"c":"台","m":"별 태","r":"소리"}],"bubble":"여자(女)가 아이를 낳듯 무엇이 비로소 시작!","story":"여자(女)가 뜻을 나타내고 ‘台’가 소리를 내요. 아이가 태어나는 데서 ‘비로소 시작’을 뜻해요.","words":[{"w":"始作","ko":"시작","m":"처음으로 함"},{"w":"開始","ko":"개시","m":"일을 처음으로 시작함"}]},"身":{"bushu":"身","six":"상형","pic":"🧍","old":"몸과 팔을 그린 사람","parts":[{"c":"身","m":"몸","r":"모양"}],"bubble":"몸과 팔을 그린 사람의 몸!","story":"임신한 사람의 배가 불룩한 모습을 본떠 ‘몸’을 뜻해요.","words":[{"w":"自身","ko":"자신","m":"제 몸"},{"w":"身體","ko":"신체","m":"사람의 몸"}]},"神":{"bushu":"示","six":"형성","pic":"✨","old":"제단 앞에 나타나는 보이지 않는 신","parts":[{"c":"示","m":"제단","r":"뜻"},{"c":"申","m":"펼 신","r":"소리"}],"bubble":"제단(示) 앞에 나타나는 보이지 않는 신!","story":"제단(示)이 뜻을 나타내고 ‘申’이 소리를 내요.","words":[{"w":"精神","ko":"정신","m":"마음과 생각"},{"w":"神話","ko":"신화","m":"옛날의 신 이야기"}]},"信":{"bushu":"人","six":"회의","pic":"🤝","old":"사람이 말을 지키는 모습","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"言","m":"말","r":"뜻"}],"bubble":"사람(亻)이 말(言)을 지키면 믿을 수 있어요.","story":"사람(亻)이 말(言)을 지키는 모습에서 ‘믿다’를 뜻해요.","words":[{"w":"信用","ko":"신용","m":"믿고 씀"},{"w":"確信","ko":"확신","m":"굳게 믿음"}]},"新":{"bushu":"斤","six":"형성","pic":"🆕","old":"도끼로 새로 베어 낸 나무","parts":[{"c":"亲","m":"새 싹","r":"소리"},{"c":"斤","m":"도끼","r":"뜻"}],"bubble":"도끼(斤)로 새로 베어 낸 나무처럼 새롭다!","story":"도끼(斤)로 나무를 새로 베어 내는 데서 ‘새롭다’를 뜻해요. ‘亲’이 소리를 내요.","words":[{"w":"新年","ko":"신년","m":"새해"},{"w":"最新","ko":"최신","m":"가장 새로운 것"}]},"弱":{"bushu":"弓","six":"회의","pic":"🍃","old":"활 두 개에 약하게 걸린 깃","parts":[{"c":"弓","m":"활","r":"뜻"},{"c":"彡","m":"약한 깃털","r":"뜻"},{"c":"弓","m":"활","r":"뜻"}],"bubble":"활(弓) 두 개에 깃이 약하게 걸린 모양, 약하다!","story":"활(弓) 두 개에 약한 깃털(彡)이 붙어 있는 모습에서 ‘약하다’를 뜻해요.","words":[{"w":"弱點","ko":"약점","m":"모자란 점"},{"w":"强弱","ko":"강약","m":"센 것과 약한 것"}]},"藥":{"bushu":"艸","six":"형성","pic":"💊","old":"풀을 달여 즐겁게 낫게 하는 약","parts":[{"c":"艹","m":"풀","r":"뜻"},{"c":"樂","m":"즐길 락","r":"소리"}],"bubble":"풀(艹)을 달여 즐겁게(樂) 낫게 하는 약!","story":"풀(艹)이 뜻을 나타내고 ‘樂’이 소리를 내요. 풀로 만든 ‘약’이에요.","words":[{"w":"藥局","ko":"약국","m":"약을 파는 곳"},{"w":"藥品","ko":"약품","m":"약으로 쓰는 물건"}]},"業":{"bushu":"木","six":"회의","pic":"🏗️","old":"나무 받침에 장식한 일 도구","parts":[{"c":"木","m":"나무 받침","r":"뜻"},{"c":"丵","m":"톱니 같은 장식","r":"뜻"}],"bubble":"나무를 받침대에 세워 힘껏 일하는 업!","story":"나무 받침(木) 위에 톱니 장식(丵)을 세운 모습에서 ‘일·업’을 뜻하게 되었어요.","words":[{"w":"事業","ko":"사업","m":"목적을 세워 하는 일"},{"w":"作業","ko":"작업","m":"일을 함"}]},"勇":{"bushu":"力","six":"형성","pic":"🦁","old":"힘을 모아 앞으로 나아감","parts":[{"c":"甬","m":"종·길","r":"소리"},{"c":"力","m":"힘","r":"뜻"}],"bubble":"힘(力)을 모아 앞으로 나아가는 씩씩함!","story":"‘甬’이 소리를 내고 힘(力)이 뜻을 나타내요.","words":[{"w":"勇氣","ko":"용기","m":"겁내지 않는 마음"},{"w":"勇敢","ko":"용감","m":"씩씩하고 겁이 없음"}]},"用":{"bushu":"用","six":"상형","pic":"🧰","old":"울타리에 뚫린 구멍","parts":[{"c":"用","m":"쓸 도구","r":"모양"}],"bubble":"울타리에 뚫린 구멍으로 무엇을 ‘쓴다’!","story":"울타리에 낸 출입구나 종 모양의 도구에서 ‘쓰다’를 뜻하게 되었어요.","words":[{"w":"使用","ko":"사용","m":"쓰임"},{"w":"用品","ko":"용품","m":"쓰는 물건"}]},"運":{"bushu":"辵","six":"형성","pic":"🚚","old":"군사가 수레를 옮기며 움직임","parts":[{"c":"辵","m":"길","r":"뜻"},{"c":"軍","m":"군사 군","r":"소리"}],"bubble":"군사(軍)가 수레를 옮기며 움직이는 운!","story":"길(辵)이 뜻을 나타내고 ‘軍’이 소리를 내요.","words":[{"w":"運動","ko":"운동","m":"몸을 움직여 힘을 기름"},{"w":"運命","ko":"운명","m":"타고난 운과 목숨"}]},"音":{"bushu":"音","six":"회의","pic":"🎵","old":"입에서 나는 말과 악기 소리","parts":[{"c":"立","m":"서다","r":"뜻"},{"c":"曰","m":"말하다","r":"뜻"}],"bubble":"입에서 나는 말과 악기 소리가 모인 소리!","story":"입(曰)에서 소리를 내어(立) ‘소리’를 뜻해요.","words":[{"w":"音樂","ko":"음악","m":"소리로 만든 예술"},{"w":"發音","ko":"발음","m":"소리를 냄"}]},"飮":{"bushu":"食","six":"형성","pic":"🥤","old":"입을 벌려 국물을 꿀꺽 마심","parts":[{"c":"食","m":"밥","r":"뜻"},{"c":"欠","m":"입 벌림","r":"소리"}],"bubble":"입을 벌려 국물을 꿀꺽 마셔요.","story":"밥(食)이 뜻을 나타내고 ‘欠’이 소리를 내요. 입을 벌려 ‘마시다’를 뜻해요.","words":[{"w":"飮食","ko":"음식","m":"먹고 마시는 것"},{"w":"飮料","ko":"음료","m":"마시는 물"}]},"意":{"bushu":"心","six":"형성","pic":"💭","old":"소리와 마음이 모인 뜻","parts":[{"c":"音","m":"소리","r":"소리"},{"c":"心","m":"마음","r":"뜻"}],"bubble":"소리(音)와 마음(心)이 모여 마음속 뜻이 돼요.","story":"‘音’이 소리를 내고 마음(心)이 뜻을 나타내요. 마음속에 떠오르는 생각이 ‘뜻’이에요.","words":[{"w":"意見","ko":"의견","m":"생각"},{"w":"意味","ko":"의미","m":"뜻과 깊이"}]},"作":{"bushu":"人","six":"형성","pic":"🔨","old":"사람이 톱질하듯 무언가를 지음","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"乍","m":"지을 작","r":"소리"}],"bubble":"사람(亻)이 톱질하듯 무언가를 지어요.","story":"사람(亻)이 뜻을 나타내고 ‘乍’가 소리를 내요.","words":[{"w":"作業","ko":"작업","m":"일을 함"},{"w":"作文","ko":"작문","m":"글을 지음"}]},"昨":{"bushu":"日","six":"형성","pic":"🗓️","old":"해가 지나간 바로 어제","parts":[{"c":"日","m":"해","r":"뜻"},{"c":"乍","m":"지을 작","r":"소리"}],"bubble":"해(日)가 지나간 바로 어제!","story":"해(日)가 뜻을 나타내고 ‘乍’가 소리를 내요. 해가 이미 지나간 ‘어제’예요.","words":[{"w":"昨日","ko":"작일","m":"어제"},{"w":"昨年","ko":"작년","m":"지난해"}]},"才":{"bushu":"手","six":"상형","pic":"🌟","old":"땅을 뚫고 나오는 새싹","parts":[{"c":"才","m":"싹","r":"모양"}],"bubble":"새싹이 땅을 뚫고 나오는 솜씨, 재주!","story":"땅을 뚫고 올라오는 새싹의 모습에서 ‘재주·겨우’를 뜻해요.","words":[{"w":"才能","ko":"재능","m":"타고난 재주"},{"w":"天才","ko":"천재","m":"타고난 재주가 뛰어난 사람"}]},"戰":{"bushu":"戈","six":"형성","pic":"⚔️","old":"창을 들고 맞서 싸움","parts":[{"c":"單","m":"홀로 단","r":"소리"},{"c":"戈","m":"창","r":"뜻"}],"bubble":"창(戈)을 들고 맞서 싸우는 전쟁!","story":"‘單’이 소리를 내고 창(戈)이 뜻을 나타내요.","words":[{"w":"戰爭","ko":"전쟁","m":"나라끼리 싸움"},{"w":"挑戰","ko":"도전","m":"맞서 겨룸"}]},"庭":{"bushu":"广","six":"형성","pic":"🌳","old":"집 앞 넓은 뜰","parts":[{"c":"广","m":"지붕","r":"뜻"},{"c":"廷","m":"법정 정","r":"소리"}],"bubble":"집(广) 앞 넓은 뜰에서 가족이 쉬어요.","story":"지붕(广)이 뜻을 나타내고 ‘廷’이 소리를 내요. 집 앞의 넓은 ‘뜰’이에요.","words":[{"w":"家庭","ko":"가정","m":"가족이 사는 집"},{"w":"庭園","ko":"정원","m":"집 앞에 가꾼 동산"}]},"第":{"bushu":"竹","six":"형성","pic":"🥇","old":"대나무쪽에 순서대로 매긴 차례","parts":[{"c":"竹","m":"대나무","r":"뜻"},{"c":"弟","m":"아우 제","r":"소리"}],"bubble":"대나무(竹) 순서대로 매긴 등수와 차례!","story":"대나무(竹)가 뜻을 나타내고 ‘弟’가 소리를 내요. 대나무쪽에 차례를 적던 데서 ‘차례’가 되었어요.","words":[{"w":"第一","ko":"제일","m":"맨 첫째"},{"w":"第三","ko":"제삼","m":"세 번째"}]},"題":{"bushu":"頁","six":"형성","pic":"🏷️","old":"머리에 붙여 놓은 제목","parts":[{"c":"是","m":"이 시","r":"소리"},{"c":"頁","m":"머리","r":"뜻"}],"bubble":"머리(頁)에 붙여 놓은 이(是) 문제의 제목!","story":"‘是’가 소리를 내고 머리(頁)가 뜻을 나타내요. 이마에 붙인 ‘제목’이에요.","words":[{"w":"問題","ko":"문제","m":"풀어야 할 일"},{"w":"題目","ko":"제목","m":"글의 이름"}]},"注":{"bushu":"水","six":"형성","pic":"💧","old":"물이 주인을 향해 쏟아짐","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"主","m":"임금 주","r":"소리"}],"bubble":"물(氵)이 주인(主)을 향해 쏟아져요.","story":"물(氵)이 뜻을 나타내고 ‘主’가 소리를 내요. 물을 쏟아 붓는다는 뜻이에요.","words":[{"w":"注目","ko":"주목","m":"한곳을 집중해서 봄"},{"w":"注文","ko":"주문","m":"물건을 사 달라고 청함"}]},"集":{"bushu":"隹","six":"회의","pic":"🐦","old":"나무 위에 새들이 모여 앉음","parts":[{"c":"隹","m":"새","r":"뜻"},{"c":"木","m":"나무","r":"뜻"}],"bubble":"나무(木) 위에 새들이 모여 앉은 ‘모이다’!","story":"나무(木) 위에 여러 새(隹)가 모여 앉은 모습이에요.","words":[{"w":"集合","ko":"집합","m":"여럿이 모임"},{"w":"收集","ko":"수집","m":"모아 들임"}]},"窓":{"bushu":"穴","six":"형성","pic":"🪟","old":"굴뚝과 구멍으로 빛이 드는 창","parts":[{"c":"穴","m":"구멍","r":"뜻"},{"c":"囱","m":"굴뚝","r":"뜻"}],"bubble":"굴뚝(囱)과 구멍(穴)으로 빛이 들어오는 창!","story":"구멍(穴)이 뜻을 나타내고 ‘悤’이 소리를 내요. 집에 뚫어 놓은 ‘창’이에요.","words":[{"w":"窓門","ko":"창문","m":"창에 단 문"},{"w":"窓가","ko":"창가","m":"창문 곁"}]},"淸":{"bushu":"水","six":"형성","pic":"💧","old":"물과 푸른 빛이 만나 맑음","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"靑","m":"푸를 청","r":"소리"}],"bubble":"물(氵)과 푸른(靑) 빛이 만나 맑아요.","story":"물(氵)이 뜻을 나타내고 ‘靑’이 소리를 내요.","words":[{"w":"淸掃","ko":"청소","m":"더럽힌 것을 씻음"},{"w":"淸水","ko":"청수","m":"맑은 물"}]},"體":{"bushu":"骨","six":"형성","pic":"🧍","old":"뼈가 풍성히 갖춰진 몸","parts":[{"c":"骨","m":"뼈","r":"뜻"},{"c":"豊","m":"풍성할 례","r":"소리"}],"bubble":"뼈(骨)가 풍성히(豊) 갖춰진 우리 몸!","story":"뼈(骨)가 뜻을 나타내고 ‘豊’이 소리를 내요.","words":[{"w":"身體","ko":"신체","m":"사람의 몸"},{"w":"體育","ko":"체육","m":"몸을 건강하게 기름"}]},"表":{"bushu":"衣","six":"회의","pic":"🧥","old":"옷 위에 겉털을 덮어 입음","parts":[{"c":"衣","m":"옷","r":"뜻"},{"c":"毛","m":"털","r":"뜻"}],"bubble":"옷(衣) 위로 겉을 덮어 드러내는 표!","story":"옷(衣) 위에 털(毛)을 덮어 겉옷을 입던 모습에서 ‘겉·드러내다’를 뜻해요.","words":[{"w":"發表","ko":"발표","m":"여럿 앞에 드러내 알림"},{"w":"表面","ko":"표면","m":"겉으로 드러난 면"}]},"風":{"bushu":"風","six":"형성","pic":"🌬️","old":"벌레처럼 살랑살랑 부는 바람","parts":[{"c":"凡","m":"무릇 범","r":"소리"},{"c":"虫","m":"벌레","r":"뜻"}],"bubble":"벌레(虫)처럼 살랑살랑 부는 바람!","story":"‘凡’이 소리를 내고, 바람에 날리는 벌레(虫)가 뜻을 나타내요.","words":[{"w":"風船","ko":"풍선","m":"바람을 넣은 공"},{"w":"颱風","ko":"태풍","m":"크게 부는 바람"}]},"幸":{"bushu":"干","six":"회의","pic":"🍀","old":"발목 형틀이 풀려 다행인 모습","parts":[{"c":"土","m":"흙","r":"뜻"},{"c":"干","m":"방패·형틀","r":"뜻"}],"bubble":"큰(大) 복을 받아 기쁜 다행과 행복!","story":"원래 죄인의 발목을 잡던 형틀이었어요. 풀려나면 ‘다행’이라 여겨 ‘행복’을 뜻하게 되었어요.","words":[{"w":"幸福","ko":"행복","m":"기쁘고 만족함"},{"w":"幸運","ko":"행운","m":"뜻밖의 좋은 운"}]},"現":{"bushu":"玉","six":"형성","pic":"✨","old":"임금이 걸어 나와 눈앞에 나타남","parts":[{"c":"王","m":"옥","r":"뜻"},{"c":"見","m":"볼 견","r":"소리"}],"bubble":"임금(王)이 걸어 나와 눈앞에 나타나요.","story":"옥(玉)이 뜻을 나타내고 ‘見’이 소리를 내요. 또렷이 ‘나타나다’를 뜻해요.","words":[{"w":"現在","ko":"현재","m":"지금"},{"w":"表現","ko":"표현","m":"생각을 드러냄"}]},"形":{"bushu":"彡","six":"형성","pic":"🟢","old":"세 줄 무늬로 그려 낸 겉모양","parts":[{"c":"开","m":"평평한 땅","r":"소리"},{"c":"彡","m":"무늬","r":"뜻"}],"bubble":"세 줄(彡)로 그려 낸 겉모양과 형체!","story":"‘开(幵)’이 소리를 내고, 무늬(彡)가 뜻을 나타내요.","words":[{"w":"形成","ko":"형성","m":"이루어 짐"},{"w":"圖形","ko":"도형","m":"그림 모양"}]},"和":{"bushu":"口","six":"형성","pic":"🎵","old":"곡식과 입이 어울려 화해","parts":[{"c":"禾","m":"곡식","r":"소리"},{"c":"口","m":"입","r":"뜻"}],"bubble":"곡식(禾)과 입(口)이 어울려 사이좋게 화해!","story":"‘禾’가 소리를 내고 입(口)이 뜻을 나타내요. 여럿이 입으로 노래하며 어울린다는 데서 ‘화하다’가 되었어요.","words":[{"w":"平和","ko":"평화","m":"다툼 없이 화목함"},{"w":"和氣","ko":"화기","m":"사이좋은 기운"}]},"會":{"bushu":"曰","six":"회의","pic":"👥","old":"사람이 구름처럼 여럿이 모임","parts":[{"c":"亼","m":"모이다","r":"뜻"},{"c":"曰","m":"말하다","r":"뜻"}],"bubble":"사람(人)과 구름(雲)처럼 여럿이 모이는 회!","story":"사람(人)이 모여 말(曰)하며 함께 밥을 먹는 모습에서 ‘모이다’를 뜻해요.","words":[{"w":"會社","ko":"회사","m":"사업을 하는 곳"},{"w":"運動會","ko":"운동회","m":"여럿이 모여 하는 운동 잔치"}]},"感":{"bushu":"心","six":"형성","pic":"💓","old":"마음이 다 함께 움직임","parts":[{"c":"咸","m":"다 함께","r":"소리"},{"c":"心","m":"마음","r":"뜻"}],"bubble":"마음(心)이 다 함께(咸) 움직여 느껴지는 감정!","story":"‘咸’이 소리를 내고 마음(心)이 뜻을 나타내요.","words":[{"w":"感氣","ko":"감기","m":"콧물이 나고 몸이 아픈 병"},{"w":"感謝","ko":"감사","m":"고마워함"}]},"強":{"bushu":"弓","six":"형성","pic":"💪","old":"활을 힘껏 당겨 벌레도 튕김","parts":[{"c":"弓","m":"활","r":"뜻"},{"c":"虫","m":"벌레","r":"뜻"}],"bubble":"활(弓)을 힘껏 당겨 벌레(虫)도 튕겨 낼 만큼 강해요.","story":"활(弓)을 힘껏 당기는 데서 ‘강하다’를 뜻해요.","words":[{"w":"強國","ko":"강국","m":"힘센 나라"},{"w":"最強","ko":"최강","m":"가장 강함"}]},"開":{"bushu":"門","six":"형성","pic":"🚪","old":"문 빗장을 두 손으로 여는 모습","parts":[{"c":"門","m":"문","r":"뜻"},{"c":"开","m":"빗장을 여는 두 손","r":"소리"}],"bubble":"문(門) 빗장을 두 손으로 밀어 활짝 열어요.","story":"문(門)이 뜻을 나타내고 ‘开’가 소리를 내요.","words":[{"w":"公開","ko":"공개","m":"여럿에게 드러냄"},{"w":"開發","ko":"개발","m":"새로운 것을 만들어 냄"}]},"京":{"bushu":"亠","six":"상형","pic":"🏯","old":"높은 누각이 솟은 서울","parts":[{"c":"京","m":"높은 누각","r":"모양"}],"bubble":"높은 누각이 우뚝 솟은 임금님의 서울!","story":"높고 큰 누각의 모습에서 임금이 사는 ‘서울’을 뜻하게 되었어요.","words":[{"w":"京畿","ko":"경기","m":"서울을 둘러싼 지방"},{"w":"京城","ko":"경성","m":"옛날 서울의 이름"}]},"古":{"bushu":"口","six":"회의","pic":"🏺","old":"열 세대의 입을 거쳐 온 옛날","parts":[{"c":"十","m":"열 세대","r":"뜻"},{"c":"口","m":"입·사람","r":"뜻"}],"bubble":"열(十) 세대의 입(口)을 거쳐 내려온 옛날!","story":"열(十) 세대의 입(口)을 거쳐 전해 온 이야기라는 데서 ‘옛’을 뜻해요.","words":[{"w":"古代","ko":"고대","m":"아주 오래전 시대"},{"w":"古今","ko":"고금","m":"옛날과 지금"}]},"苦":{"bushu":"艸","six":"형성","pic":"😖","old":"풀처럼 쓴 나물 맛","parts":[{"c":"艹","m":"풀","r":"뜻"},{"c":"古","m":"옛 고","r":"소리"}],"bubble":"풀(艹)처럼 쓴 나물 맛, 힘들고 쓴 고생!","story":"풀(艹)이 뜻을 나타내고 ‘古’가 소리를 내요. 쓴 풀처럼 ‘쓰다·괴롭다’를 뜻해요.","words":[{"w":"苦痛","ko":"고통","m":"괴로운 아픔"},{"w":"辛苦","ko":"신고","m":"힘들고 애씀"}]},"交":{"bushu":"亠","six":"상형","pic":"🚸","old":"다리를 꼰 사람의 모습","parts":[{"c":"交","m":"다리를 꼰 사람","r":"모양"}],"bubble":"다리를 꼰 두 다리처럼 서로 사귀고 오가는 것!","story":"다리를 꼰 사람이 서 있는 모습에서 ‘사귀다·오가다’를 뜻해요.","words":[{"w":"交通","ko":"교통","m":"차와 사람이 오감"},{"w":"交換","ko":"교환","m":"서로 바꿈"}]},"區":{"bushu":"匸","six":"회의","pic":"🗂️","old":"상자 안에 세 개의 입을 나눠 담음","parts":[{"c":"匸","m":"상자","r":"뜻"},{"c":"品","m":"물건 세 개","r":"뜻"}],"bubble":"상자(匸) 안에 세 개의 입(品)을 나눠 담은 구역!","story":"상자(匸) 안에 물건(品)을 나누어 담는 모습에서 ‘구역·나누다’를 뜻해요.","words":[{"w":"區域","ko":"구역","m":"나누어 놓은 범위"},{"w":"區分","ko":"구분","m":"나누어 가름"}]},"郡":{"bushu":"邑","six":"형성","pic":"🏘️","old":"임금의 땅을 나눈 고을","parts":[{"c":"君","m":"임금 군","r":"소리"},{"c":"阝","m":"마을","r":"뜻"}],"bubble":"임금(君)의 땅(邑)을 나눈 고을!","story":"‘君’이 소리를 내고 마을(阝)이 뜻을 나타내요.","words":[{"w":"郡守","ko":"군수","m":"군을 다스리는 우두머리"},{"w":"郡民","ko":"군민","m":"군에 사는 사람들"}]},"根":{"bushu":"木","six":"형성","pic":"🌱","old":"나무 아래로 뻗은 질긴 뿌리","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"艮","m":"그칠 간","r":"소리"}],"bubble":"나무(木)의 아래로 뻗은 질긴 뿌리!","story":"나무(木)가 뜻을 나타내고 ‘艮’이 소리를 내요.","words":[{"w":"根本","ko":"근본","m":"일의 바탕"},{"w":"根源","ko":"근원","m":"사물이 시작되는 바탕"}]},"近":{"bushu":"辵","six":"형성","pic":"📍","old":"길을 따라 금방 닿는 가까움","parts":[{"c":"辵","m":"길","r":"뜻"},{"c":"斤","m":"도끼 근","r":"소리"}],"bubble":"길(辵)을 따라 금방 도착하는 가까운 거리!","story":"길(辵)이 뜻을 나타내고 ‘斤’이 소리를 내요.","words":[{"w":"近處","ko":"근처","m":"가까운 곳"},{"w":"最近","ko":"최근","m":"요즘"}]},"級":{"bushu":"糸","six":"형성","pic":"🪜","old":"실로 이어 붙인 계단 같은 등급","parts":[{"c":"糸","m":"실","r":"뜻"},{"c":"及","m":"미칠 급","r":"소리"}],"bubble":"실(糸)로 이어 붙인 계단 같은 등급!","story":"실(糸)이 뜻을 나타내고 ‘及’이 소리를 내요. 실로 차례로 이은 ‘등급’이에요.","words":[{"w":"等級","ko":"등급","m":"높고 낮은 차례"},{"w":"高級","ko":"고급","m":"높은 등급"}]},"多":{"bushu":"夕","six":"회의","pic":"➕","old":"저녁이 두 번 겹침","parts":[{"c":"夕","m":"저녁","r":"뜻"},{"c":"夕","m":"저녁","r":"뜻"}],"bubble":"저녁(夕)이 두 번 겹칠 만큼 많다는 뜻!","story":"저녁(夕)이 두 번 겹칠 만큼 오래 걸린다는 데서 ‘많다’를 뜻해요.","words":[{"w":"多數","ko":"다수","m":"많은 수"},{"w":"多樣","ko":"다양","m":"여러 가지 모양"}]},"待":{"bushu":"彳","six":"형성","pic":"⏳","old":"길에 서서 기다림","parts":[{"c":"彳","m":"길","r":"뜻"},{"c":"寺","m":"절 사","r":"소리"}],"bubble":"길(彳)에 서서 절(寺)까지 기다리고 기다려요.","story":"길(彳)이 뜻을 나타내고 ‘寺’가 소리를 내요.","words":[{"w":"待機","ko":"대기","m":"차례를 기다림"},{"w":"期待","ko":"기대","m":"바라고 기다림"}]},"度":{"bushu":"广","six":"형성","pic":"📏","old":"집 아래 손으로 한 뼘씩 잼","parts":[{"c":"广","m":"집","r":"뜻"},{"c":"又","m":"손","r":"뜻"}],"bubble":"집(广) 아래 손(又)으로 한 뼘씩 재는 법도!","story":"집(广) 아래에서 손(又)으로 길이를 재던 데서 ‘재다·법도’를 뜻해요.","words":[{"w":"溫度","ko":"온도","m":"따뜻함의 정도"},{"w":"年度","ko":"연도","m":"한 해의 기간"}]},"頭":{"bushu":"頁","six":"형성","pic":"😀","old":"콩처럼 둥근 머리","parts":[{"c":"豆","m":"콩 두","r":"소리"},{"c":"頁","m":"머리","r":"뜻"}],"bubble":"머리(頁)와 콩(豆)처럼 둥근 머리!","story":"‘豆’가 소리를 내고 머리(頁)가 뜻을 나타내요.","words":[{"w":"頭痛","ko":"두통","m":"머리가 아픈 병"},{"w":"頭腦","ko":"두뇌","m":"머리와 생각"}]},"例":{"bushu":"人","six":"형성","pic":"📋","old":"사람이 차례대로 지켜 온 법식","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"列","m":"늘어설 렬","r":"소리"}],"bubble":"사람(亻)이 지켜 온 차례(列)대로 하는 법식!","story":"사람(亻)이 뜻을 나타내고 ‘列’이 소리를 내요.","words":[{"w":"例題","ko":"예제","m":"보기로 드는 문제"},{"w":"例外","ko":"예외","m":"보통과 다름"}]},"禮":{"bushu":"示","six":"형성","pic":"🙇","old":"제단 앞에서 곡식을 올리며 예를 갖춤","parts":[{"c":"示","m":"제단","r":"뜻"},{"c":"豊","m":"풍성할 례","r":"소리"}],"bubble":"제단(示) 앞에서 곡식(豊)을 올리며 예를 갖춰요.","story":"제단(示)이 뜻을 나타내고 ‘豊’이 소리를 내요.","words":[{"w":"禮節","ko":"예절","m":"공손한 태도와 범절"},{"w":"謝禮","ko":"사례","m":"고맙다는 뜻으로 드리는 예"}]},"路":{"bushu":"足","six":"형성","pic":"🛣️","old":"발이 각자 걷는 저마다의 길","parts":[{"c":"足","m":"발","r":"뜻"},{"c":"各","m":"각각 각","r":"소리"}],"bubble":"발(足)이 각(各)자로 걷는 저마다의 길!","story":"발(足)이 뜻을 나타내고 ‘各’이 소리를 내요.","words":[{"w":"道路","ko":"도로","m":"사람과 차가 다니는 길"},{"w":"路線","ko":"노선","m":"다니는 길"}]},"綠":{"bushu":"糸","six":"형성","pic":"🟢","old":"실처럼 새록새록 돋는 푸른 빛","parts":[{"c":"糸","m":"실","r":"뜻"},{"c":"彔","m":"새길 록","r":"소리"}],"bubble":"실(糸)처럼 새록새록 돋는 푸른 빛!","story":"실(糸)이 뜻을 나타내고 ‘彔’이 소리를 내요. 풀과 나뭇잎의 ‘푸른빛’이에요.","words":[{"w":"綠色","ko":"녹색","m":"푸른 빛깔"},{"w":"綠地","ko":"녹지","m":"풀이나 나무가 있는 땅"}]},"李":{"bushu":"木","six":"형성","pic":"🍑","old":"나무에 열린 오얏 열매","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"子","m":"아들 자","r":"소리"}],"bubble":"나무(木)에 열린 달콤한 오얏 열매!","story":"나무(木)가 뜻을 나타내고 ‘子’가 소리를 내요. 자두 같은 ‘오얏’ 열매이자 우리나라 성씨예요.","words":[{"w":"李氏","ko":"이씨","m":"이씨 성"},{"w":"桃李","ko":"도리","m":"복숭아와 오얏"}]},"美":{"bushu":"羊","six":"회의","pic":"💐","old":"큰 양처럼 풍성함","parts":[{"c":"羊","m":"양","r":"뜻"},{"c":"大","m":"큰","r":"뜻"}],"bubble":"큰(大) 양(羊)처럼 풍성하고 아름답다!","story":"큰(大) 양(羊)은 살찌고 풍성해서 ‘아름답다’를 뜻하게 되었어요.","words":[{"w":"美術","ko":"미술","m":"아름다움을 표현하는 예술"},{"w":"美貌","ko":"미모","m":"고운 얼굴"}]},"米":{"bushu":"米","six":"상형","pic":"🍙","old":"십자가 그어진 쌀알","parts":[{"c":"米","m":"쌀알","r":"모양"}],"bubble":"가운데 십자가 그어진 쌀알 모양!","story":"쌀알이 흩어져 있는 모습을 본떴어요. 십자 부분은 쌀알을 담던 그릇 테두리예요.","words":[{"w":"米穀","ko":"미곡","m":"쌀과 곡식"},{"w":"白米","ko":"백미","m":"흰쌀"}]},"朴":{"bushu":"木","six":"형성","pic":"🌳","old":"나무 껍질처럼 소박한 성","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"卜","m":"점 복","r":"소리"}],"bubble":"나무(木) 껍질처럼 소박하고 순박한 성씨!","story":"나무(木)가 뜻을 나타내고 ‘卜’이 소리를 내요. 꾸밈없이 ‘소박하다’는 뜻과 우리나라 성씨 ‘박’이에요.","words":[{"w":"朴氏","ko":"박씨","m":"박씨 성"},{"w":"朴素","ko":"박소","m":"꾸밈없이 소박함"}]},"番":{"bushu":"田","six":"형성","pic":"🔢","old":"밭에서 곡식을 차례로 거둠","parts":[{"c":"釆","m":"분간할 변","r":"소리"},{"c":"田","m":"밭","r":"뜻"}],"bubble":"밭(田)에서 곡식을 차례로 거두는 차례!","story":"‘釆’가 소리를 내고 밭(田)이 뜻을 나타내요. 곡식을 차례로 거두는 ‘차례’예요.","words":[{"w":"番號","ko":"번호","m":"차례를 나타내는 숫자"},{"w":"順番","ko":"순번","m":"차례"}]},"別":{"bushu":"刀","six":"회의","pic":"✂️","old":"칼로 나누어 따로따로","parts":[{"c":"另","m":"따로","r":"뜻"},{"c":"刀","m":"칼","r":"뜻"}],"bubble":"칼(刀)로 나누듯 서로 다른 것, 그리고 이별!","story":"칼(刀)로 뼈에서 살을 발라내듯 나눈다는 데서 ‘다르다·헤어지다’를 뜻해요.","words":[{"w":"特別","ko":"특별","m":"보통과 아주 다름"},{"w":"別離","ko":"별리","m":"헤어짐"}]},"病":{"bushu":"疒","six":"형성","pic":"🤒","old":"아파서 침대에 누운 사람","parts":[{"c":"疒","m":"병들어 누운 사람","r":"뜻"},{"c":"丙","m":"셋째 천간","r":"소리"}],"bubble":"아파서 침대(疒)에 누운 사람의 병!","story":"병들어 누운 사람의 모습(疒)이 뜻을 나타내고 ‘丙’이 소리를 내요.","words":[{"w":"病院","ko":"병원","m":"아픈 사람을 고치는 곳"},{"w":"疾病","ko":"질병","m":"몸이 아픈 병"}]},"服":{"bushu":"月","six":"회의","pic":"👕","old":"몸을 감싸 입는 옷","parts":[{"c":"月","m":"몸","r":"뜻"},{"c":"又","m":"손","r":"뜻"}],"bubble":"배(月)를 감싸고 순종하며 입는 옷!","story":"몸(月)을 감싸고 손(又)으로 여미는 ‘옷’, 그리고 ‘순종하다’를 뜻해요.","words":[{"w":"衣服","ko":"의복","m":"입는 옷"},{"w":"制服","ko":"제복","m":"정해진 옷"}]},"本":{"bushu":"木","six":"지사","pic":"🌳","old":"나무 아래 뿌리에 그은 한 줄","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"一","m":"뿌리 표시","r":"뜻"}],"bubble":"나무(木) 아래 뿌리에 한 줄 그은 근본!","story":"나무(木) 아래에 한 줄을 그어 뿌리를 가리킨 데서 ‘근본’을 뜻해요.","words":[{"w":"基本","ko":"기본","m":"바탕"},{"w":"日本","ko":"일본","m":"우리나라 옆 나라"}]},"使":{"bushu":"人","six":"형성","pic":"📣","old":"사람이 관리에게 일을 시킴","parts":[{"c":"亻","m":"사람","r":"뜻"},{"c":"吏","m":"관리 리","r":"소리"}],"bubble":"사람(亻)이 관리(吏)에게 일을 시키는 ‘하여금’!","story":"사람(亻)이 뜻을 나타내고 ‘吏’가 소리를 내요. ‘~하게 하다·심부름꾼’을 뜻해요.","words":[{"w":"使用","ko":"사용","m":"쓰임"},{"w":"大使","ko":"대사","m":"나라를 대표해 보내는 사람"}]},"死":{"bushu":"歹","six":"회의","pic":"🥀","old":"해가 지고 사람이 누운 모습","parts":[{"c":"歹","m":"해 질 녘·뼈","r":"뜻"},{"c":"匕","m":"누운 사람","r":"뜻"}],"bubble":"해(歹)가 지고 사람(匕)이 누운 죽음!","story":"해가 지는 저녁(歹)에 사람(匕)이 쓰러져 누운 모습에서 ‘죽다’를 뜻해요.","words":[{"w":"死亡","ko":"사망","m":"죽음"},{"w":"生死","ko":"생사","m":"삶과 죽음"}]},"席":{"bushu":"巾","six":"회의","pic":"🪑","old":"집 안에 펴 놓은 앉을 자리","parts":[{"c":"广","m":"집","r":"뜻"},{"c":"巾","m":"수건·자리","r":"뜻"}],"bubble":"집(广) 안에 수건(巾)을 펴 놓은 앉을 자리!","story":"집(广) 안에 천(巾)을 펴 놓아 앉는 ‘자리’를 뜻해요.","words":[{"w":"出席","ko":"출석","m":"모임에 나감"},{"w":"座席","ko":"좌석","m":"앉는 자리"}]},"石":{"bushu":"石","six":"상형","pic":"🪨","old":"언덕 아래 굴러다니는 돌","parts":[{"c":"石","m":"언덕 아래 돌","r":"모양"}],"bubble":"언덕(厂) 아래 굴러다니는 단단한 돌!","story":"언덕(厂) 아래에 있는 돌(口)의 모습을 그렸어요.","words":[{"w":"化石","ko":"화석","m":"오래된 생물의 돌"},{"w":"石炭","ko":"석탄","m":"돌처럼 굳은 탄"}]},"速":{"bushu":"辵","six":"형성","pic":"💨","old":"길을 묶어 재빠르게 달림","parts":[{"c":"辵","m":"길","r":"뜻"},{"c":"束","m":"묶을 속","r":"소리"}],"bubble":"길(辵)을 묶어(束) 재빠르게 달려요.","story":"길(辵)이 뜻을 나타내고 ‘束’이 소리를 내요. 빨리빨리 ‘빠르다’를 뜻해요.","words":[{"w":"速度","ko":"속도","m":"빠르기"},{"w":"高速","ko":"고속","m":"빠른 속도"}]},"孫":{"bushu":"子","six":"회의","pic":"👦","old":"아들의 아들로 이어지는 손자","parts":[{"c":"子","m":"아들","r":"뜻"},{"c":"系","m":"이어질 계","r":"뜻"}],"bubble":"아들(子)의 아들, 이어지는 손자!","story":"아들(子)에게 실처럼 이어지는(系) 사람, ‘손자’예요.","words":[{"w":"孫子","ko":"손자","m":"아들의 아들"},{"w":"子孫","ko":"자손","m":"이어지는 자식과 손자"}]},"樹":{"bushu":"木","six":"형성","pic":"🌳","old":"나무를 심고 가꾸어 큰 나무","parts":[{"c":"木","m":"나무","r":"뜻"},{"c":"尌","m":"세울 주","r":"소리"}],"bubble":"나무(木)를 심고 가꾸어 큰 나무가 되었어요.","story":"나무(木)가 뜻을 나타내고 ‘尌’가 소리를 내요.","words":[{"w":"樹木","ko":"수목","m":"나무"},{"w":"大樹","ko":"대수","m":"큰 나무"}]},"習":{"bushu":"羽","six":"회의","pic":"🐣","old":"어린 새가 날개를 퍼덕이며 날기를 익힘","parts":[{"c":"羽","m":"깃","r":"뜻"},{"c":"白","m":"흰","r":"뜻"}],"bubble":"어린 새(羽)가 날개를 퍼덕이며 날기를 익혀요.","story":"어린 새(羽)가 흰(白) 하늘을 향해 날갯짓을 되풀이하는 모습에서 ‘익히다’를 뜻해요.","words":[{"w":"練習","ko":"연습","m":"되풀이해 익힘"},{"w":"學習","ko":"학습","m":"배워 익힘"}]},"勝":{"bushu":"力","six":"형성","pic":"🏆","old":"힘을 모아 끝까지 버텨 이김","parts":[{"c":"朕","m":"힘을 견디는 모습","r":"소리"},{"c":"力","m":"힘","r":"뜻"}],"bubble":"힘(力)과 배(月)로 끝까지 버텨 이기는 승리!","story":"‘朕’이 소리를 내고 힘(力)이 뜻을 나타내요. 힘을 내어 이긴다는 뜻이에요.","words":[{"w":"勝利","ko":"승리","m":"싸워 이김"},{"w":"必勝","ko":"필승","m":"꼭 이김"}]},"式":{"bushu":"弋","six":"형성","pic":"📐","old":"나무못을 박아 정한 법","parts":[{"c":"弋","m":"나무못","r":"소리"},{"c":"工","m":"장인","r":"뜻"}],"bubble":"나무못(弋)을 박아 정한 법과 의식!","story":"‘弋’이 소리를 내고 ‘工’이 뜻을 나타내요. 나무못을 박아 기준을 정한 데서 ‘법·의식’이 되었어요.","words":[{"w":"方式","ko":"방식","m":"하는 방법"},{"w":"入學式","ko":"입학식","m":"입학을 축하하는 의식"}]},"失":{"bushu":"大","six":"회의","pic":"💔","old":"손에서 물건이 쏙 빠져 나감","parts":[{"c":"大","m":"사람","r":"뜻"},{"c":"丿","m":"빠져나간 획","r":"뜻"}],"bubble":"손에서 물건이 쏙 빠져 나가 잃어버려요.","story":"사람(大)의 손에서 물건이 빠져나가는 모습에서 ‘잃다’를 뜻해요.","words":[{"w":"失望","ko":"실망","m":"기대에 어긋나 마음이 상함"},{"w":"失手","ko":"실수","m":"잘못함"}]},"愛":{"bushu":"心","six":"회의","pic":"💖","old":"마음을 꼭 품고 아끼는 사랑","parts":[{"c":"爪","m":"손","r":"뜻"},{"c":"心","m":"마음","r":"뜻"},{"c":"夂","m":"발","r":"뜻"}],"bubble":"마음(心)을 꼭 품고 아끼는 사랑!","story":"손(爪)으로 마음(心)을 덮어 아끼는 모습에서 ‘사랑’을 뜻해요.","words":[{"w":"愛情","ko":"애정","m":"사랑하는 마음"},{"w":"愛好","ko":"애호","m":"좋아하고 아낌"}]},"夜":{"bushu":"夕","six":"형성","pic":"🌙","old":"해가 지고 달이 뜨는 밤","parts":[{"c":"夕","m":"저녁","r":"뜻"},{"c":"亦","m":"또 역","r":"소리"}],"bubble":"해가 지고 달이 뜨는 어두운 밤!","story":"‘亦’이 소리를 내고 저녁(夕)이 뜻을 나타내요.","words":[{"w":"夜間","ko":"야간","m":"밤 사이"},{"w":"夜食","ko":"야식","m":"밤에 먹는 음식"}]},"野":{"bushu":"里","six":"형성","pic":"🌾","old":"마을 옆 넓게 펼쳐진 들판","parts":[{"c":"里","m":"마을","r":"뜻"},{"c":"予","m":"나 여","r":"소리"}],"bubble":"마을(里) 옆으로 넓게 펼쳐진 들판!","story":"마을(里)이 뜻을 나타내고 ‘予’가 소리를 내요.","words":[{"w":"野球","ko":"야구","m":"공을 배트로 치는 운동"},{"w":"野外","ko":"야외","m":"들판 같은 바깥"}]},"陽":{"bushu":"阜","six":"형성","pic":"☀️","old":"언덕 위로 해가 비치는 볕","parts":[{"c":"阝","m":"언덕","r":"뜻"},{"c":"昜","m":"햇볕 양","r":"소리"}],"bubble":"언덕(阝) 위로 해(日)가 환하게 비치는 볕!","story":"언덕(阝)이 뜻을 나타내고 ‘昜’가 소리를 내요. 해가 잘 드는 ‘볕·양’이에요.","words":[{"w":"太陽","ko":"태양","m":"해"},{"w":"陽曆","ko":"양력","m":"해를 기준으로 한 달력"}]},"洋":{"bushu":"水","six":"형성","pic":"🌊","old":"물이 잔잔히 넘실대는 큰바다","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"羊","m":"양 양","r":"소리"}],"bubble":"물(氵)이 양(羊)처럼 잔잔히 넘실대는 큰바다!","story":"물(氵)이 뜻을 나타내고 ‘羊’이 소리를 내요.","words":[{"w":"海洋","ko":"해양","m":"넓은 바다"},{"w":"西洋","ko":"서양","m":"서쪽 나라들"}]},"言":{"bushu":"言","six":"상형","pic":"💬","old":"입에서 나오는 소리를 줄로 그음","parts":[{"c":"言","m":"입에서 나오는 소리","r":"모양"}],"bubble":"입에서 나오는 소리를 줄로 그은 말씀!","story":"혀와 입에서 소리가 줄지어 나오는 모습을 그렸어요.","words":[{"w":"言語","ko":"언어","m":"말"},{"w":"方言","ko":"방언","m":"한 지방에서 쓰는 말"}]},"英":{"bushu":"艸","six":"형성","pic":"🌼","old":"풀 가운데 피어난 꽃","parts":[{"c":"艹","m":"풀","r":"뜻"},{"c":"央","m":"가운데 앙","r":"소리"}],"bubble":"풀(艹) 가운데 피어난 꽃처럼 빼어난 영웅!","story":"풀(艹)이 뜻을 나타내고 ‘央’이 소리를 내요. 꽃 중의 꽃처럼 ‘빼어나다’를 뜻해요.","words":[{"w":"英語","ko":"영어","m":"영국의 말"},{"w":"英雄","ko":"영웅","m":"아주 훌륭한 사람"}]},"永":{"bushu":"水","six":"회의","pic":"🏞️","old":"물이 길게 흘러 끝없이 이어짐","parts":[{"c":"永","m":"길게 흐르는 물","r":"모양"}],"bubble":"물(水)이 길게 흘러 끝없이 이어져요.","story":"물줄기가 길게 굽이굽이 흐르는 모습에서 ‘길다·영원하다’를 뜻해요.","words":[{"w":"永遠","ko":"영원","m":"끝없이 이어짐"},{"w":"永住","ko":"영주","m":"오래 삶"}]},"溫":{"bushu":"水","six":"형성","pic":"♨️","old":"물 위로 해가 비쳐 따뜻함","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"皿","m":"그릇","r":"뜻"},{"c":"日","m":"해","r":"뜻"}],"bubble":"물(氵) 위로 해(日)가 비쳐 따뜻해요.","story":"물(氵)을 그릇(皿)에 담아 해(日)처럼 따뜻하게 데우는 모습이에요.","words":[{"w":"溫度","ko":"온도","m":"따뜻함의 정도"},{"w":"溫泉","ko":"온천","m":"따뜻한 물이 솟는 샘"}]},"園":{"bushu":"囗","six":"형성","pic":"🏞️","old":"울타리 안 나무와 꽃이 있는 동산","parts":[{"c":"囗","m":"울타리","r":"뜻"},{"c":"袁","m":"옷 길 원","r":"소리"}],"bubble":"울타리(囗) 안에 나무와 꽃이 있는 동산!","story":"울타리(囗)가 뜻을 나타내고 ‘袁’이 소리를 내요.","words":[{"w":"公園","ko":"공원","m":"사람들이 쉬는 곳"},{"w":"庭園","ko":"정원","m":"집 앞에 가꾼 동산"}]},"遠":{"bushu":"辵","six":"형성","pic":"🛤️","old":"길을 따라 멀리 가는 거리","parts":[{"c":"辵","m":"길","r":"뜻"},{"c":"袁","m":"옷 길 원","r":"소리"}],"bubble":"길(辵)을 따라 옷자락이 멀리 가는 거리!","story":"길(辵)이 뜻을 나타내고 ‘袁’이 소리를 내요.","words":[{"w":"遠方","ko":"원방","m":"먼 곳"},{"w":"望遠","ko":"망원","m":"멀리 바라봄"}]},"由":{"bushu":"田","six":"상형","pic":"🌱","old":"밭에서 새싹이 나온 까닭","parts":[{"c":"由","m":"밭에서 새싹이 나온","r":"모양"}],"bubble":"밭(田)에서 새싹이 나온 까닭, 말미암을 유!","story":"밭(田) 위로 싹이 뚫고 나오는 모습에서 ‘까닭·말미암다’를 뜻해요.","words":[{"w":"理由","ko":"이유","m":"까닭"},{"w":"自由","ko":"자유","m":"스스로 뜻대로 함"}]},"油":{"bushu":"水","six":"형성","pic":"🛢️","old":"물처럼 흐르는 기름","parts":[{"c":"氵","m":"물","r":"뜻"},{"c":"由","m":"말미암을 유","r":"소리"}],"bubble":"물(氵)처럼 흐르는 미끌미끌한 기름!","story":"물(氵)이 뜻을 나타내고 ‘由’가 소리를 내요.","words":[{"w":"石油","ko":"석유","m":"땅에서 나는 기름"},{"w":"油田","ko":"유전","m":"석유가 나는 곳"}]},"銀":{"bushu":"金","six":"형성","pic":"🥈","old":"쇠처럼 반짝이는 하얀 은","parts":[{"c":"金","m":"쇠","r":"뜻"},{"c":"艮","m":"그칠 간","r":"소리"}],"bubble":"쇠(金)처럼 반짝이는 하얀 은!","story":"쇠(金)가 뜻을 나타내고 ‘艮’이 소리를 내요.","words":[{"w":"銀行","ko":"은행","m":"돈을 맡아 관리하는 곳"},{"w":"白銀","ko":"백은","m":"하얀 은"}]},"醫":{"bushu":"酉","six":"형성","pic":"🏥","old":"술로 약을 담그고 화살을 뽑는 의원","parts":[{"c":"矢","m":"화살·침","r":"뜻"},{"c":"殳","m":"도구","r":"뜻"},{"c":"酉","m":"약술","r":"뜻"}],"bubble":"술(酉)로 약을 담그고 화살(矢)을 뽑는 의원!","story":"화살(矢)로 다친 곳을 술(酉)과 도구(殳)로 치료하던 데서 ‘의원’이 되었어요.","words":[{"w":"醫院","ko":"의원","m":"작은 병원"},{"w":"醫師","ko":"의사","m":"병을 고치는 사람"}]},"衣":{"bushu":"衣","six":"상형","pic":"👕","old":"사람이 몸에 걸친 옷","parts":[{"c":"衣","m":"옷","r":"모양"}],"bubble":"사람이 몸에 걸친 옷의 모양!","story":"깃과 소매가 있는 윗옷의 모습을 본떴어요.","words":[{"w":"衣服","ko":"의복","m":"입는 옷"},{"w":"上衣","ko":"상의","m":"윗옷"}]},"者":{"bushu":"老","six":"상형","pic":"🙋","old":"늙은이가 해를 말하는 사람","parts":[{"c":"者","m":"사람","r":"모양"}],"bubble":"늙은이(老)가 해(日)를 말하는 ‘~하는 사람’!","story":"‘~하는 사람’을 뜻하는 글자예요. 옛날에는 늙은이가 이야기하던 모습이었어요.","words":[{"w":"學者","ko":"학자","m":"학문을 하는 사람"},{"w":"著者","ko":"저자","m":"글을 지은 사람"}]},"章":{"bushu":"立","six":"회의","pic":"📖","old":"음악과 열이 어우러진 멋진 글월","parts":[{"c":"音","m":"소리","r":"뜻"},{"c":"十","m":"열","r":"뜻"}],"bubble":"음악(音)과 열(十)이 어우러진 멋진 글월!","story":"음악(音)이 맺어져(十) 한 편의 글이 된다는 데서 ‘글’을 뜻해요.","words":[{"w":"文章","ko":"문장","m":"글로 이룬 말"},{"w":"樂章","ko":"악장","m":"음악의 한 부분"}]},"在":{"bushu":"土","six":"형성","pic":"📍","old":"흙 위에 터를 잡고 있음","parts":[{"c":"才","m":"싹","r":"소리"},{"c":"土","m":"흙","r":"뜻"}],"bubble":"흙(土) 위에 터를 잡고 있는 ‘있다’!","story":"흙(土)이 뜻을 나타내고 ‘才’가 소리를 내요. 땅 위에 자리를 잡고 있는 모습이에요.","words":[{"w":"存在","ko":"존재","m":"실제로 있음"},{"w":"現在","ko":"현재","m":"지금"}]},"定":{"bushu":"宀","six":"형성","pic":"📌","old":"지붕 아래 바르게 정함","parts":[{"c":"宀","m":"지붕","r":"뜻"},{"c":"正","m":"바를 정","r":"소리"}],"bubble":"지붕(宀) 아래 바르게(正) 정해요.","story":"지붕(宀)이 뜻을 나타내고 ‘正’이 소리를 내요.","words":[{"w":"規定","ko":"규정","m":"정해 놓은 것"},{"w":"定石","ko":"정석","m":"바른 기본 방법"}]},"朝":{"bushu":"月","six":"회의","pic":"🌅","old":"해가 뜨고 달이 지는 아침","parts":[{"c":"日","m":"해","r":"뜻"},{"c":"月","m":"달","r":"뜻"}],"bubble":"해(日)가 뜨고 달(月)이 지는 아침!","story":"해(日)가 떠오르고 달(月)이 아직 남아 있는 ‘아침’이에요.","words":[{"w":"朝鮮","ko":"조선","m":"옛날 우리나라 이름"},{"w":"朝食","ko":"조식","m":"아침밥"}]},"族":{"bushu":"方","six":"회의","pic":"🚩","old":"깃발 아래 화살을 모아 한겨레","parts":[{"c":"方","m":"깃발","r":"뜻"},{"c":"矢","m":"화살","r":"뜻"}],"bubble":"깃발(方) 아래 화살(矢)을 모아 한겨레!","story":"깃발(方) 아래에 화살(矢)을 모아 무리를 이룬 데서 ‘겨레·무리’를 뜻해요.","words":[{"w":"民族","ko":"민족","m":"한겨레"},{"w":"家族","ko":"가족","m":"한 집안 사람들"}]},"晝":{"bushu":"日","six":"회의","pic":"🌞","old":"붓으로 해를 그어 밝은 낮","parts":[{"c":"聿","m":"붓","r":"뜻"},{"c":"日","m":"해","r":"뜻"}],"bubble":"붓(聿)으로 해(日)를 그어 밝은 낮!","story":"해(日)에 경계(聿)를 그어 밝은 동안을 나타낸 ‘낮’이에요.","words":[{"w":"晝夜","ko":"주야","m":"낮과 밤"},{"w":"晝食","ko":"주식","m":"점심"}]},"親":{"bushu":"見","six":"형성","pic":"👪","old":"서로 보고 가까이 지내는 사이","parts":[{"c":"亲","m":"새 싹","r":"소리"},{"c":"見","m":"볼 견","r":"뜻"}],"bubble":"나무(木) 위로 올라가 서로 보며 친해요.","story":"‘亲’이 소리를 내고 볼(見)이 뜻을 나타내요. 서로 자주 보고 지내는 ‘가깝다’는 뜻이에요.","words":[{"w":"親舊","ko":"친구","m":"가깝게 지내는 사람"},{"w":"親切","ko":"친절","m":"다정하고 도와줌"}]},"太":{"bushu":"大","six":"지사","pic":"🌟","old":"큰 것보다 한 점 더 큼","parts":[{"c":"大","m":"큰","r":"뜻"},{"c":"丶","m":"점","r":"뜻"}],"bubble":"큰(大) 것보다 한 점 더 크다, 태!","story":"큰(大) 글자에 점(丶)을 하나 더해 ‘아주 크다’를 나타내요.","words":[{"w":"太極","ko":"태극","m":"하늘과 땅이 나뉘기 전의 큰 상태"},{"w":"太陽","ko":"태양","m":"해"}]},"通":{"bushu":"辵","six":"형성","pic":"🛤️","old":"길이 송곳처럼 뻥 뚫림","parts":[{"c":"辵","m":"길","r":"뜻"},{"c":"甬","m":"송곳·길","r":"소리"}],"bubble":"길(辵)이 송곳(甬)처럼 뻥 뚫려 통해요.","story":"길(辵)이 뜻을 나타내고 ‘甬’이 소리를 내요. 막힘없이 ‘통하다’를 뜻해요.","words":[{"w":"交通","ko":"교통","m":"차와 사람이 오감"},{"w":"通學","ko":"통학","m":"학교에 다님"}]},"特":{"bushu":"牛","six":"형성","pic":"⭐","old":"소를 절에 바치는 특별한 일","parts":[{"c":"牛","m":"소","r":"뜻"},{"c":"寺","m":"절 사","r":"소리"}],"bubble":"소(牛)를 절(寺)에 바치는 특별한 일!","story":"소(牛)가 뜻을 나타내고 ‘寺’가 소리를 내요. 보통과 다른 ‘특별하다’를 뜻해요.","words":[{"w":"特別","ko":"특별","m":"보통과 아주 다름"},{"w":"特級","ko":"특급","m":"특별히 높은 등급"}]},"合":{"bushu":"口","six":"회의","pic":"🤝","old":"뚜껑과 입이 딱 맞물림","parts":[{"c":"亼","m":"모으다","r":"뜻"},{"c":"口","m":"입","r":"뜻"}],"bubble":"뚜껑(人)과 입(口)이 딱 맞물려 합쳐져요.","story":"뚜껑(亼)이 입(口)에 딱 맞물리는 모습에서 ‘합하다’를 뜻해요.","words":[{"w":"合唱","ko":"합창","m":"여럿이 함께 노래함"},{"w":"合計","ko":"합계","m":"다 더한 셈"}]},"行":{"bushu":"行","six":"상형","pic":"🚶","old":"사거리 길을 따라 걸어가는 사람","parts":[{"c":"行","m":"사거리 길","r":"모양"}],"bubble":"사거리 길을 따라 걸어가는 모습!","story":"네 갈래 길(사거리)의 모습을 본떠 ‘다니다·길’을 뜻해요.","words":[{"w":"旅行","ko":"여행","m":"집을 떠나 다님"},{"w":"行事","ko":"행사","m":"중요한 일을 치름"}]},"向":{"bushu":"口","six":"회의","pic":"🧭","old":"지붕 아래 창문이 한쪽을 향함","parts":[{"c":"冂","m":"지붕","r":"뜻"},{"c":"口","m":"입·창","r":"뜻"}],"bubble":"지붕(冂) 아래 입(口)이 한쪽을 가리켜요.","story":"집(冂)의 창문(口)이 바깥 한쪽을 향한 데서 ‘향하다’를 뜻해요.","words":[{"w":"方向","ko":"방향","m":"가는 쪽"},{"w":"向上","ko":"향상","m":"위로 나아짐"}]},"號":{"bushu":"虍","six":"형성","pic":"🔢","old":"호랑이처럼 우렁차게 부르는 이름","parts":[{"c":"虍","m":"호랑이","r":"뜻"},{"c":"号","m":"부르짖음","r":"소리"}],"bubble":"호랑이(虍)처럼 우렁차게 부르는 이름과 번호!","story":"호랑이(虍)의 울음처럼 크게 부르는 ‘이름·번호’예요.","words":[{"w":"記號","ko":"기호","m":"약속한 표시"},{"w":"番號","ko":"번호","m":"차례를 나타내는 숫자"}]},"畫":{"bushu":"田","six":"회의","pic":"🖼️","old":"붓으로 밭 같은 종이에 그린 그림","parts":[{"c":"聿","m":"붓","r":"뜻"},{"c":"田","m":"밭·경계","r":"뜻"}],"bubble":"붓(聿)으로 밭(田) 같은 종이에 그린 그림!","story":"붓(聿)으로 종이에 밭의 경계를 그리는 모습에서 ‘그림·그리다’를 뜻해요.","words":[{"w":"漫畫","ko":"만화","m":"재미있게 그린 그림 이야기"},{"w":"圖畫","ko":"도화","m":"그린 그림"}]},"黃":{"bushu":"黃","six":"상형","pic":"🌾","old":"흙빛처럼 누르스름한 빛","parts":[{"c":"黃","m":"누런 빛","r":"모양"}],"bubble":"흙빛처럼 누르스름한 황금색!","story":"불에 구운 곡식이나 흙의 누런빛에서 ‘노랗다’를 나타냈어요.","words":[{"w":"黃色","ko":"황색","m":"누런 빛깔"},{"w":"黃金","ko":"황금","m":"누런빛이 나는 귀한 쇠"}]},"訓":{"bushu":"言","six":"형성","pic":"📖","old":"말로 천천히 가르쳐 줌","parts":[{"c":"言","m":"말","r":"뜻"},{"c":"川","m":"내 천","r":"소리"}],"bubble":"말(言)로 천천히 가르쳐 주는 훈!","story":"말(言)이 뜻을 나타내고 ‘川’이 소리를 내요.","words":[{"w":"敎訓","ko":"교훈","m":"가르쳐 주는 가르침"},{"w":"訓育","ko":"훈육","m":"가르쳐 기름"}]}};
+const HANJA_VIDEOS = [{"id":"NtB3mGYW9qo","cat":"마법천자문","series":"마법천자문","ep":"1화","title":"화과산 손오공 · 불 화(火)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편1화 |화과산의 손오공과 타올라라 불 화(火) | #한자급수#천자문#하늘천(天)#땅지(地)#사람인(人)#바람풍(風)#쇠금(金)#불화(火)","ch":"뚝딱맨TV","len":"23:46","sec":1426,"views":2046254,"url":"https://www.youtube.com/watch?v=NtB3mGYW9qo"},{"id":"r8poOCEf8Ek","cat":"마법천자문","series":"마법천자문","ep":"2화","title":"번개 전(電)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편2화 | 혼세마왕의 공격과 내리쳐라 번개 전 |  #한자급수#천자문#눈목(目)#기름유(油)#뿔각(角)#번개전(電)#대답답(答)#불화(火)","ch":"뚝딱맨TV","len":"23:31","sec":1411,"views":968455,"url":"https://www.youtube.com/watch?v=r8poOCEf8Ek"},{"id":"yAu2z7RHGkU","cat":"마법천자문","series":"마법천자문","ep":"3화","title":"내려라 비 우(雨)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편3화 | 안녕, 부두목과 내려라 비 우  |  #한자급수#천자문#물수(水)#비우(雨)#안내(內)#바깥외(外)#살활(活)","ch":"뚝딱맨TV","len":"23:21","sec":1401,"views":750788,"url":"https://www.youtube.com/watch?v=yAu2z7RHGkU"},{"id":"mLl3H7r1YNo","cat":"마법천자문","series":"마법천자문","ep":"4화","title":"물결 파(波)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편4화 | 도술섬의 보리선원과 집어삼켜라 물결 파  |  #한자급수#천자문#바람풍(風)#물수(水)#물결파(波)#바깥외(外)#작을소(小)","ch":"뚝딱맨TV","len":"24:00","sec":1440,"views":758099,"url":"https://www.youtube.com/watch?v=mLl3H7r1YNo"},{"id":"Ki6rHAecyac","cat":"마법천자문","series":"마법천자문","ep":"5화","title":"자라나라 나무 목(木)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편5화 | 봉인된 근두운과 자라나라 나무 목 #한자급수#천자문#큰대(大)#형형(兄)#아우제(弟)#들입(入)#나무목(木)","ch":"뚝딱맨TV","len":"23:36","sec":1416,"views":601643,"url":"https://www.youtube.com/watch?v=Ki6rHAecyac"},{"id":"iVLSXrg_Gco","cat":"마법천자문","series":"마법천자문","ep":"7화","title":"길어져라 길 장(長)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편7화 | 지옥의 생사부와 길어져라 길 장 | #한자급수#천자문#길장(長)#앞전(前)#뒤후(後)#왼좌(左)#오른우(右)","ch":"뚝딱맨TV","len":"23:46","sec":1426,"views":661526,"url":"https://www.youtube.com/watch?v=iVLSXrg_Gco"},{"id":"RulKh9AuT7c","cat":"마법천자문","series":"마법천자문","ep":"8화","title":"얼어라 얼음 빙(氷)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편8화 | 봉인 풀린 여의필과 얼어라 얼음 빙 | #한자급수#천자문#풀해(解)#쓸고(苦)#얼음빙(氷)#조개패(貝)#윗상(上)","ch":"뚝딱맨TV","len":"23:46","sec":1426,"views":1492530,"url":"https://www.youtube.com/watch?v=RulKh9AuT7c"},{"id":"gS_UFMQEtYM","cat":"마법천자문","series":"마법천자문","ep":"9화","title":"과거로 가자 옛 고(古)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편9화 | 천자문 비석의 초석과 과거로 가자 옛 고 | #한자급수#천자문#돌석(石)#힘력(力)#기운기(氣)#옛고(古)#즐길락(樂)","ch":"뚝딱맨TV","len":"23:43","sec":1423,"views":675671,"url":"https://www.youtube.com/watch?v=gS_UFMQEtYM"},{"id":"4_Bss8YOVOk","cat":"마법천자문","series":"마법천자문","ep":"10화","title":"찾아라 찾을 탐(探)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편10화 | 지하 미궁의 마수와 찾아라 찾을 탐 | #한자급수#천자문#이제금(今)#싸울투(鬪)#소리음(音)#구름운(雲)#찾을탐(探)","ch":"뚝딱맨TV","len":"23:48","sec":1428,"views":666196,"url":"https://www.youtube.com/watch?v=4_Bss8YOVOk"},{"id":"bG0W4w8CHhA","cat":"마법천자문","series":"마법천자문","ep":"11화","title":"대신할 대(代)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편11화 | 위기의 삼장과 대신할 대 | #한자급수#천자문#들을문(聞)#물을문(問)#부를호(號)#합할합(合)#대신할대(代)","ch":"뚝딱맨TV","len":"23:50","sec":1430,"views":903372,"url":"https://www.youtube.com/watch?v=bG0W4w8CHhA"},{"id":"kG6IEZeCJac","cat":"마법천자문","series":"마법천자문","ep":"12화","title":"불꽃 염(炎)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편12화 | 결전! 악마의 꽃과 크게 타올라라 불꽃 염 | #한자급수#천자문#없을무(無)#쓸고(苦)#줄급(給)#불꽃염(炎)#모래사(沙)","ch":"뚝딱맨TV","len":"23:53","sec":1433,"views":759484,"url":"https://www.youtube.com/watch?v=kG6IEZeCJac"},{"id":"44wzKUn-qJY","cat":"마법천자문","series":"마법천자문","ep":"26화","title":"최후의 결전 · 사랑 애(愛)","orig":"한자학습애니메이션 [마법천자문시즌1] 본편26화 | 손오공! 최후의 결전과 서로를 이어주는 마음, 사랑 애  | #한자급수#천자문#길영(永)#잠들면(眠)#봉할봉(封)#사랑애(愛)","ch":"뚝딱맨TV","len":"24:02","sec":1442,"views":935131,"url":"https://www.youtube.com/watch?v=44wzKUn-qJY"},{"id":"adt51Oyp8Zc","cat":"마법천자문","series":"마법천자문","ep":"시즌2 1화","title":"손오공, 한자마법을 잃다","orig":"한자학습애니메이션 [마법천자문시즌2] 본편 1화 | 손오공, 한자마법을 잃다! |#한자급수#천자문","ch":"뚝딱맨TV","len":"22:29","sec":1349,"views":643932,"url":"https://www.youtube.com/watch?v=adt51Oyp8Zc"},{"id":"22VoBp9bU28","cat":"마법천자문","series":"마법천자문","ep":"오프닝","title":"[오프닝] 마법천자문","orig":"[마법천자문] 오프닝 | 인기 애니메이션 업로드 개시! Magic Han War | Action Adventure Animation","ch":"뚝딱맨TV","len":"1:36","sec":96,"views":935574,"url":"https://www.youtube.com/watch?v=22VoBp9bU28"},{"id":"FMjX9YeDwtM","cat":"한자왕국","series":"한자왕국","ep":"#001","title":"엄마가 달라졌다","orig":"스쿨랜드 한자왕국 - 엄마가 달라졌다!_#001","ch":"EBS 키즈","len":"12:15","sec":735,"views":82894,"url":"https://www.youtube.com/watch?v=FMjX9YeDwtM"},{"id":"iqNoXKhLHQ4","cat":"한자왕국","series":"한자왕국","ep":"#001","title":"지구 온난화를 막아라","orig":"스쿨랜드 한자왕국 - 지구 온난화를 막아라_#001","ch":"EBS 키즈","len":"10:58","sec":658,"views":43475,"url":"https://www.youtube.com/watch?v=iqNoXKhLHQ4"},{"id":"iLteLBJVVZc","cat":"한자왕국","series":"한자왕국","ep":"#001","title":"방송국에 온 왕자","orig":"스쿨랜드 한자왕국 - 방송국에 온 왕자_#001","ch":"EBS 키즈","len":"11:39","sec":699,"views":37752,"url":"https://www.youtube.com/watch?v=iLteLBJVVZc"},{"id":"gzddGUszbac","cat":"한자왕국","series":"한자왕국","ep":"#001","title":"반칙왕 축구시합","orig":"스쿨랜드 한자왕국 - 반칙왕 축구시합_#001","ch":"EBS 키즈","len":"10:29","sec":629,"views":48077,"url":"https://www.youtube.com/watch?v=gzddGUszbac"},{"id":"0HtanVPrjig","cat":"한자왕국","series":"한자왕국","ep":"#001","title":"전기 먹는 까마귀","orig":"스쿨랜드 한자왕국 - 전기 먹는 까마귀_#001","ch":"EBS 키즈","len":"9:59","sec":599,"views":37928,"url":"https://www.youtube.com/watch?v=0HtanVPrjig"},{"id":"BnxeoxWHw8k","cat":"한자대모험","series":"한자대모험","ep":"1화","title":"십이지신의 봉인","orig":"십이지신의 봉인 | 한자대모험 1화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"8:10","sec":490,"views":801571,"url":"https://www.youtube.com/watch?v=BnxeoxWHw8k"},{"id":"CSwmRhvlAxw","cat":"한자대모험","series":"한자대모험","ep":"2화","title":"쥐의 신을 찾다","orig":"쥐의 신을 찾다 | 한자대모험 2화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"12:22","sec":742,"views":323206,"url":"https://www.youtube.com/watch?v=CSwmRhvlAxw"},{"id":"dsoIy0_UaWw","cat":"한자대모험","series":"한자대모험","ep":"3화","title":"소의 신을 찾다","orig":"소의 신을 찾다 | 한자대모험 3화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"12:58","sec":778,"views":267921,"url":"https://www.youtube.com/watch?v=dsoIy0_UaWw"},{"id":"Wxa_7RiNxbY","cat":"한자대모험","series":"한자대모험","ep":"4화","title":"호랑이 신을 찾다","orig":"호랑이 신을 찾다 | 한자대모험 4화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:59","sec":839,"views":295655,"url":"https://www.youtube.com/watch?v=Wxa_7RiNxbY"},{"id":"z40vl6xdsPc","cat":"한자대모험","series":"한자대모험","ep":"5화","title":"토끼 신을 찾다","orig":"토끼 신을 찾다 | 한자대모험 5화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:41","sec":821,"views":386832,"url":"https://www.youtube.com/watch?v=z40vl6xdsPc"},{"id":"Px3CIjfcT9Y","cat":"한자대모험","series":"한자대모험","ep":"6화","title":"용의 신을 찾다","orig":"용의 신을 찾다 | 한자대모험 6화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"14:08","sec":848,"views":398039,"url":"https://www.youtube.com/watch?v=Px3CIjfcT9Y"},{"id":"-HahqFoSbwM","cat":"한자대모험","series":"한자대모험","ep":"7화","title":"뱀의 신을 찾다","orig":"뱀의 신을 찾다 | 한자대모험 7화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:42","sec":822,"views":298659,"url":"https://www.youtube.com/watch?v=-HahqFoSbwM"},{"id":"494ck8qwnFQ","cat":"한자대모험","series":"한자대모험","ep":"8화","title":"말의 신을 찾다","orig":"말의 신을 찾다 | 한자대모험 8화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:31","sec":811,"views":270909,"url":"https://www.youtube.com/watch?v=494ck8qwnFQ"},{"id":"bX2D65J2mhE","cat":"한자대모험","series":"한자대모험","ep":"9화","title":"양의 신을 찾다","orig":"양의 신을 찾다 | 한자대모험 9화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:44","sec":824,"views":249155,"url":"https://www.youtube.com/watch?v=bX2D65J2mhE"},{"id":"Ijs3KJswnWU","cat":"한자대모험","series":"한자대모험","ep":"10화","title":"원숭이 신을 찾다","orig":"원숭이 신을 찾다 | 한자대모험 10화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:54","sec":834,"views":268961,"url":"https://www.youtube.com/watch?v=Ijs3KJswnWU"},{"id":"vAoIhWXMrG0","cat":"한자대모험","series":"한자대모험","ep":"11화","title":"닭의 신을 찾다","orig":"닭의 신을 찾다 | 한자대모험 11화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"14:20","sec":860,"views":213615,"url":"https://www.youtube.com/watch?v=vAoIhWXMrG0"},{"id":"gSYt99dXt6k","cat":"한자대모험","series":"한자대모험","ep":"12화","title":"개의 신을 찾다","orig":"개의 신을 찾다 | 한자대모험 12화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:31","sec":811,"views":239719,"url":"https://www.youtube.com/watch?v=gSYt99dXt6k"},{"id":"8Eeus5J9qn8","cat":"한자대모험","series":"한자대모험","ep":"13화","title":"돼지의 신을 찾다","orig":"돼지의 신을 찾다 | 한자대모험 13화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"13:42","sec":822,"views":257113,"url":"https://www.youtube.com/watch?v=8Eeus5J9qn8"},{"id":"BJUU56qH8DM","cat":"한자대모험","series":"한자대모험","ep":"14화","title":"마왕의 부활","orig":"마왕의 부활 | 한자대모험 14화 | 한자만화 | 한자놀이 | 깨비키즈 KEBIKIDS","ch":"깨비키즈 [KEBIKIDS]","len":"8:59","sec":539,"views":409465,"url":"https://www.youtube.com/watch?v=BJUU56qH8DM"},{"id":"fk-03abN1X0","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"불 화(火) vs 물 수(水)","orig":"불 vs 물 승자는?ㅣ불꽃이 화르르 불 화 火ㅣ콸콸콸 쏟아진다 물 수 水ㅣ까부리아 한자 마법ㅣKBS 211007 방송","ch":"KBSKids","len":"7:22","sec":442,"views":142419,"url":"https://www.youtube.com/watch?v=fk-03abN1X0"},{"id":"UIZ4PNFjwtw","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"흙 토(土) vs 쇠 금(金)","orig":"흙 vs 금 승자는?ㅣ흙을 파자, 흙 토 土ㅣ금 나와라, 쇠 금 金ㅣ까부리아 한자 마법ㅣKBS 211125 방송","ch":"KBSKids","len":"8:12","sec":492,"views":39582,"url":"https://www.youtube.com/watch?v=UIZ4PNFjwtw"},{"id":"rCMl0fOR2ng","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"한 일(一) vs 두 이(二)","orig":"하나vs 둘 승자는?ㅣ둘이 될 수 없어, 한 일 一ㅣ1+1은, 두 이 ⼆ㅣ까부리아 한자 마법ㅣKBS 22012 방송","ch":"KBSKids","len":"8:57","sec":537,"views":52320,"url":"https://www.youtube.com/watch?v=rCMl0fOR2ng"},{"id":"s2HKTVIAf7w","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"밤 달 월(月) vs 낮 날 일(日)","orig":"밤 vs 낮 승자는?ㅣ달이 뜬다, 달 월 月ㅣ해가 뜬다, 날 일 日ㅣ까부리아 한자 마법ㅣKBS 211118 방송","ch":"KBSKids","len":"8:01","sec":481,"views":44638,"url":"https://www.youtube.com/watch?v=s2HKTVIAf7w"},{"id":"zKS1ifMw-1s","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"위 상(上) vs 아래 하(下)","orig":"위 vs 아래 승자는?ㅣ위로 위로, 위 상 上ㅣ아래로 아래로, 아래 하 下ㅣ까부리아 한자 마법ㅣKBS 211209 방송","ch":"KBSKids","len":"7:57","sec":477,"views":29500,"url":"https://www.youtube.com/watch?v=zKS1ifMw-1s"},{"id":"awezMBHPYug","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"손 수(手) vs 발 족(足)","orig":"손 vs 발 승자는?ㅣ멋진 손, 손 수 手ㅣ뻥뻥뻥 발로 차, 발 족 足ㅣ까부리아 한자 마법ㅣKBS 211014 방송","ch":"KBSKids","len":"7:56","sec":476,"views":59991,"url":"https://www.youtube.com/watch?v=awezMBHPYug"},{"id":"dAM3sqzIXjY","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"문 문(門) vs 열 개(開)","orig":"문 문  vs 열 개 승자는?ㅣ문이여, 닫혀라 門ㅣ문이여, 열려라 열 개 開ㅣ까부리아 한자 마법ㅣKBS 220526 방송","ch":"KBSKids","len":"9:53","sec":593,"views":204398,"url":"https://www.youtube.com/watch?v=dAM3sqzIXjY"},{"id":"zNgxSfGiiOI","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"아비 부(父) vs 어미 모(母)","orig":"아비 부  vs 어미 모 승자는?ㅣ아빠 아버지! 아비 부 父ㅣ엄마 어머니! 어미 모 母ㅣ까부리아 한자 마법ㅣKBS 220512 방송","ch":"KBSKids","len":"9:32","sec":572,"views":137607,"url":"https://www.youtube.com/watch?v=zNgxSfGiiOI"},{"id":"p__JbIA63Xs","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"메 산(山) vs 바다 해(海)","orig":"산 vs 바다 승자는?ㅣ푸르다, 메 산 山ㅣ파도가 몰려온다, 바다 해 海ㅣ까부리아 한자 마법ㅣKBS 211111 방송","ch":"KBSKids","len":"8:24","sec":504,"views":54982,"url":"https://www.youtube.com/watch?v=p__JbIA63Xs"},{"id":"SZCBLKhbBeA","cat":"스토리·만화","series":"까부리아 한자 마법","ep":"","title":"소리 음(音) vs 노래 가(歌)","orig":"소리 음vs노래 가 승자는?ㅣ세상의 모든, 소리 음 音ㅣ아름다운, 노래 가 歌ㅣ까부리아 한자 마법ㅣKBS 220901 방송","ch":"KBSKids","len":"10:04","sec":604,"views":90756,"url":"https://www.youtube.com/watch?v=SZCBLKhbBeA"},{"id":"Me8Ezr28mCA","cat":"스토리·만화","series":"고사성어 만화","ep":"","title":"일석이조 (一石二鳥)","orig":"[고사성어] 일석이조 (一石二鳥) 뜻과 유래 | 낚싯바늘 하나에 물고기 두 마리가?! 한 번에 두 가지 이익! (유사 성어: 일거양득)","ch":"헉깨비","len":"2:42","sec":162,"views":3982,"url":"https://www.youtube.com/watch?v=Me8Ezr28mCA"},{"id":"pPnTbPylqyA","cat":"스토리·만화","series":"고사성어 만화","ep":"","title":"새옹지마 (塞翁之馬)","orig":"새옹지마 塞翁之馬 | 만화 고사성어 | 쉽고 재미있게 배우는 사자성어 이야기 | 흑우생백독 黑牛生白犢 | 깨비한자","ch":"헉깨비","len":"3:45","sec":225,"views":45749,"url":"https://www.youtube.com/watch?v=pPnTbPylqyA"},{"id":"ORTuuw5oWZE","cat":"스토리·만화","series":"고사성어 만화","ep":"","title":"대기만성 (大器晩成)","orig":"대기만성 大器晩成 | 만화 고사성어 | 남녀노소 누구나 쉽게 배우는 사자성어 이야기 | 우공이산 愚公移山 | 깨비한자","ch":"헉깨비","len":"3:47","sec":227,"views":13516,"url":"https://www.youtube.com/watch?v=ORTuuw5oWZE"},{"id":"bnMK0XwRovg","cat":"스토리·만화","series":"고사성어 만화","ep":"","title":"어부지리 (漁夫之利)","orig":"어부지리 漁夫之利 | 만화 고사성어 | 재미있는 사자성어 이야기 | 방휼지쟁 | 견토지쟁 | 깨비한자","ch":"헉깨비","len":"4:27","sec":267,"views":30821,"url":"https://www.youtube.com/watch?v=bnMK0XwRovg"},{"id":"fLxEaueT90c","cat":"스토리·만화","series":"생활 한자 동화","ep":"","title":"할머니를 찾아서","orig":"[생활 한자] 할머니를 찾아서 | 스토리 동화를 보며 한자를 배워요! 문해력을 키워요 | 가족 어린이 한자 동화 ★ 지니키즈","ch":"지니키즈 (인기 동요・동화)","len":"8:46","sec":526,"views":39068,"url":"https://www.youtube.com/watch?v=fLxEaueT90c"},{"id":"qWFXiNs7yIc","cat":"스토리·만화","series":"생활 한자 동화","ep":"","title":"스토리로 듣는 급수 한자","orig":"[생활 한자]  스토리로 들으며 익히는 급수 한자ㅣ 문해력을 키워요 | 가족 어린이 한자 동화 ★ 지니키즈","ch":"지니키즈 (인기 동요・동화)","len":"19:52","sec":1192,"views":38937,"url":"https://www.youtube.com/watch?v=qWFXiNs7yIc"},{"id":"a_09XZi1xhM","cat":"스토리·만화","series":"한자왕 주몽","ep":"1화","title":"주몽과 소서노의 만남","orig":"한자왕 주몽 E01 주몽과 소서노의 만남 (Adventure of Jumong)","ch":"ConquerWorm","len":"24:49","sec":1489,"views":969942,"url":"https://www.youtube.com/watch?v=a_09XZi1xhM"},{"id":"0FNyWdq01Zw","cat":"스토리·만화","series":"한자왕 주몽","ep":"2화","title":"전설의 삼족오","orig":"한자왕 주몽 E02 전설의 삼족오 (Adventure of Jumong)","ch":"ConquerWorm","len":"24:50","sec":1490,"views":594938,"url":"https://www.youtube.com/watch?v=0FNyWdq01Zw"},{"id":"74QblyGOjyI","cat":"스토리·만화","series":"한자로 통하는 삼국지","ep":"11-12화","title":"EBS 놀이터 삼국지","orig":"[EBS놀이터] 한자로 통(通)하는 삼국지📚｜삼국지｜한자｜어린이드라마｜어린이삼국지｜관우｜유비｜장비｜조조｜제갈량｜ep.11-12","ch":"EBS 키즈","len":"24:27","sec":1467,"views":198847,"url":"https://www.youtube.com/watch?v=74QblyGOjyI"},{"id":"bmucw9XFFWg","cat":"한자송","series":"한자송","ep":"","title":"한자 8급송 · 따라따라따라만","orig":"한자 8급송 | 따라만 해도 외워지네 따라따라따라만 | 한자 8급 도전! | 한자동요 | 초등필수동요 | 주니토니 by 키즈캐슬","ch":"주니토니 - 인기 동요・동화","len":"4:45","sec":285,"views":3067527,"url":"https://www.youtube.com/watch?v=bmucw9XFFWg"},{"id":"qk6ofM_wwB0","cat":"한자송","series":"한자송","ep":"","title":"한자 7급송 · 따라따라따라만","orig":"한자 7급송 | 따라만 해도 외워지네 따라따라따라만 | 한자 7급 도전! | 한자동요 | 초등필수동요 | 주니토니 by 키즈캐슬","ch":"주니토니 - 인기 동요・동화","len":"4:15","sec":255,"views":1599970,"url":"https://www.youtube.com/watch?v=qk6ofM_wwB0"},{"id":"KE1QuaSPA-Y","cat":"한자송","series":"한자송","ep":"","title":"톰토미 한자송 1","orig":"톰토미 한자송1 | 학습동요 | 한자동요 | 인기동요 | 어린이동요 | 한자동요 | 톰토미 (TOMTOMI)","ch":"톰토미 [TOMTOMI] - 인기 동요・동화","len":"1:25","sec":85,"views":350506,"url":"https://www.youtube.com/watch?v=KE1QuaSPA-Y"},{"id":"pVRapRtXCGk","cat":"한자송","series":"한자송","ep":"","title":"톰토미 한자송 모음","orig":"한자송 모음✏️ | 한자송 연속듣기🎵 | 한자송 | 한자 노래 | 학습 동요📖 | 톰토미 (TOMTOMI)","ch":"톰토미 [TOMTOMI] - 인기 동요・동화","len":"9:03","sec":543,"views":870264,"url":"https://www.youtube.com/watch?v=pVRapRtXCGk"},{"id":"aPEOzNTQeZY","cat":"한자송","series":"한자송","ep":"","title":"톰토미 한자 숫자송","orig":"한자숫자송🖌 | 톰토미와 숫자를 '한자'로 배워보자! | 한자송 | 한자동요 | 학습 동요📖 | 톰토미 (TOMTOMI)","ch":"톰토미 [TOMTOMI] - 인기 동요・동화","len":"2:46","sec":166,"views":420321,"url":"https://www.youtube.com/watch?v=aPEOzNTQeZY"},{"id":"PFqKArb9Ad8","cat":"한자송","series":"한자송","ep":"","title":"톰토미 한자 동물송","orig":"[🌟NEW] 한자 동물송 | 동물들을 한자로 어떻게 쓸까? | 학습 동요 | 한자 동요 | 교육 동요 | #톰토미","ch":"톰토미 [TOMTOMI] - 인기 동요・동화","len":"11:13","sec":673,"views":102127,"url":"https://www.youtube.com/watch?v=PFqKArb9Ad8"},{"id":"S2oucHBiKqI","cat":"한자송","series":"한자송","ep":"","title":"톰토미 한자송 연속듣기","orig":"한자송 연속듣기 | 톰토미 한자송 모음 | 한자노래 | 한자송 | 학습동요 | 한자동요 | 톰토미 (TOMTOMI)","ch":"톰토미 [TOMTOMI] - 인기 동요・동화","len":"3:44","sec":224,"views":896079,"url":"https://www.youtube.com/watch?v=S2oucHBiKqI"},{"id":"28Zvr2wftc8","cat":"한자송","series":"한자송","ep":"26편","title":"새알한자 · 상하좌우 (上,下,左,右)","orig":"[노래로 배우는 쉽고 재밌는 새알한자 동요] 26편 상하좌우(上,下,左,右)","ch":"새알한자_공식_유튜브(Saealedu_TV)","len":"1:22","sec":82,"views":19273,"url":"https://www.youtube.com/watch?v=28Zvr2wftc8"},{"id":"j0aXy81KZBA","cat":"한자송","series":"한자송","ep":"7편","title":"새알한자 · 숫자나라, 하나 (一,二,三,四)","orig":"[노래로 배우는 쉽고 재밌는 새알한자 동요] 7편 숫자나라, 하나 (一,二,三,四)","ch":"새알한자_공식_유튜브(Saealedu_TV)","len":"0:44","sec":44,"views":46067,"url":"https://www.youtube.com/watch?v=j0aXy81KZBA"},{"id":"hFgBr9-ZYLs","cat":"한자송","series":"한자송","ep":"10편","title":"새알한자 · 밝은 하늘에 (天,日,月,明)","orig":"[노래로 배우는 쉽고 재밌는 새알한자 동요] 10편 밝은 하늘에  (天,日,月,明)","ch":"새알한자_공식_유튜브(Saealedu_TV)","len":"1:34","sec":94,"views":32111,"url":"https://www.youtube.com/watch?v=hFgBr9-ZYLs"},{"id":"AjUeNdjFyKw","cat":"한자송","series":"한자송","ep":"13편","title":"새알한자 · 동물들의 하루 (牛,馬,羊,犬)","orig":"[노래로 배우는 쉽고 재밌는 새알한자 동요] 13편 동물들의 하루 (牛,馬,羊,犬)","ch":"새알한자_공식_유튜브(Saealedu_TV)","len":"1:07","sec":67,"views":27763,"url":"https://www.youtube.com/watch?v=AjUeNdjFyKw"},{"id":"Oy7h4XsNvMI","cat":"한자송","series":"한자송","ep":"16편","title":"새알한자 · 우리 가족 (父,母,兄,弟)","orig":"[노래로 배우는 쉽고 재밌는 새알한자 동요] 16편 우리 가족 (父,母,兄,弟)","ch":"새알한자_공식_유튜브(Saealedu_TV)","len":"1:32","sec":92,"views":27411,"url":"https://www.youtube.com/watch?v=Oy7h4XsNvMI"},{"id":"MzPxJujcTp0","cat":"한자송","series":"한자송","ep":"","title":"호호한자동요 메들리","orig":"[호호한자동요]영재·수재 1권~8권 전체 동요메들리","ch":"호호에듀 TV","len":"6:58","sec":418,"views":300192,"url":"https://www.youtube.com/watch?v=MzPxJujcTp0"},{"id":"ZPzVei4jyOs","cat":"한자송","series":"한자송","ep":"","title":"기초 8급 한자 50개 동요","orig":"[한자50개] 기초한자 8급동요 모아듣기","ch":"신비한자","len":"8:10","sec":490,"views":476114,"url":"https://www.youtube.com/watch?v=ZPzVei4jyOs"},{"id":"SMiffarbo3M","cat":"한자송","series":"한자송","ep":"","title":"기초 7급 한자 50자 동요","orig":"[한자50자]기초한자 7급동요 모아듣기","ch":"신비한자","len":"8:37","sec":517,"views":145311,"url":"https://www.youtube.com/watch?v=SMiffarbo3M"},{"id":"k9IyeawEkfo","cat":"한자송","series":"한자송","ep":"","title":"씽씽 한자 자격시험 7급","orig":"[씽씽 한자 자격시험 7급] ♬ 7급 한자∙한자어 ♬","ch":"천재교육","len":"6:42","sec":402,"views":52175,"url":"https://www.youtube.com/watch?v=k9IyeawEkfo"},{"id":"KRqLlzNTEYw","cat":"한자송","series":"한자송","ep":"","title":"한자song · 한자야 놀자","orig":"한자song 한자송 한자공부 강남교육지원청","ch":"YNBS영락방송","len":"2:26","sec":146,"views":311673,"url":"https://www.youtube.com/watch?v=KRqLlzNTEYw"},{"id":"OGyQQ5drGgU","cat":"한자송","series":"한자송","ep":"","title":"한자 부수 1 · 한자야 들어간다","orig":"한자 부수 1 한자야 들어간다","ch":"홍선생미술","len":"2:41","sec":161,"views":417007,"url":"https://www.youtube.com/watch?v=OGyQQ5drGgU"},{"id":"WE83HdXSSeI","cat":"한자송","series":"한자송","ep":"","title":"6급 한자짱 노래짱","orig":"한자 6급 한자짱 노래짱","ch":"홍선생미술","len":"2:48","sec":168,"views":190394,"url":"https://www.youtube.com/watch?v=WE83HdXSSeI"},{"id":"KdyIs-nDuoQ","cat":"한자송","series":"한자송","ep":"","title":"7급 한자가 재미있어요","orig":"한자 7급 한자가 재미있어요","ch":"홍선생미술","len":"2:47","sec":167,"views":111719,"url":"https://www.youtube.com/watch?v=KdyIs-nDuoQ"}];
 const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7NEW_DECK, g6ii: G6II_DECK, g6new: G6NEW_DECK };
+
+    /* 2026-12 업그레이드: 정확하게 다듬은 활용 단어 2개씩으로 기존 words를 보강 (WORD_BANK도 더 풍성해짐) */
+    Object.keys(HANJA_DECKS).forEach(k => HANJA_DECKS[k].forEach(it => {
+      const hm = HANJA_META[it.c];
+      if (hm && hm.words && hm.words.length) it.words = hm.words.map(w => `${w.ko}(${w.w})`);
+    }));
 
     /* ======================= 공통 상태 ======================= */
     const LEVEL_ORDER = ['basic', 'g8', 'g7', 'g6'];
@@ -2262,12 +2642,12 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     function loadMeta() {
       try {
         const m = JSON.parse(localStorage.getItem(storageKey('meta')) || '{"day":1,"lastDate":"","todayDate":"","todayChars":[]}');
-        const todayStr = new Date().toISOString().slice(0, 10);
+        const todayStr = getLocalTodayStr();
         if (m.todayDate !== todayStr) { m.todayDate = todayStr; m.todayChars = []; }
         if (!Array.isArray(m.todayChars)) m.todayChars = [];
         return m;
       } catch {
-        return { day: 1, lastDate: '', todayDate: new Date().toISOString().slice(0, 10), todayChars: [] };
+        return { day: 1, lastDate: '', todayDate: getLocalTodayStr(), todayChars: [] };
       }
     }
     function saveMeta(obj) { localStorage.setItem(storageKey('meta'), JSON.stringify(obj)); }
@@ -2278,7 +2658,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; }
       return arr;
     }
-    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function todayStr() { return getLocalTodayStr(); }
     function toast(msg) {
       const t = $('toast');
       t.textContent = msg;
@@ -2368,6 +2748,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       if (currentTab === 'dex') renderDex();
       if (currentTab === 'history') renderHistory();
       if (currentTab === 'exam') renderExamHome();
+      if (currentTab === 'video') renderVideos();
     }
     function renderProfileBar() {
       const bar = $('profileBar');
@@ -2521,7 +2902,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     function doParentResetKid() {
       const prof = getActiveProfile();
       if (!prof) return;
-      ['progress', 'history', 'meta', 'weak', 'exams'].forEach(s => localStorage.removeItem(storageKey(s)));
+      ['progress', 'history', 'meta', 'weak', 'exams', 'missions', 'stars', 'origin_seen', 'watched_videos'].forEach(s => localStorage.removeItem(storageKey(s)));
       disarmParentReset('kid');
       toast(`"${prof.name}"의 학습 기록을 초기화했어요`);
       activateProfile(currentProfileId);
@@ -2546,18 +2927,24 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       if (!prof) return;
       const prog = loadProgress();
       const lvl = currentLevelOf(prof, prog);
-      $('brandSub').textContent = `${LEVEL_LABELS[prof.startLevel]} 시작 · ${isParentLimitOff() ? '하루 제한 해제 중' : '하루 최대 10자'} · 지금 ${LEVEL_LABELS[lvl]}`;
+      const meta = loadMeta();
+      $('brandSub').textContent = `100일 보물섬 · Day ${Math.min(100, meta.day || 1)}/100 · ${isParentLimitOff() ? '하루 제한 해제 중' : '하루 최대 10자'} · 지금 ${LEVEL_LABELS[lvl]}`;
+      renderWorldStrip();
+      renderMissions();
     }
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
       $('tabToday').classList.toggle('hidden', tab !== 'today');
       $('tabDex').classList.toggle('hidden', tab !== 'dex');
+      $('tabVideo').classList.toggle('hidden', tab !== 'video');
       $('tabExam').classList.toggle('hidden', tab !== 'exam');
       $('tabHistory').classList.toggle('hidden', tab !== 'history');
       $('examView').classList.add('hidden');
       $('examResultView').classList.add('hidden');
+      if (tab === 'today') renderMissions();
       if (tab === 'dex') renderDex();
+      if (tab === 'video') renderVideos();
       if (tab === 'history') renderHistory();
       if (tab === 'exam') { if (!exam) renderExamHome(); }
     }
@@ -3097,6 +3484,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     function handleAnswer(btn, opt, q) {
       if (quizAnswered) return;
       quizAnswered = true;
+      noteQuizAnswered();
       const fb = $('quizFeedback');
       fb.classList.remove('hidden', 'ok', 'no');
       if (opt.correct) {
@@ -3127,6 +3515,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
       else { $('quizProgressFill').style.width = '100%'; finishQuizRound(); }
     }
     function finishQuizRound() {
+      markMission('m2');
       if (wrongSet.size > 0) {
         const wrongItems = [...wrongSet].map(c => CHAR_INDEX[c]).filter(Boolean);
         $('wrongChips').innerHTML = wrongItems.map(x => `<div class="wrong-chip">${x.c} (${x.he})</div>`).join('');
@@ -3277,46 +3666,10 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
         $('dailyCapText').textContent = '🌙 오늘 하루 최대 10자를 모두 공부했어요! 이제 오늘 배운 글자 안에서 복습해요.';
         banner.classList.toggle('hidden', todayCount < 10);
       }
+      renderWorldStrip();
+      renderMissions();
     }
 
-    function setDexFilter(f, btn) {
-      dexFilter = f;
-      document.querySelectorAll('#dexFilters .filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      renderDex();
-    }
-    function renderDex() {
-      const prog = loadProgress();
-      const list = getUnlockedItems(getActiveProfile(), prog);
-      const grid = $('dexGrid');
-      const weak = loadWeak();
-      const weakList = weakEntries();
-      $('weakBanner').classList.toggle('hidden', weakList.length === 0);
-      $('weakCount').textContent = weakList.length;
-
-      let filtered = list;
-      if (dexFilter === 'learned') filtered = list.filter(it => !!prog[it.c]);
-      else if (dexFilter === 'weak') filtered = list.filter(it => !!weak[it.c]);
-      else if (dexFilter === 'box1') filtered = list.filter(it => prog[it.c] && prog[it.c].box === 1);
-      else if (dexFilter === 'master') filtered = list.filter(it => prog[it.c] && prog[it.c].box >= 5);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align:center; padding: 30px; color: var(--text-sub);">${dexFilter === 'weak' ? '아직 빨간 딱지가 없어요. 아주 잘하고 있어요! 🌟' : '아직 해당하는 한자가 없어요!'}</div>`;
-        return;
-      }
-      grid.innerHTML = filtered.map(it => {
-        const p = prog[it.c];
-        const isWeak = !!weak[it.c];
-        const boxText = !p ? LEVEL_LABELS[it.level] : p.box >= 5 ? '👑 5단계' : `${p.box}단계`;
-        const boxCls = p && p.box >= 5 ? 'box-badge b5' : 'box-badge';
-        return `
-          <div class="dex-item ${p ? '' : 'unseen'} ${isWeak ? 'weak' : ''}" onclick="previewChar('${it.c}')">
-            <div class="dex-char">${it.c}</div>
-            <div class="dex-he">${it.he}</div>
-            ${isWeak ? `<span class="red-tag">🚨 ${weak[it.c].n}번 틀림</span>` : `<span class="${boxCls}">${boxText}</span>`}
-          </div>`;
-      }).join('');
-    }
     function previewChar(ch) {
       const item = CHAR_INDEX[ch];
       if (!item) return;
@@ -3384,7 +3737,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     function confirmReset() { $('resetConfirmBox').classList.remove('hidden'); }
     function cancelReset() { $('resetConfirmBox').classList.add('hidden'); }
     function doReset() {
-      ['progress', 'history', 'meta', 'weak', 'exams'].forEach(s => localStorage.removeItem(storageKey(s)));
+      ['progress', 'history', 'meta', 'weak', 'exams', 'missions', 'stars', 'origin_seen', 'watched_videos'].forEach(s => localStorage.removeItem(storageKey(s)));
       cancelReset();
       activateProfile(currentProfileId);
     }
@@ -3600,7 +3953,7 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     }
 
     function hideAllPanels() {
-      ['tabToday', 'tabDex', 'tabExam', 'tabHistory', 'examView', 'examResultView'].forEach(id => $(id).classList.add('hidden'));
+      ['tabToday', 'tabDex', 'tabVideo', 'tabExam', 'tabHistory', 'examView', 'examResultView'].forEach(id => $(id).classList.add('hidden'));
     }
 
     function startExam(level, mode) {
@@ -3813,8 +4166,481 @@ const HANJA_DECKS = { basic: BASIC_DECK, g8: G8_DECK, g7ii: G7II_DECK, g7new: G7
     canvas.addEventListener('touchmove', moveDraw, { passive: false });
     canvas.addEventListener('touchend', endDraw);
 
+    /* ======================= HANJA WORLD (2026-12 업그레이드) ======================= */
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function getLocalTodayStr(d) { const t = d || new Date(); return `${t.getFullYear()}-${pad2(t.getMonth() + 1)}-${pad2(t.getDate())}`; }
+    function escHtml(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+
+    const DEX_LEVEL_OF = {};
+    BASIC_DECK.forEach(x => { if (!DEX_LEVEL_OF[x.c]) DEX_LEVEL_OF[x.c] = 'basic'; });
+    ['g8', 'g7', 'g6'].forEach(lv => HANJA_BANKS[lv].forEach(x => { if (!DEX_LEVEL_OF[x.c]) DEX_LEVEL_OF[x.c] = lv; }));
+    const DEX_ORDER_IDX = {};
+    ALL_ITEMS.forEach((it, i) => { DEX_ORDER_IDX[it.c] = i; });
+
+    let dexLevel = 'all';
+    let dexSix = 'all';
+    let dexQuery = '';
+    let videoCat = '전체';
+    let currentOriginChar = null;
+    let celebrateTimer = null;
+
+    function loadMap(suffix) {
+      try { const v = JSON.parse(localStorage.getItem(storageKey(suffix)) || '{}'); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; } catch { return {}; }
+    }
+    function saveMap(suffix, obj) { localStorage.setItem(storageKey(suffix), JSON.stringify(obj)); }
+    function loadOriginSeen() { return loadMap('origin_seen'); }
+    function saveOriginSeen(o) { saveMap('origin_seen', o); }
+    function loadWatchedVideos() { return loadMap('watched_videos'); }
+    function saveWatchedVideos(o) { saveMap('watched_videos', o); }
+    function loadStars() {
+      try { const s = JSON.parse(localStorage.getItem(storageKey('stars')) || '{}'); return { total: Number(s.total) || 0, dates: Array.isArray(s.dates) ? s.dates : [] }; }
+      catch { return { total: 0, dates: [] }; }
+    }
+    function saveStars(s) { localStorage.setItem(storageKey('stars'), JSON.stringify(s)); }
+    function loadMissions() { return loadMap('missions'); }
+    function saveMissions(ms) {
+      const keys = Object.keys(ms).sort();
+      if (keys.length > 120) keys.slice(0, keys.length - 120).forEach(k => delete ms[k]);
+      saveMap('missions', ms);
+    }
+    function todayMissionEntry() {
+      const ms = loadMissions();
+      const date = getLocalTodayStr();
+      if (!ms[date] || typeof ms[date] !== 'object') ms[date] = {};
+      const m = ms[date];
+      ['m1', 'm2', 'm3', 'stamp', 'goldStar'].forEach(k => { if (typeof m[k] !== 'boolean') m[k] = false; });
+      if (typeof m.quiz !== 'number') m.quiz = 0;
+      return { ms, m, date };
+    }
+    function computeStampStreak(ms) {
+      let streak = 0;
+      const d = new Date();
+      if (!(ms[getLocalTodayStr(d)] && ms[getLocalTodayStr(d)].stamp)) d.setDate(d.getDate() - 1);
+      for (let i = 0; i < 366; i++) {
+        const k = getLocalTodayStr(d);
+        if (ms[k] && ms[k].stamp) { streak++; d.setDate(d.getDate() - 1); } else break;
+      }
+      return streak;
+    }
+
+    /* ---------- 축하 효과 ---------- */
+    function celebrate(kind) {
+      playTone(kind === 'gold' ? 'win' : 'ok');
+      const layer = $('confettiLayer');
+      if (layer) {
+        const colors = kind === 'gold' ? ['#FFD166', '#FFB703', '#FFE58A', '#F5A623', '#FFF1C4'] : ['#FF8FA3', '#6FC89C', '#7FB0E0', '#FFD166', '#C3A6EE'];
+        const n = kind === 'gold' ? 70 : 36;
+        for (let i = 0; i < n; i++) {
+          const p = document.createElement('span');
+          p.className = 'confetti-piece';
+          p.style.left = (Math.random() * 100) + 'vw';
+          p.style.background = colors[i % colors.length];
+          p.style.animationDuration = (1.5 + Math.random() * 1.1) + 's';
+          p.style.animationDelay = (Math.random() * 0.25) + 's';
+          p.style.width = (6 + Math.random() * 7) + 'px';
+          p.style.height = (9 + Math.random() * 8) + 'px';
+          p.style.transform = `rotate(${Math.random() * 360}deg)`;
+          layer.appendChild(p);
+          setTimeout(() => { try { p.remove(); } catch (e) { } }, 3400);
+        }
+      }
+      const t = $('celebrateToast');
+      if (t) {
+        t.textContent = kind === 'gold' ? '⭐ 황금 별 보너스를 받았어요! ⭐' : '🖍️ 쾅! 오늘 도장을 찍었어요!';
+        t.classList.remove('hidden');
+        clearTimeout(celebrateTimer);
+        celebrateTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+      }
+    }
+
+    /* ---------- 오늘의 미니 미션 3가지 ---------- */
+    function markMission(key) {
+      const { ms, m, date } = todayMissionEntry();
+      if (m[key]) { renderMissions(); renderWorldStrip(); return false; }
+      m[key] = true;
+      saveMissions(ms);
+      if (m.m1 && m.m2 && m.m3 && !m.goldStar) {
+        m.goldStar = true;
+        saveMissions(ms);
+        const st = loadStars();
+        st.total = (st.total || 0) + 1;
+        if (!st.dates.includes(date)) st.dates.push(date);
+        saveStars(st);
+        celebrate('gold');
+        toast(`⭐ 오늘 3개 미션 모두 완료! 황금 별 보너스를 받았어요! (누적 별 ${st.total}개)`);
+      } else {
+        const nm = key === 'm1' ? '오늘의 한자 원리 카드 보기' : key === 'm2' ? '한자 퀴즈 풀기' : '재미 한자 영상 1편 보기';
+        toast(`미션 완료! ${nm} ✓`);
+      }
+      renderMissions();
+      renderWorldStrip();
+      return true;
+    }
+    function noteQuizAnswered() {
+      const { ms, m } = todayMissionEntry();
+      m.quiz = (m.quiz || 0) + 1;
+      saveMissions(ms);
+      if (m.quiz >= 5 && !m.m2) markMission('m2');
+      else if ($('missionCard')) renderMissions();
+    }
+    function stampToday() {
+      const { ms, m } = todayMissionEntry();
+      if (m.stamp) return;
+      if (!(m.m1 || m.m2 || m.m3)) { toast('미션을 하나 해보면 도장을 찍을 수 있어요!'); return; }
+      m.stamp = true;
+      saveMissions(ms);
+      celebrate('stamp');
+      renderMissions();
+      renderWorldStrip();
+    }
+    function renderMissions() {
+      const card = $('missionCard');
+      if (!card) return;
+      const prof = getActiveProfile();
+      if (!prof) { card.innerHTML = ''; return; }
+      const { m } = todayMissionEntry();
+      const doneCount = (m.m1 ? 1 : 0) + (m.m2 ? 1 : 0) + (m.m3 ? 1 : 0);
+      const stamped = !!m.stamp;
+      const statusCls = stamped ? 'done' : doneCount > 0 ? 'ready' : '';
+      const statusText = stamped ? '오늘 완료!' : doneCount > 0 ? '도장 준비 완료!' : '도전 중';
+      const defs = [
+        { k: 'm1', icon: '📖', name: '오늘의 한자 원리 카드 보기', go: 'missionGo(1)' },
+        { k: 'm2', icon: '✏️', name: '한자 퀴즈 풀기', go: 'missionGo(2)' },
+        { k: 'm3', icon: '🎬', name: '재미 한자 영상 1편 보기', go: 'missionGo(3)' }
+      ];
+      const rows = defs.map((r, i) => `
+        <button type="button" class="mission-row ${m[r.k] ? 'done' : ''}" onclick="${r.go}">
+          <span class="m-icon">${r.icon}</span>
+          <span class="m-text"><span class="m-no">미션 ${i + 1}</span><span class="m-name">${r.name}</span></span>
+          <span class="m-state">${m[r.k] ? '완료 ✓' : '해보기'}</span>
+        </button>`).join('');
+      const stampHtml = stamped
+        ? `<div class="stamp-done"><span class="stamp-mark pop">도장</span><span>✓ 오늘 도장 완료! 내일 또 만나요 🌙</span></div>`
+        : `<button type="button" class="stamp-btn" onclick="stampToday()" ${doneCount === 0 ? 'disabled' : ''}>${doneCount === 0 ? '미션을 하나 해보면 도장을 찍을 수 있어요' : '🖍️ 오늘 도장 찍기'}${m.quiz ? ` · 퀴즈 ${Math.min(5, m.quiz)}/5` : ''}</button>`;
+      const goldHtml = m.goldStar
+        ? `<div class="gold-bonus earned">⭐ 오늘 3개 미션 모두 완료! 황금 별 보너스를 받았어요! (누적 별 ${loadStars().total}개)</div>`
+        : `<div class="gold-bonus">⭐ 3개 미션을 모두 하면 황금 별 보너스를 받아요! (오늘 ${doneCount}/3)</div>`;
+      card.innerHTML = `
+        <div class="mission-head">
+          <h2 class="mission-title">오늘의 미니 미션 3가지</h2>
+          <span class="mission-status ${statusCls}">${statusText}</span>
+        </div>
+        <div class="mission-sub">오늘의 보물을 찾을 준비가 됐어요! 하나만 해도 도장을 찍을 수 있어요.</div>
+        <div class="mission-list">${rows}</div>
+        <div class="stamp-box">${stampHtml}</div>
+        ${goldHtml}`;
+    }
+    function missionGo(n) {
+      if (n === 1) {
+        if (sessionCards && sessionCards[learnIdx]) openOriginForCurrent();
+        else { const first = getUnlockedItems(getActiveProfile(), loadProgress())[0]; if (first) openOriginModal(first.c); }
+      } else if (n === 2) {
+        switchTab('today');
+        startQuiz();
+        try { $('tabToday').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+      } else if (n === 3) {
+        switchTab('video');
+        try { $('tabVideo').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { }
+      }
+    }
+
+    /* ---------- HANJA WORLD 헤더 스트립 ---------- */
+    function renderWorldStrip() {
+      const prof = getActiveProfile();
+      if (!prof || !$('worldDayPill')) return;
+      const prog = loadProgress();
+      const lvl = currentLevelOf(prof, prog);
+      const idx = LEVEL_ORDER.indexOf(lvl);
+      const nextLvl = LEVEL_ORDER[idx + 1];
+      const startLabel = LEVEL_LABELS[prof.startLevel] || '기초';
+      const route = nextLvl ? `${startLabel} → ${LEVEL_LABELS[nextLvl]}` : `${startLabel} 마스터`;
+      const meta = loadMeta();
+      $('worldDayPill').textContent = `Day ${Math.min(100, meta.day || 1)}/100`;
+      const ms = loadMissions();
+      const streak = computeStampStreak(ms);
+      const stars = loadStars();
+      $('worldKid').innerHTML = `<b>${escHtml(prof.name)} · ${route}</b><span class="starline">🔥 연속 도장 ${streak}일 · ⭐ 황금 별 ${stars.total}개</span>`;
+    }
+
+    /* ---------- 이 한자, 원래 어떤 그림이었을까? (원리 옛 이야기) ---------- */
+    function findAntonymOf(ch) {
+      for (const pair of ANTONYMS) {
+        if (pair[0] === ch) return pair[1];
+        if (pair[1] === ch) return pair[0];
+      }
+      return null;
+    }
+    function openOriginForCurrent() {
+      const item = sessionCards && sessionCards[learnIdx];
+      if (item) openOriginModal(item.c);
+      else { const first = getUnlockedItems(getActiveProfile(), loadProgress())[0]; if (first) openOriginModal(first.c); }
+    }
+    function openOriginModal(ch) {
+      const it = CHAR_INDEX[ch];
+      const m = HANJA_META[ch];
+      if (!it || !m) { toast('이 한자의 원리 이야기는 준비 중이에요'); return; }
+      currentOriginChar = ch;
+      const heParts = String(it.he).trim().split(' ');
+      const eum = heParts[heParts.length - 1] || '';
+      const hun = heParts.slice(0, -1).join(' ') || heParts[0] || '';
+      const seen = loadOriginSeen();
+      const isSeen = !!seen[ch];
+      const strokes = (STROKE_DATA[ch] || []).length;
+      const joined = m.parts.map(p => p.c).join('+');
+      const evoPartsCls = joined.length > 3 ? 'parts tiny' : 'parts';
+      const partsCaption = m.parts.length > 1 ? m.parts.map(p => p.m).join(' + ') : '모양 그대로';
+      const ant = findAntonymOf(ch);
+      const antHtml = ant && CHAR_INDEX[ant] ? `<div class="origin-antonym">↔ 반대 한자 <b>${ant}</b> (${escHtml(CHAR_INDEX[ant].he)}) · 짝을 이루는 글자예요!</div>` : '';
+      const partsHtml = m.parts.map(p => `
+        <div class="origin-part"><span class="pc">${p.c}</span><span><span class="pm">${escHtml(p.m)}</span><span class="pr ${p.r}">${p.r}</span></span></div>`).join('');
+      const picHtml = m.pic ? `<span>${m.pic}</span>` : svgIcon(it.svg);
+      const wordTags = m.words.map(w => `<span class="origin-tag"><b>${w.w}</b> ${escHtml(w.ko)}</span>`).join('');
+      $('originSheet').innerHTML = `
+        <div class="origin-top">
+          <div class="origin-label"><span>이 한자, 원래 어떤 그림이었을까?</span><button type="button" class="origin-close" onclick="closeOriginModal()" aria-label="닫기">✕</button></div>
+          <div class="origin-charcard">
+            <div class="origin-char">${ch}</div>
+            <div class="origin-chips">
+              <div class="origin-chip"><span class="k eum">음</span>${escHtml(eum)}</div>
+              <div class="origin-chip"><span class="k hun">훈</span>${escHtml(hun)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="origin-body">
+          <div class="origin-figure">
+            <div class="origin-pic">${picHtml}</div>
+            <div class="origin-bubble">${escHtml(m.bubble)}</div>
+          </div>
+          <div>
+            <span class="origin-sec-label">한자의 모양이 변해 온 과정</span>
+            <div class="origin-evo">
+              <div class="origin-evo-box"><span class="t">옛 그림</span><span class="s">${escHtml(m.old)}</span><span class="v em">${m.pic || '🖼️'}</span></div>
+              <div class="origin-evo-arrow">▶</div>
+              <div class="origin-evo-box"><span class="t">옛 한자</span><span class="s">${escHtml(partsCaption)}</span><span class="v ${evoPartsCls}">${joined}</span></div>
+              <div class="origin-evo-arrow">▶</div>
+              <div class="origin-evo-box"><span class="t">지금의 한자</span><span class="s">${escHtml(it.he)}</span><span class="v">${ch}</span></div>
+            </div>
+          </div>
+          <div>
+            <span class="origin-sec-label">이렇게 나뉘어요</span>
+            <div class="origin-parts">${partsHtml}</div>
+          </div>
+          <div class="origin-story">
+            <span class="lbl">이렇게 유래했어요!</span>
+            <p>${escHtml(m.story)}</p>
+            ${antHtml}
+          </div>
+          <div class="origin-tags">
+            <span class="origin-tag">부수 <b>${m.bushu}</b> · <b>${strokes}</b>획</span>
+            <span class="origin-tag">${m.six}</span>
+            ${wordTags}
+          </div>
+          <div class="origin-actions">
+            <button type="button" class="origin-btn trace" onclick="practiceFromOrigin('${ch}')">✍️ 획순 보고 따라 쓰기</button>
+            <button type="button" id="originToggleBtn" class="origin-btn learned-toggle ${isSeen ? '' : 'off'}" onclick="toggleOriginSeen('${ch}')">${isSeen ? '✓ 배웠어요! (누르면 풀려요)' : '원리 이해 완료 체크하기'}</button>
+          </div>
+        </div>`;
+      $('originModal').classList.remove('hidden');
+      markMission('m1');
+      if (currentTab === 'dex') renderDex();
+    }
+    function closeOriginModal() { $('originModal').classList.add('hidden'); }
+    function toggleOriginSeen(ch) {
+      const seen = loadOriginSeen();
+      const on = !seen[ch];
+      if (on) seen[ch] = getLocalTodayStr(); else delete seen[ch];
+      saveOriginSeen(seen);
+      const btn = $('originToggleBtn');
+      if (btn) { btn.classList.toggle('off', !on); btn.textContent = on ? '✓ 배웠어요! (누르면 풀려요)' : '원리 이해 완료 체크하기'; }
+      toast(on ? '✓ 배웠어요! 도감 카드가 초록색이 됐어요.' : '배움 표시를 풀었어요.');
+      if (currentTab === 'dex') renderDex();
+    }
+    function practiceFromOrigin(ch) {
+      closeOriginModal();
+      previewChar(ch);
+      setTimeout(() => {
+        try { const tc = $('traceCard'); if (tc && tc.scrollIntoView) tc.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { }
+        if (STROKE_DATA[ch]) animateStrokes();
+      }, 200);
+    }
+
+    /* ---------- 한자 도감 · 원리 카드 ---------- */
+    function setDexLevel(lv, btn) {
+      dexLevel = lv;
+      document.querySelectorAll('#dexLevelFilters .filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDex();
+    }
+    function setDexSix(six, btn) {
+      dexSix = six;
+      document.querySelectorAll('#dexSixFilters .filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDex();
+    }
+    function onDexSearch(v) { dexQuery = String(v || '').trim().toLowerCase(); renderDex(); }
+    function setDexFilter(f, btn) {
+      dexFilter = f;
+      document.querySelectorAll('#dexFilters .filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDex();
+    }
+    function renderDex() {
+      const prof = getActiveProfile();
+      if (!prof) return;
+      const prog = loadProgress();
+      const unlocked = new Set(getUnlockedItems(prof, prog).map(x => x.c));
+      const weak = loadWeak();
+      const weakList = weakEntries();
+      if ($('weakBanner')) $('weakBanner').classList.toggle('hidden', weakList.length === 0);
+      if ($('weakCount')) $('weakCount').textContent = weakList.length;
+      const seenMap = loadOriginSeen();
+      const q = dexQuery;
+      const tokens = q ? q.split(/\s+/) : [];
+      const baseList = ALL_ITEMS.filter(it => {
+        if (dexLevel !== 'all' && DEX_LEVEL_OF[it.c] !== dexLevel) return false;
+        const m = HANJA_META[it.c];
+        if (dexSix !== 'all' && (!m || m.six !== dexSix)) return false;
+        if (dexFilter === 'unlocked' && !unlocked.has(it.c)) return false;
+        if (dexFilter === 'learned' && !(prog[it.c] || seenMap[it.c])) return false;
+        if (dexFilter === 'weak' && !weak[it.c]) return false;
+        if (dexFilter === 'box1' && !(prog[it.c] && prog[it.c].box === 1)) return false;
+        if (dexFilter === 'master' && !(prog[it.c] && prog[it.c].box >= 5)) return false;
+        if (tokens.length) {
+          const hay = `${it.c} ${it.he} ${m ? `${m.six} ${m.bushu} ${m.story} ${m.bubble} ${m.words.map(w => `${w.w} ${w.ko} ${w.m}`).join(' ')}` : ''}`.toLowerCase();
+          if (!tokens.every(tk => hay.includes(tk))) return false;
+        }
+        return true;
+      });
+      const isLearned = it => !!(seenMap[it.c] || prog[it.c]);
+      const searchRank = it => {
+        if (!q) return 0;
+        if (it.c === q || String(it.he).replace(/\s+/g, '').toLowerCase() === q) return 0;
+        const he = String(it.he).toLowerCase();
+        if (q.split(/\s+/).some(tk => he.includes(tk))) return 1;
+        return 2;
+      };
+      const list = baseList.slice().sort((a, b) => (searchRank(a) - searchRank(b)) || ((isLearned(b) ? 1 : 0) - (isLearned(a) ? 1 : 0)) || (DEX_ORDER_IDX[a.c] - DEX_ORDER_IDX[b.c]));
+      const grid = $('dexGrid');
+      if (!grid) return;
+      if ($('dexCount')) $('dexCount').textContent = `전체 ${ALL_ITEMS.length}자 중 ${list.length}자 보이는 중 · 원리 배움 ${ALL_ITEMS.filter(it => seenMap[it.c]).length}자 · 시험/분습 기록 ${ALL_ITEMS.filter(it => prog[it.c]).length}자`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="dex-empty">${dexFilter === 'weak' ? '아직 빨간 딱지가 없어요. 아주 잘하고 있어요! 🌟' : '조건에 맞는 한자가 없어요. 검색어나 필터를 바꿔 보세요!'}</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(it => {
+        const m = HANJA_META[it.c] || { bushu: '', six: '', words: [] };
+        const p = prog[it.c];
+        const isWeak = !!weak[it.c];
+        const seen = !!seenMap[it.c];
+        const learned = !!(seen || p);
+        const strokes = (STROKE_DATA[it.c] || []).length;
+        const note = seen ? '✓ 배웠어요 · 다시 보기 ›'
+          : p ? '📖 배운 한자 · 원리 다시 보기 ›'
+            : (unlocked.has(it.c) ? '원리 옛 이야기 보기 ›' : '🔒 다음 급수 열면 공부해요 · 미리 보기 ›');
+        const wordsHtml = (m.words || []).map(w => `<b>${w.w}</b> ${escHtml(w.ko)} · ${escHtml(w.m)}`).join('<br>');
+        return `
+          <button type="button" class="dex-card ${learned ? 'learned' : ''} ${isWeak ? 'weak' : ''} ${unlocked.has(it.c) ? '' : 'locked'}" data-char="${it.c}" onclick="openOriginModal('${it.c}')">
+            <span class="dex-tile">${it.c}</span>
+            <span class="dex-body">
+              <span class="dex-title-row"><span class="dex-title">${escHtml(it.he)}</span><span class="dex-check">✓</span></span>
+              <span class="dex-badges">
+                <span class="dex-badge">부수 ${m.bushu}</span>
+                <span class="dex-badge">${strokes}획</span>
+                <span class="dex-badge six-${m.six}">${m.six}</span>
+                ${isWeak ? `<span class="dex-badge red">🚨 ${weak[it.c].n}번 틀림</span>` : ''}
+              </span>
+              <span class="dex-words">${wordsHtml}</span>
+              <span class="dex-open-note">${note}</span>
+            </span>
+          </button>`;
+      }).join('');
+    }
+
+    /* ---------- 한자 영상 ---------- */
+    const VIDEO_CATS = ['전체', '마법천자문', '한자왕국', '한자대모험', '스토리·만화', '한자송'];
+    const VIDEO_SERIES = {
+      '마법천자문': { emoji: '🔥', grad: 'linear-gradient(135deg,#FF7A45,#D7263D)' },
+      '한자왕국': { emoji: '🏰', grad: 'linear-gradient(135deg,#4A90D9,#2B5EA8)' },
+      '한자대모험': { emoji: '🐲', grad: 'linear-gradient(135deg,#2BB39A,#12766A)' },
+      '까부리아 한자 마법': { emoji: '⚔️', grad: 'linear-gradient(135deg,#8E6CEF,#4E3BB8)' },
+      '고사성어 만화': { emoji: '📜', grad: 'linear-gradient(135deg,#F2B56B,#B96B1E)' },
+      '생활 한자 동화': { emoji: '🏠', grad: 'linear-gradient(135deg,#5BC98F,#2A8F6E)' },
+      '한자왕 주몽': { emoji: '🏹', grad: 'linear-gradient(135deg,#D9A441,#8E5A14)' },
+      '한자로 통하는 삼국지': { emoji: '🐉', grad: 'linear-gradient(135deg,#C0564A,#7A2A20)' },
+      '한자송': { emoji: '🎵', grad: 'linear-gradient(135deg,#FF7FA8,#D94A7C)' }
+    };
+    function setVideoCat(cat, btn) {
+      videoCat = cat;
+      document.querySelectorAll('#videoCats .filter-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderVideos();
+    }
+    function fmtViews(n) {
+      if (!n) return '';
+      if (n >= 10000) return (n / 10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '') + '만회';
+      return n.toLocaleString('ko-KR') + '회';
+    }
+    function renderVideos() {
+      const catsWrap = $('videoCats');
+      if (!catsWrap) return;
+      const total = HANJA_VIDEOS.length;
+      if ($('videoCountBadge')) $('videoCountBadge').textContent = `${total}개 · 검증 완료`;
+      catsWrap.innerHTML = VIDEO_CATS.map(cat => {
+        const cnt = cat === '전체' ? total : HANJA_VIDEOS.filter(v => v.cat === cat).length;
+        return `<button type="button" class="filter-pill ${videoCat === cat ? 'active' : ''}" onclick="setVideoCat('${cat}', this)">${cat} ${cnt}</button>`;
+      }).join('');
+      const list = videoCat === '전체' ? HANJA_VIDEOS : HANJA_VIDEOS.filter(v => v.cat === videoCat);
+      if ($('videoNote')) $('videoNote').textContent = `전체 ${total}개 중 ${list.length}개 · 모든 영상은 유튜브 oEmbed와 검색 목록에서 실제 존재·제목·채널·길이를 확인한 공개 영상이에요. (외부 YouTube에서 열려요)`;
+      const watched = loadWatchedVideos();
+      $('videoGrid').innerHTML = list.map(v => {
+        const s = VIDEO_SERIES[v.series] || { emoji: '🎬', grad: 'linear-gradient(135deg,#7FB0E0,#3B6EA5)' };
+        const isWatched = !!watched[v.id];
+        return `
+          <article class="video-card ${isWatched ? 'watched' : ''}" data-vid="${v.id}">
+            <a class="video-poster" href="${v.url}" target="_blank" rel="noopener" style="background:${s.grad}" onclick="noteVideoOpen('${v.id}')" aria-label="${escHtml(v.title)} YouTube에서 보기">
+              <span class="video-series">${s.emoji} ${escHtml(v.series)}</span>${v.ep ? `<span class="video-ep">${escHtml(v.ep)}</span>` : ''}
+              <span class="video-p-title">${escHtml(v.title)}</span>
+              <span class="video-play">▶</span>
+              <span class="video-em">${s.emoji}</span>
+              <span class="video-dur">${escHtml(v.len)}</span>
+              <span class="video-watched-tag">시청 완료 ✓</span>
+            </a>
+            <div class="video-body">
+              <div class="video-meta"><span class="video-ch">${escHtml(v.ch)}</span><span>${escHtml(v.cat)} · 조회 ${fmtViews(v.views)}</span></div>
+              <div class="video-actions">
+                <a class="video-btn watch" href="${v.url}" target="_blank" rel="noopener" onclick="noteVideoOpen('${v.id}')">▶ YouTube에서 보기</a>
+                <button type="button" class="video-btn done" onclick="toggleVideoWatched('${v.id}')">${isWatched ? '✓ 시청 완료!' : '✓ 다 봤어요!'}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+    function setVideoWatched(vid, on) {
+      const w = loadWatchedVideos();
+      if (on) { if (!w[vid]) w[vid] = getLocalTodayStr(); } else delete w[vid];
+      saveWatchedVideos(w);
+    }
+    function updateVideoCardState(vid) {
+      const watched = !!loadWatchedVideos()[vid];
+      const card = document.querySelector(`.video-card[data-vid="${vid}"]`);
+      if (!card) return;
+      card.classList.toggle('watched', watched);
+      const b = card.querySelector('.video-btn.done');
+      if (b) b.textContent = watched ? '✓ 시청 완료!' : '✓ 다 봤어요!';
+    }
+    function noteVideoOpen(vid) {
+      setVideoWatched(vid, true);
+      markMission('m3');
+      updateVideoCardState(vid);
+    }
+    function toggleVideoWatched(vid) {
+      const w = loadWatchedVideos();
+      if (w[vid]) { delete w[vid]; saveWatchedVideos(w); updateVideoCardState(vid); }
+      else { setVideoWatched(vid, true); updateVideoCardState(vid); markMission('m3'); }
+    }
+
     /* ======================= 시작 ======================= */
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCertificate(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCertificate(); closeOriginModal(); } });
     profiles = loadProfiles();
     if (profiles.length === 0) {
       openSetup(true);
