@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "민서·이준 한자 서당",
+  "short_name": "한자 서당",
+  "description": "손님 주문대로 한자 족자를 만들고, 재료가 떨어지면 한자 문제를 풀어 채워요! 한자 만물상 게임으로 배우는 우리 아이 한자 서당",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#243352",
+  "theme_color": "#7A1F1C",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-mask-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "img/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
